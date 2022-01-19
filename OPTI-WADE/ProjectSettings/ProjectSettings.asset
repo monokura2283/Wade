@@ -601,7 +601,8 @@ PlayerSettings:
   webGLLinkerTarget: 1
   webGLThreadsSupport: 0
   webGLDecompressionFallback: 0
-  scriptingDefineSymbols: {}
+  scriptingDefineSymbols:
+    4: AQUAS_PRESENT;UNITY_POST_PROCESSING_STACK_V1
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend: {}
