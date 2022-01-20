@@ -602,7 +602,7 @@ PlayerSettings:
   webGLThreadsSupport: 0
   webGLDecompressionFallback: 0
   scriptingDefineSymbols:
-    4: AQUAS_PRESENT;UNITY_POST_PROCESSING_STACK_V1
+    4: AQUAS_PRESENT;UNITY_POST_PROCESSING_STACK_V1;POSEIDON
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend: {}
