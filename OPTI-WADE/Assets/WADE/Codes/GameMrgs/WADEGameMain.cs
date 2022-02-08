@@ -12,6 +12,8 @@ namespace WADE.Codes
     /// </summary>
     public class WADEGameMain:MonoBehaviourSingleton<WADEGameMain>
     {
+        private BaseGameStage currentStage = null;
+
         private void Awake()
         {
             
@@ -22,9 +24,21 @@ namespace WADE.Codes
             InitializeScene();
         }
 
+
+        private void Update()
+        {
+            if (currentStage != null)
+            {
+                currentStage.Update();
+            }
+        }
+
         private void InitializeScene()
         {
-            SceneMrg.Instance.LoadStageAsync(new DenialGameStage());
+            currentStage = new DenialGameStage();
+            SceneMrg.Instance.LoadStageAsync(currentStage);
         }
+        
+       
     }
 }
