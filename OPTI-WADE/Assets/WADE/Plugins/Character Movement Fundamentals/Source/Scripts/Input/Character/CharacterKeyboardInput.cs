@@ -15,12 +15,13 @@ namespace CMF
 		public bool useRawInput = true;
 
         public override float GetHorizontalMovementInput()
-		{
-			if(useRawInput)
-				return Input.GetAxisRaw(horizontalInputAxis);
-			else
-				return Input.GetAxis(horizontalInputAxis);
-		}
+        {
+	        return 0;
+	        // if(useRawInput)
+	        // 	return Input.GetAxisRaw(horizontalInputAxis);
+	        // else
+	        // 	return Input.GetAxis(horizontalInputAxis);
+        }
 
 		public override float GetVerticalMovementInput()
 		{

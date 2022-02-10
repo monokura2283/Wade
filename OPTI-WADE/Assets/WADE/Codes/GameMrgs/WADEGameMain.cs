@@ -13,7 +13,8 @@ namespace WADE.Codes
     public class WADEGameMain:MonoBehaviourSingleton<WADEGameMain>
     {
         private BaseGameStage currentStage = null;
-
+        [SerializeField] private string currentStageName;
+        
         private void Awake()
         {
             
@@ -35,10 +36,19 @@ namespace WADE.Codes
 
         private void InitializeScene()
         {
-            currentStage = new DenialGameStage();
+            SwitchStage(new DenialGameStage());
             SceneMrg.Instance.LoadStageAsync(currentStage);
         }
-        
-       
+
+        public void SwitchStage(BaseGameStage gameStage)
+        {
+            currentStage = gameStage;
+            currentStageName = gameStage.StageName;
+        }
+
+        public void SwitchNext()
+        {
+            currentStage?.SwitchNext();
+        }
     }
 }

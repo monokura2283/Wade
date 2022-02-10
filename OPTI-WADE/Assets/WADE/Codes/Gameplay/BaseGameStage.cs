@@ -1,16 +1,18 @@
-﻿using UnityEngine.Events;
+﻿using UnityEngine;
+using UnityEngine.Events;
 
 namespace WADE.Codes.Gameplay
 {
     public class BaseGameStage
     {
         protected string _sceneName;
+        protected string _stageName;
         public string SceneName => _sceneName;
-
+        public string StageName => _stageName;
         private GameplaySetting _setting = null;
-        
-        
-        public GameplaySetting gameSetting
+
+
+        protected GameplaySetting gameSetting
         {
             get{
                 if (_setting == null)
@@ -35,6 +37,11 @@ namespace WADE.Codes.Gameplay
         public virtual void Update()
         {
             
+        }
+
+        public virtual void SwitchNext()
+        {
+            Debug.Log("Next Scene");
         }
     }
 }

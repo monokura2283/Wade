@@ -18,12 +18,15 @@ namespace WADE.Codes.Gameplay
         public Vector3 offset;
 
         private SceneMrg _sceneMrg;
+        private WADEGameMain _gameMain;
+        
         public DenialGameStage()
         {
             _sceneName = "WadeNormal";
+            _stageName = "DenialGameStage";
             _sceneMrg = SceneMrg.Instance;
+            _gameMain = WADEGameMain.Instance;
             _sceneMrg.SceneLoaded.AddListener(AfterSceneLoaded);
-
         }
 
         public override void InitializeStage()
@@ -35,13 +38,18 @@ namespace WADE.Codes.Gameplay
                 var danialState = gameSetting.GetComponent<DenialGameLogicState>();
                 danialState.InitializeObjects();
             }
-            // bind initialization event
         }
 
         public override void Update()
         {
             base.Update();
             Dragging();
+        }
+
+        public override void SwitchNext()
+        {
+            base.SwitchNext();
+            EnterNextStage();
         }
 
 
@@ -86,7 +94,21 @@ namespace WADE.Codes.Gameplay
         private void AfterSceneLoaded()
         {
             GameObject.Instantiate( Resources.Load<GameObject>("prefabs/WadeMainCharacter"));
+            InitializeStage();
         }
-        
+
+        private void EnterNextStage()
+        {
+            CleanScene();
+            AngerGameStage angerGameStage = new AngerGameStage();
+            _gameMain.SwitchStage(angerGameStage);
+        }
+
+
+        void CleanScene()
+        {
+            var danialState = gameSetting.GetComponent<DenialGameLogicState>();
+            danialState.CleanObjects();
+        }
     }
 }

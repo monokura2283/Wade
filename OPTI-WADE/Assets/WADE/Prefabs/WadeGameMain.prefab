@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4111443255015936811}
   - component: {fileID: 4111443255015936810}
   - component: {fileID: 321546202}
+  - component: {fileID: 135716750241335076}
   m_Layer: 0
   m_Name: WadeGameMain
   m_TagString: Untagged
@@ -44,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c0507919ffb95a4f890cfb97e6cf7ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentStageName: 
 --- !u!114 &321546202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59,3 +61,15 @@ MonoBehaviour:
   SceneLoaded:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &135716750241335076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4111443255015936808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91f9d3ff164c71bd82142b49216df2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -1,0 +1,33 @@
+﻿using WADE.Codes.GameMrgs;
+
+namespace WADE.Codes.Gameplay
+{
+    public class DepressionGameStage:BaseGameStage
+    {
+        private readonly SceneMrg _sceneMrg;
+        private WADEGameMain _gameMain;
+        
+        public DepressionGameStage()
+        {
+            _stageName = "Depression Game Stage";
+            _sceneMrg = SceneMrg.Instance;
+            _gameMain = WADEGameMain.Instance;
+        }
+        public override void Update()
+        {
+            base.Update();
+        }
+      
+        public override void SwitchNext()
+        {
+            base.SwitchNext();
+            EnterNextStage();
+        }
+
+        private void EnterNextStage()
+        {
+            AcceptanceGameStage acceptanceGameStage = new AcceptanceGameStage();
+            _gameMain.SwitchStage(acceptanceGameStage);
+        }
+    }
+}
