@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 
 namespace WADE.Codes.Gameplay
 {
-    public class DenialGameLogicState:BasicLogicState
+    public class DenialGameLogicState:BaseLogicState
     {
        [SerializeField]
         private GameObject obstacles;

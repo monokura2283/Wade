@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3102508805350696815}
   - component: {fileID: 2009287237}
   - component: {fileID: 2009287236}
+  - component: {fileID: 3102508806579449133}
   m_Layer: 0
   m_Name: GameplaySetting
   m_TagString: Untagged
@@ -56,3 +57,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b3a026badce4a76806b143cdbbc0f1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  obstacles: {fileID: 0}
+--- !u!114 &3102508806579449133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3102508805350696808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 656ec27b96cb4c4e84d9fb772f7018f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  colorfulProcessing: {fileID: 0}
+  blackWhiteProcessing: {fileID: 0}
