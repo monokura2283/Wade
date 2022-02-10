@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
+using WADE.Codes.GameMrgs;
 using WADE.Codes.ItemsCtrl;
 
 namespace WADE.Codes.Gameplay
@@ -14,21 +16,26 @@ namespace WADE.Codes.Gameplay
         private GameObject target;
         public Vector3 screenSpace;
         public Vector3 offset;
-        
+
+        private SceneMrg _sceneMrg;
         public DenialGameStage()
         {
             _sceneName = "WadeNormal";
+            _sceneMrg = SceneMrg.Instance;
+            _sceneMrg.SceneLoaded.AddListener(AfterSceneLoaded);
+
         }
 
         public override void InitializeStage()
         {
             base.InitializeStage();
+            // setup scene
             if (gameSetting != null)
             {
                 var danialState = gameSetting.GetComponent<DenialGameLogicState>();
                 danialState.InitializeObjects();
             }
-                      
+            // bind initialization event
         }
 
         public override void Update()
@@ -73,6 +80,12 @@ namespace WADE.Codes.Gameplay
                 target = hit.collider.gameObject;
             }
             return target;
+        }
+
+
+        private void AfterSceneLoaded()
+        {
+            GameObject.Instantiate( Resources.Load<GameObject>("prefabs/WadeMainCharacter"));
         }
         
     }

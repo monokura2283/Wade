@@ -1,4 +1,6 @@
-﻿namespace WADE.Codes.Gameplay
+﻿using UnityEngine.Events;
+
+namespace WADE.Codes.Gameplay
 {
     public class BaseGameStage
     {
@@ -6,7 +8,8 @@
         public string SceneName => _sceneName;
 
         private GameplaySetting _setting = null;
-
+        
+        
         public GameplaySetting gameSetting
         {
             get{

@@ -17,7 +17,7 @@ namespace WADE.Codes.GameMrgs
         private Scene _rootScene;
         private int loadedCount = 0;
         private  HashSet<string> _validScenes = new HashSet<string>();
-        public UnityEvent SceneLoaded;
+        public UnityEvent SceneLoaded = new UnityEvent();
        
         void Awake()
         {
@@ -56,14 +56,15 @@ namespace WADE.Codes.GameMrgs
 
             var newSceneReference = SceneManager.GetSceneByName(sceneName);
             SceneManager.SetActiveScene(newSceneReference);
-         //   InitializeScene(newSceneReference);
+            SceneLoaded?.Invoke();
 
-            // Get a reference to the root game object in the child scene and rename it
-            var root = GameObject.Find("WadeGameMain");
-            root.name = sceneName;
-
-            // Move it into your main scene
-            SceneManager.MoveGameObjectToScene(root, _rootScene);
+            // // Get a reference to the root game object in the child scene and rename it
+            //   InitializeScene(newSceneReference);
+            //    var root = GameObject.Find("WadeGameMain");
+            //    root.name = sceneName;
+            //
+            //    // Move it into your main scene
+            //    SceneManager.MoveGameObjectToScene(root, _rootScene);
         }
     }
 }
