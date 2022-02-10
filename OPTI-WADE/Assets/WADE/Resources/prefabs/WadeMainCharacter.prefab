@@ -58,7 +58,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3514923852633530445}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ea00ad25c692c9d4881f3c19e75ca56c, type: 3}
   m_Name: 
@@ -79,7 +79,7 @@ GameObject:
   - component: {fileID: 3514923852745450803}
   - component: {fileID: 3514923852745450804}
   - component: {fileID: 3514923852745450806}
-  - component: {fileID: 1770936262}
+  - component: {fileID: 2113224660}
   m_Layer: 31
   m_Name: WadeMainCharacter
   m_TagString: Untagged
@@ -114,10 +114,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d98ace8715c2a184ca85247b18eb0853, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stepHeightRatio: 0.25
-  colliderHeight: 2
+  stepHeightRatio: 0.13
+  colliderHeight: 1.13
   colliderThickness: 0.31
-  colliderOffset: {x: 0, y: 0.22, z: 0}
+  colliderOffset: {x: 0, y: 0.4, z: 0}
   sensorType: 0
   isInDebugMode: 0
   sensorArrayRows: 1
@@ -141,9 +141,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   m_Radius: 0.155
-  m_Height: 1.5
+  m_Height: 1.0848
   m_Direction: 1
-  m_Center: {x: 0, y: 0.69, z: 0}
+  m_Center: {x: 0, y: 0.4746, z: 0}
 --- !u!54 &3514923852745450804
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -176,7 +176,7 @@ MonoBehaviour:
   verticalInputAxis: Vertical
   jumpKey: 32
   useRawInput: 1
---- !u!114 &1770936262
+--- !u!114 &2113224660
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -185,12 +185,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 3514923852745450809}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a380e2958019be4289ebe9d5bf5d649, type: 3}
+  m_Script: {fileID: 11500000, guid: 1f5e44db14072ea4c964da3b192181c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movementSpeed: 7
+  movementSpeed: 1.81
+  airControlRate: 2
   jumpSpeed: 10
-  gravity: -10
+  jumpDuration: 0.2
+  airFriction: 0.5
+  groundFriction: 100
+  gravity: 30
+  slideGravity: 5
+  slopeLimit: 80
+  useLocalMomentum: 0
   cameraTransform: {fileID: 0}
 --- !u!1001 &3514923854724514690
 PrefabInstance:
