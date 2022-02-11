@@ -41,7 +41,6 @@ namespace WADE.Codes.Gameplay
 
         public virtual void SwitchNext()
         {
-            Debug.Log("Next Scene");
         }
     }
 }

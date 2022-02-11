@@ -12,15 +12,29 @@ namespace WADE.Codes.Floater
         public int floaterCount = 1;
         public float waterDrag = 0.99f;
         public float waterAngularDrag  = 0.5f;
+        
+        [SerializeField]
+        private bool isRelative;
+        [SerializeField]
+        private float floatingHeight = 0;
+        
+        private void Start()
+        {
+            rigidbody = GetComponent<Rigidbody>();
+            if (isRelative)
+            {
+                floatingHeight = transform.position.y;
+            }
+        }
 
         private void FixedUpdate()
         {
             rigidbody.AddForceAtPosition(Physics.gravity / floaterCount ,transform.position,ForceMode.Acceleration);
             
-            if (transform.position.y < 0f)
+            if (transform.position.y < floatingHeight)
             {
                 float displacementMultiplier =
-                    Mathf.Clamp01(-transform.position.y / depthBeforeSubmerged) * displacementAmount;
+                    Mathf.Clamp01(-(transform.position.y - floatingHeight) / depthBeforeSubmerged) * displacementAmount ;
                 rigidbody.AddForceAtPosition(new Vector3(0f, Mathf.Abs(Physics.gravity.y) * displacementMultiplier, 0), transform.position,ForceMode.Acceleration);
                 
                 rigidbody.AddForce(displacementMultiplier * -rigidbody.velocity * waterDrag * Time.fixedDeltaTime, ForceMode.VelocityChange);

@@ -11,7 +11,7 @@ namespace WADE.Codes.ItemsCtrl
         [SerializeField]
         private bool isLockRotation = false;
 
-       [SerializeField] public  ItemStage itemStage = ItemStage.DenialStage;
+       [SerializeField] public  ItemStage itemStage = ItemStage.AngerStage;
         private void Reset()
         {
             var rigidbody = GetComponent<Rigidbody>();
@@ -25,12 +25,26 @@ namespace WADE.Codes.ItemsCtrl
                 rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             }
         }
-       
+
+
+        private void Start()
+        {
+            switch (itemStage)
+            {
+                case ItemStage.AngerStage:
+                    if (transform.GetComponent<AngerCollisionCtrl>() == null)
+                    {
+                        gameObject.AddComponent<AngerCollisionCtrl>();
+                    }
+                    break;
+            }
+        }
     }
 
 
     public enum ItemStage
     {
-        DenialStage
+        DenialStage,
+        AngerStage
     }
 }
