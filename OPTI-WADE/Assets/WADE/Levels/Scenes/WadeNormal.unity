@@ -1795,6 +1795,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AngerObstacles
       objectReference: {fileID: 0}
+    - target: {fileID: 4041947134159444312, guid: 1e8ff852d0efcc549b142dfb4dc8b3a4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4041947134159444313, guid: 1e8ff852d0efcc549b142dfb4dc8b3a4, type: 3}
       propertyPath: m_RootOrder
       value: 16
