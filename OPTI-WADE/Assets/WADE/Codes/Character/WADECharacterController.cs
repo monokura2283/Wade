@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 using WADE.Codes.Core;
 
@@ -20,6 +21,11 @@ namespace WADE.Codes
         public void UpdateLastPosition()
         {
              lastPosition = transform.position;
+        }
+
+        public void RaiseUp()
+        {
+            transform.DOMove(transform.position - Vector3.up * .2f, 1);
         }
     }
 }

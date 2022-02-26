@@ -2,6 +2,7 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using WADE.Codes.CameraMrg;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.ItemsCtrl;
 
@@ -24,7 +25,7 @@ namespace WADE.Codes.Gameplay
         private WADECharacterController _player;
         private SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
-
+        private GenericCamera _gameCamera;
         private List<DanialItemCtrl> _danialItemCtrls;
         
         public DenialGameStage()
@@ -123,6 +124,7 @@ namespace WADE.Codes.Gameplay
                 }
                 _gameMain.characterInteractable = true;
                 _mouseState = false;
+                _gameMain.draggingObject = null;
             }
             
             if (_mouseState) {
@@ -155,6 +157,7 @@ namespace WADE.Codes.Gameplay
             var denialRoot = GameObject.Instantiate(Resources.Load<GameObject>("prefabs/DenialObstacles"));
             _danialItemCtrls = denialRoot.GetComponentsInChildren<DanialItemCtrl>().ToList();
             _player = _gameMain._wadeCharacterController;
+          VirtualCamCtrl.Instance.BindFollowTarget(_player.transform);
         }
 
         private void EnterNextStage()

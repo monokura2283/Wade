@@ -13,7 +13,6 @@ namespace WADE.Codes.InputMrg
         {
             if (Input.GetKeyDown(KeyCode.Q))
             {
-                WADEGameMain.Instance.SwitchNext();
             }
         }
     }

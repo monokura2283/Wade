@@ -1,47 +1,52 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Serialization;
+using WADE.Codes.Gameplay;
 
 namespace WADE.Codes.ItemsCtrl
 {
     public class AngerCollisionCtrl:MonoBehaviour
     {
         [SerializeField]
-        private int CollisonCount = 0;
-
-        [SerializeField] 
-        private int maxCount = 3; // 
+        private int collisionCount = 0;
 
         [SerializeField] private AngerCollisionType _collisionType;
-        private void OnCollisionEnter(Collision other)
+
+        private AngerItemBaseCtrl _angerItemBase;
+        
+        private void Start()
         {
-            var baseProp = other.collider.GetComponent<BasicPropCtrl>();
-            var otherCollisionCtrl = other.collider.GetComponent<AngerCollisionCtrl>();
+            _angerItemBase = GetComponent<AngerItemBaseCtrl>();
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            var baseProp = other.GetComponent<BasicPropCtrl>();
+            var otherCollisionCtrl = other.GetComponent<AngerCollisionCtrl>();
             if (baseProp != null && baseProp.itemStage == ItemStage.AngerStage)
             {
-                if(_collisionType == otherCollisionCtrl._collisionType )
-                    HandleAngerCollision();    
+                HandleAngerCollision();  
+                otherCollisionCtrl.HandleAngerCollision();   
             }
         }
 
-        private void HandleAngerCollision()
+        /// <summary>
+        ///  3 times
+        /// </summary>
+        public void HandleAngerCollision()
         {
-            CollisonCount++;
+            collisionCount++;
+           
             // todo visual change color placeholder
            var maRenderer =  gameObject.GetComponent<MeshRenderer>();
-           float colorVal = 1.0f / 3 * CollisonCount;
+           float colorVal = 1.0f / 3 * collisionCount;
            maRenderer.material.color = new Color(colorVal, colorVal, colorVal);
-            
-           // Over Water
-           if (CollisonCount > 3)
-           {
-               FloatUp();
-           }
-        }
 
-        private void FloatUp()
-        {
-            var rigidbody = GetComponent<Rigidbody>();
-            rigidbody.AddForce(Vector3.up * Physics.gravity.y, ForceMode.Acceleration);
+           if (collisionCount >= _angerItemBase.CollisionMaxCount)
+           {
+               var angerState =  WADEGameMain.Instance._setting.GetComponent<AngerLogicState>();
+               _angerItemBase.CrushItem(angerState.blackHolePoint.position);
+           }
         }
     }
 

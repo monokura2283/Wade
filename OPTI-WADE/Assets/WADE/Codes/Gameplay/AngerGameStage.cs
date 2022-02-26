@@ -6,9 +6,22 @@ namespace WADE.Codes.Gameplay
 {
     public class AngerGameStage:BaseGameStage
     {
+        
+        // hub
         private readonly SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
-        private GameObject obsatcles;
+        //game flow
+        [SerializeField]
+        private int killedCount = 0;
+        // dragging
+        private bool _mouseState;
+        private GameObject target;
+        public Vector3 screenSpace;
+        public Vector3 offset;
+
+        // spawn points
+        private AngerSpawn _angerSpawn;
+       
         
         public AngerGameStage()
         {
@@ -33,7 +46,8 @@ namespace WADE.Codes.Gameplay
         public override void InitializeStage()
         {
             base.InitializeStage();
-            obsatcles = GameObject.Instantiate(Resources.Load<GameObject>("prefabs/AngerObstacles"));
+            var root = GameObject.Instantiate(Resources.Load<GameObject>("prefabs/AngerObstacles"));
+            _angerSpawn = root.GetComponent<AngerSpawn>();
         }
 
         private void EnterNextStage()
@@ -41,12 +55,21 @@ namespace WADE.Codes.Gameplay
             BargainingGameStage bargainingGameStage = new BargainingGameStage();
             _gameMain.SwitchStage(bargainingGameStage);
         }
-        
-        
-        private bool _mouseState;
-        private GameObject target;
-        public Vector3 screenSpace;
-        public Vector3 offset;
+
+        public void CollectItem()
+        {
+            killedCount++;
+            if (killedCount % 2 == 0 && killedCount < _angerSpawn.MaxCount)
+            {
+                _angerSpawn.SpawnItems();
+            }
+
+            if (killedCount >= _angerSpawn.MaxCount)
+            {
+                // clean game stage
+            }
+        }
+      
         
         // private helpers
         private void Dragging()
@@ -54,16 +77,37 @@ namespace WADE.Codes.Gameplay
             if (Input.GetMouseButtonDown (0)) {
  
                 RaycastHit hitInfo;
-                 target = GetClickedObject (out hitInfo);
-                if (target != null && target.GetComponent<BasicPropCtrl>()!= null ) {
-                    _mouseState = true;
-                    screenSpace = Camera.main.WorldToScreenPoint (target.transform.position);
-                    offset = target.transform.position - Camera.main.ScreenToWorldPoint (new Vector3 (Input.mousePosition.x, Input.mousePosition.y, screenSpace.z));
+                target = GetClickedObject (out hitInfo);
+            
+                if (target != null ) {
+                    var angerItem = target.GetComponent<AngerItemBaseCtrl>();
+                    if (angerItem != null && !angerItem.cleared)
+                    {
+                        _mouseState = true;
+                        _gameMain.characterInteractable = false;
+                        screenSpace = Camera.main.WorldToScreenPoint (target.transform.position);
+                        offset = target.transform.position - Camera.main.ScreenToWorldPoint (new Vector3 (Input.mousePosition.x, Input.mousePosition.y, screenSpace.z));
+                        offset.z = 0;
+                        angerItem.GetComponent<Collider>().isTrigger = false;
+                        _gameMain.draggingObject = target;
+                    }
                 }
             }
             if (Input.GetMouseButtonUp (0)) {
+                
+                if (_gameMain.draggingObject != null)
+                {
+                    var angerItem = _gameMain.draggingObject.GetComponent<AngerItemBaseCtrl>();
+                    if (!angerItem.cleared)
+                    {
+                        _gameMain.draggingObject.GetComponent<Collider>().isTrigger = true;
+                    }
+                }
+                _gameMain.characterInteractable = true;
                 _mouseState = false;
+                _gameMain.draggingObject = null;
             }
+            
             if (_mouseState) {
                 //keep track of the mouse position
                 var curScreenSpace = new Vector3 (Input.mousePosition.x, Input.mousePosition.y, screenSpace.z);
@@ -72,7 +116,7 @@ namespace WADE.Codes.Gameplay
                 var curPosition = Camera.main.ScreenToWorldPoint (curScreenSpace) + offset;
  
                 //update the position of the object in the world
-                target.transform.position = curPosition;
+                target.transform.Translate((curPosition - target.transform.position) * Time.deltaTime);
             }
         }
         
@@ -88,10 +132,7 @@ namespace WADE.Codes.Gameplay
 
         private void CleanUp()
         {
-            if (obsatcles != null)
-            {
-                GameObject.Destroy(obsatcles);
-            }
+            
         }
     }
 }
