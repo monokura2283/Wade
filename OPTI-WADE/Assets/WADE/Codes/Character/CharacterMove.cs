@@ -1,0 +1,80 @@
+using System;
+using UnityEngine;
+using WADE.Codes.InputMrg;
+
+namespace WADE.Codes
+{
+    [RequireComponent(typeof(CharacterController))]
+    public class CharacterMove : MonoBehaviour
+    {
+        [SerializeField]
+        private float speed = 1;
+        private CharacterController _player;
+        private SwipeMoveInput _swipeMoveInput;
+        public Animator _animator;
+       [SerializeField]
+        private bool isWalking = false;
+        private bool moveLeft = true;
+        [SerializeField]
+        private float timeCounter = 0;
+        [SerializeField] private float movePeriod = 1;
+        private void Start()
+        {
+            _player = GetComponent<CharacterController>();
+            _swipeMoveInput = GetComponent<SwipeMoveInput>();
+            // bind move event
+            _swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
+            _swipeMoveInput.SwipeRightEvent.AddListener(MoveRight);
+        }
+
+        private void Update()
+        {
+            _animator.SetBool("Walk", isWalking);
+            if (isWalking)
+            {
+                timeCounter += Time.deltaTime;
+                Vector3 move = moveLeft ? Vector3.right : Vector3.left;
+               _player.Move(move  * Time.deltaTime *  speed );
+               if (timeCounter > movePeriod)
+               {
+                   isWalking = false;
+                   timeCounter = 0;
+               }
+            }
+          
+        }
+
+
+        // left =  ( world.x < 0)
+        void MoveLeft()
+        {
+            if(WADEGameMain.Instance.characterInteractable)
+            {
+                _player.transform.localEulerAngles = new Vector3(0, 90, -180);
+                isWalking = true;
+                moveLeft = true;
+            }
+        }
+
+        void MoveRight()
+        {
+        
+            if(WADEGameMain.Instance.characterInteractable)
+            {
+                _player.transform.localEulerAngles = new Vector3(0, 270, -180);
+                isWalking = true;
+                moveLeft = false;
+            }
+        }
+        bool FacingRight()
+        {
+            return Mathf.Abs(transform.localEulerAngles.y - 90) < 1f;
+        }
+
+
+        void ResetAnimation()
+        {
+            _animator.SetBool("Walk",false);
+        }
+    }
+}

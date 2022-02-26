@@ -2,23 +2,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using WADE.Codes.ItemsCtrl;
 
 namespace WADE.Codes.Gameplay
 {
     public class DenialGameLogicState:BaseLogicState
     {
        [SerializeField]
-        private GameObject obstacles;
+        private List<DanialItemCtrl> _danialItemCtrls;
+
+        public float midX = 0;
+        
         public void InitializeObjects()
         {
-           obstacles = Instantiate(Resources.Load<GameObject>("prefabs/DenialObstacles"));
         }
         public void CleanObjects()
         {
-            if (obstacles != null)
-            {
-                Destroy(obstacles);
-            }
+           
         }
 
      

@@ -12,17 +12,20 @@ namespace WADE.Codes
     /// </summary>
     public class WADEGameMain:MonoBehaviourSingleton<WADEGameMain>
     {
-        private BaseGameStage currentStage = null;
-        [SerializeField] private string currentStageName;
+        public BaseGameStage currentStage = null;
+        public bool isTest;
+        public bool characterInteractable = true;
+        public WADECharacterController _wadeCharacterController;
         
-        private void Awake()
-        {
-            
-        }
+        [SerializeField] private string currentStageName;
+        public GameplaySetting _setting;
+        public GameObject draggingObject = null;
 
+        
         private void Start()
         {
-            InitializeScene();
+            if(!isTest)
+                InitializeScene();
         }
 
 
@@ -31,6 +34,14 @@ namespace WADE.Codes
             if (currentStage != null)
             {
                 currentStage.Update();
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (currentStage != null)
+            {
+                currentStage.LateUpdate();
             }
         }
 

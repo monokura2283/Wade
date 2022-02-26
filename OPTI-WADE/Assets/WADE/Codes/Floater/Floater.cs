@@ -12,7 +12,7 @@ namespace WADE.Codes.Floater
         public int floaterCount = 1;
         public float waterDrag = 0.99f;
         public float waterAngularDrag  = 0.5f;
-        
+        private bool isSleep = false;
         [SerializeField]
         private bool isRelative;
         [SerializeField]
@@ -29,6 +29,11 @@ namespace WADE.Codes.Floater
 
         private void FixedUpdate()
         {
+            if (isSleep)
+            {
+                return;
+            }
+            
             rigidbody.AddForceAtPosition(Physics.gravity / floaterCount ,transform.position,ForceMode.Acceleration);
             
             if (transform.position.y < floatingHeight)
@@ -40,6 +45,16 @@ namespace WADE.Codes.Floater
                 rigidbody.AddForce(displacementMultiplier * -rigidbody.velocity * waterDrag * Time.fixedDeltaTime, ForceMode.VelocityChange);
                 // rigidbody.AddForce(displacementMultiplier * -rigidbody.angularVelocity * waterAngularDrag * Time.fixedDeltaTime, ForceMode.VelocityChange);
             }
+        }
+
+        public void Sleep()
+        {
+            isSleep = true;
+        }
+
+        public void Wake()
+        {
+            isSleep = false;
         }
     }
 }

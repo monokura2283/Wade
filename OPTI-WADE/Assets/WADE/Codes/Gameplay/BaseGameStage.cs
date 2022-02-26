@@ -12,17 +12,6 @@ namespace WADE.Codes.Gameplay
         private GameplaySetting _setting = null;
 
 
-        protected GameplaySetting gameSetting
-        {
-            get{
-                if (_setting == null)
-                {
-                    _setting = GameplaySetting.Instance;
-                }
-
-                return _setting;
-            }
-        }
         
         public virtual void InitializeStage()
         {
@@ -35,6 +24,11 @@ namespace WADE.Codes.Gameplay
         }
 
         public virtual void Update()
+        {
+            
+        }
+
+        public virtual void LateUpdate()
         {
             
         }

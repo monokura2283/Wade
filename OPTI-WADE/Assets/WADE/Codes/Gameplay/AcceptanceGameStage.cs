@@ -19,7 +19,7 @@ namespace WADE.Codes.Gameplay
         public override void InitializeStage()
         {
             base.InitializeStage();
-            var logicState =  gameSetting.GetComponent<AcceptanceLogicState>();
+            var logicState =  _gameMain.GetComponent<AcceptanceLogicState>();
             logicState.SwitchColorPostProcessing(false);
         }
 
