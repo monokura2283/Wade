@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.37311953, g: 0.38074014, b: 0.3587274, a: 1}
+  m_IndirectSpecularColor: {r: 0.44464496, g: 0.4941641, b: 0.5734148, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -130,17 +130,13 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1472103591, guid: 1e8ff852d0efcc549b142dfb4dc8b3a4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 5
-      objectReference: {fileID: 0}
     - target: {fileID: 4041947134159444312, guid: 1e8ff852d0efcc549b142dfb4dc8b3a4, type: 3}
       propertyPath: m_Name
       value: AngerObstacles
       objectReference: {fileID: 0}
     - target: {fileID: 4041947134159444312, guid: 1e8ff852d0efcc549b142dfb4dc8b3a4, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4041947134159444313, guid: 1e8ff852d0efcc549b142dfb4dc8b3a4, type: 3}
       propertyPath: m_RootOrder

@@ -1,4 +1,5 @@
-﻿using WADE.Codes.GameMrgs;
+﻿using UnityEngine;
+using WADE.Codes.GameMrgs;
 
 namespace WADE.Codes.Gameplay
 {
@@ -12,6 +13,7 @@ namespace WADE.Codes.Gameplay
             _stageName = "BargainingGameStage";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
+            Debug.Log("Enter Bargaining Stage");
         }
         public override void Update()
         {
