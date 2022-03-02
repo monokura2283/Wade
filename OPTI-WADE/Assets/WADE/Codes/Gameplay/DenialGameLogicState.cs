@@ -8,19 +8,16 @@ namespace WADE.Codes.Gameplay
 {
     public class DenialGameLogicState:BaseLogicState
     {
-       [SerializeField]
-        private List<DanialItemCtrl> _danialItemCtrls;
+        [Header(" limits before clearing stage")]
+        public float maxMoveInX = 0;
 
-        public float midX = 0;
-        
-        public void InitializeObjects()
+        [Header("back zone")] public Transform resetPivot;
+
+        public Vector3 GetBackPosition()
         {
-        }
-        public void CleanObjects()
-        {
-           
+            return resetPivot.position;
         }
 
-     
+      
     }
 }

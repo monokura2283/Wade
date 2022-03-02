@@ -33,6 +33,11 @@ namespace WADE.Codes.Gameplay
             
         }
 
+        public virtual void FixedUpdate()
+        {
+            
+        }
+
         public virtual void SwitchNext()
         {
         }

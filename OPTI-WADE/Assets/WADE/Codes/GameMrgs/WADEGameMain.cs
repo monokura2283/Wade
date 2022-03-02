@@ -45,6 +45,14 @@ namespace WADE.Codes
             }
         }
 
+        private void FixedUpdate()
+        {
+            if (currentStage != null)
+            {
+                currentStage.LateUpdate();
+            }
+        }
+
         private void InitializeScene()
         {
             SwitchStage(new DenialGameStage());
