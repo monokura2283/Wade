@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using WADE.Codes.Helpers;
 using WADE.Codes.InputMrg;
 
 namespace WADE.Codes
@@ -18,6 +19,8 @@ namespace WADE.Codes
         [SerializeField]
         private float timeCounter = 0;
         [SerializeField] private float movePeriod = 1;
+
+        public bool validSwipe = false;
         private void Start()
         {
             _player = GetComponent<CharacterController>();
@@ -41,6 +44,20 @@ namespace WADE.Codes
                    timeCounter = 0;
                }
             }
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                var selected =  DragRigidbodyHelper.Instance.GetRigidbodyFromMouseClick();
+                if (selected != null && selected.gameObject.name == this.name)
+                {
+                    validSwipe = true;
+                }
+            }
+
+            if (Input.GetMouseButtonUp(0))
+            {
+                validSwipe = false;
+            }
           
         }
 
@@ -48,7 +65,7 @@ namespace WADE.Codes
         // left =  ( world.x < 0)
         void MoveLeft()
         {
-            if(WADEGameMain.Instance.characterInteractable)
+            if(WADEGameMain.Instance.characterInteractable && validSwipe)
             {
                 _player.transform.localEulerAngles = new Vector3(0, 90, -180);
                 isWalking = true;
@@ -59,7 +76,7 @@ namespace WADE.Codes
         void MoveRight()
         {
         
-            if(WADEGameMain.Instance.characterInteractable)
+            if(WADEGameMain.Instance.characterInteractable && validSwipe)
             {
                 _player.transform.localEulerAngles = new Vector3(0, 270, -180);
                 isWalking = true;
@@ -76,5 +93,7 @@ namespace WADE.Codes
         {
             _animator.SetBool("Walk",false);
         }
+
+      
     }
 }

@@ -257,18 +257,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -5243440587304541673, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_Height
-      value: 3.17
-      objectReference: {fileID: 0}
-    - target: {fileID: -5243440587304541673, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_Radius
-      value: 0.34
-      objectReference: {fileID: 0}
-    - target: {fileID: -5243440587304541673, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_Center.y
-      value: 0.8
-      objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_RootOrder
       value: 1

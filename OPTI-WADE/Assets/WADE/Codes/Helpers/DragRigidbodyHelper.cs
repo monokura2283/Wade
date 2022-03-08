@@ -68,6 +68,26 @@ namespace WADE.Codes.Helpers
 
             return null;
         }
+        
+        public GameObject GetRigidbodyCharacter()
+        {
+            RaycastHit hitInfo = new RaycastHit();
+            Ray ray = targetCamera.ScreenPointToRay(Input.mousePosition);
+            int layerMask = LayerMask.NameToLayer("Character");
+            bool hit = Physics.Raycast(ray, out hitInfo,1000,layerMask);
+            if (hit)
+            {
+                if (hitInfo.collider.gameObject.GetComponent<Rigidbody>())
+                {
+                    selectionDistance = Vector3.Distance(ray.origin, hitInfo.point);
+                    originalScreenTargetPosition = targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance));
+                    originalRigidbodyPos = hitInfo.collider.transform.position;
+                    return hitInfo.collider.gameObject;
+                }
+            }
+
+            return null;
+        }
 
         public void SetMove(bool move)
         {
