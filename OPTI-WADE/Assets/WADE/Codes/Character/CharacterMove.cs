@@ -26,7 +26,7 @@ namespace WADE.Codes
             _player = GetComponent<CharacterController>();
             _swipeMoveInput = GetComponent<SwipeMoveInput>();
             // bind move event
-            _swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
+            //_swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
             _swipeMoveInput.SwipeRightEvent.AddListener(MoveRight);
         }
 
