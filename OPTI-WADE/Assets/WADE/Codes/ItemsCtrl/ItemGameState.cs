@@ -5,6 +5,7 @@ namespace WADE.Codes.ItemsCtrl
         Normal,
         Return,
         Dragging,
-        Dead
+        Dead,
+        Crushing,
     }
 }
