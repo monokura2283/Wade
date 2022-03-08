@@ -8,7 +8,7 @@ namespace WADE.Codes
     public class CharacterMove : MonoBehaviour
     {
         [SerializeField]
-        private float speed = 1;
+        private float speed = 0.6f;
         private CharacterController _player;
         private SwipeMoveInput _swipeMoveInput;
         public Animator _animator;

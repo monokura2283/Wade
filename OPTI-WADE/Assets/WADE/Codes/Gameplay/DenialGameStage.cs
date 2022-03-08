@@ -89,7 +89,7 @@ namespace WADE.Codes.Gameplay
             if (!clearStage && _player.transform.position.x 
                 < state.GetComponent<DenialGameLogicState>().maxMoveInX)
             {
-                 _player.ResetLastPosition();
+                _player.UpdateLastPosition();//_player.ResetLastPosition();
             }
             else
             {
