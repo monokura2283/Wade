@@ -86,12 +86,12 @@ namespace WADE.Codes.Gameplay
         {
             var state = WADEGameMain.Instance._setting;
             if(state == null || _player == null ) return;
-            if (!clearStage && _player.transform.position.x 
-                < state.GetComponent<DenialGameLogicState>().maxMoveInX)
-            {
-                _player.UpdateLastPosition();//_player.ResetLastPosition();
-            }
-            else
+            // if (!clearStage && _player.transform.position.x 
+            //     < state.GetComponent<DenialGameLogicState>().maxMoveInX)
+            // {
+            //     _player.UpdateLastPosition();//_player.ResetLastPosition();
+            // }
+            // else
             {
                 _player.UpdateLastPosition();
             }
