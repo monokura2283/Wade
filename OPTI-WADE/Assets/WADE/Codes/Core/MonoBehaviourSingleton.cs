@@ -15,11 +15,11 @@ namespace WADE.Codes.Core
                     if (objs.Length > 1) {
                         Debug.LogError ("There is more than one " + typeof(T).Name + " in the scene.");
                     }
-                    if (_instance == null) {
-                        GameObject obj = new GameObject ();
-                        obj.hideFlags = HideFlags.HideAndDontSave;
-                        _instance = obj.AddComponent<T> ();
-                    }
+                    // if (_instance == null) {
+                    //     GameObject obj = new GameObject ();
+                    //     obj.hideFlags = HideFlags.HideAndDontSave;
+                    //     _instance = obj.AddComponent<T> ();
+                    // }
                 }
                 return _instance;
             }

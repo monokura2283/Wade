@@ -147,9 +147,6 @@ namespace WADE.Codes.Gameplay
             _gameMain._wadeCharacterController = GameObject
                 .Instantiate(Resources.Load<GameObject>("prefabs/WadeMainCharacter"))
                 .GetComponent<WADECharacterController>();
-            var denialRoot = GameObject.Instantiate(Resources.Load<GameObject>("prefabs/DenialObstacles"));
-            denialRoot.transform.position = Vector3.zero;
-            _danialItemCtrls = denialRoot.GetComponentsInChildren<DenialItemCtrl>().ToList();
             _player = _gameMain._wadeCharacterController;
           VirtualCamCtrl.Instance.BindFollowTarget(_player.transform);
           isLoaded = true;
