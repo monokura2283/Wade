@@ -75,7 +75,7 @@ namespace WADE.Codes.Gameplay
         private void CheckCleared()
         {
             if(clearStage || _danialItemCtrls == null) return;
-             var item = _danialItemCtrls.Find(a => a.cleared == false);
+             var item = _danialItemCtrls.Find(a => a.waitToClean == false);
              if (item == null)
              {
                  clearStage = true;
@@ -112,7 +112,7 @@ namespace WADE.Codes.Gameplay
                 if (selectedRigidbody)
                 {
                     var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
-                    if (denialCtrl != null && !denialCtrl.cleared)
+                    if (denialCtrl != null && !denialCtrl.waitToClean)
                     {
                         denialCtrl.SetDragging();
                         DragRigidbodyHelper.Instance.SetMove(true);
