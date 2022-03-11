@@ -29,6 +29,9 @@ namespace WADE.Codes.Triggers
         A_WAVE_2, 
         B_WAVE_1, 
         B_WAVE_2, 
+        C_WAVE_0, 
+        D_WAVE_TRAP, 
+        D_WAVE_BUBBLE, 
     }
 }
 

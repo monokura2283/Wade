@@ -1171,6 +1171,7 @@ GameObject:
   - component: {fileID: 466597099}
   - component: {fileID: 466597098}
   - component: {fileID: 466597097}
+  - component: {fileID: 466597100}
   m_Layer: 0
   m_Name: D_BubbleDisappear
   m_TagString: Untagged
@@ -1203,7 +1204,7 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 1, y: 1, z: 2.37}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &466597098
 MeshRenderer:
@@ -1254,6 +1255,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 466597095}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &466597100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466597095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e528dee329f8e40925ad5fc1ae0ac9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waveType: 7
 --- !u!1 &505817114
 GameObject:
   m_ObjectHideFlags: 0
@@ -1418,6 +1432,7 @@ GameObject:
   - component: {fileID: 660926003}
   - component: {fileID: 660926002}
   - component: {fileID: 660926001}
+  - component: {fileID: 660926004}
   m_Layer: 0
   m_Name: D_Trap
   m_TagString: Untagged
@@ -1450,7 +1465,7 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 1, y: 1, z: 2.37}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &660926002
 MeshRenderer:
@@ -1501,6 +1516,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 660925999}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &660926004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660925999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e528dee329f8e40925ad5fc1ae0ac9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waveType: 6
 --- !u!1001 &693690631
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2872,6 +2900,7 @@ GameObject:
   - component: {fileID: 1181223638}
   - component: {fileID: 1181223637}
   - component: {fileID: 1181223636}
+  - component: {fileID: 1181223639}
   m_Layer: 0
   m_Name: C_ThrowStairs
   m_TagString: Untagged
@@ -2904,7 +2933,7 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 1, y: 1, z: 2.37}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1181223637
 MeshRenderer:
@@ -2955,6 +2984,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1181223634}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1181223639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181223634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e528dee329f8e40925ad5fc1ae0ac9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waveType: 5
 --- !u!1 &1226936730
 GameObject:
   m_ObjectHideFlags: 0
