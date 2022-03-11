@@ -70,7 +70,10 @@ namespace WADE.Codes.ItemsCtrl
 
         public void LoseDragging()
         {
-            itemRunningState = ItemGameState.Normal;
+            if (itemRunningState == ItemGameState.Dragging)
+            {
+                itemRunningState = ItemGameState.Normal;
+            }
             _rigidbody.drag = idleDrag;
         }
 
@@ -91,6 +94,7 @@ namespace WADE.Codes.ItemsCtrl
                 {
                     factor = 0;
                     GetComponent<Collider>().enabled = true;
+                    _floater.enabled = true;
                     itemRunningState = ItemGameState.Normal;
                 }
                 
