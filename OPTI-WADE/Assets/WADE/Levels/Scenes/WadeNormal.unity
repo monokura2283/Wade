@@ -1054,7 +1054,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb0b234d623120d47b74ce57e75a05d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _prefabs: []
+  _prefabs:
+  - {fileID: 4523425207614570001, guid: a7b38b09d57371f42b6f1ac3211b5e42, type: 3}
+  - {fileID: 4523425207614570001, guid: a7b38b09d57371f42b6f1ac3211b5e42, type: 3}
+  - {fileID: 4523425207614570001, guid: a7b38b09d57371f42b6f1ac3211b5e42, type: 3}
+  - {fileID: 4523425207614570001, guid: a7b38b09d57371f42b6f1ac3211b5e42, type: 3}
   _pivots:
   - {fileID: 1042558176}
   - {fileID: 1042558175}
