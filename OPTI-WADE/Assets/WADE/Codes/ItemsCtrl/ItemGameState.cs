@@ -7,5 +7,11 @@ namespace WADE.Codes.ItemsCtrl
         Dragging,
         Dead,
         Crushing,
+      
+        C_InWater,
+        C_Drag,
+        C_InBowl,
+        C_Falling,
+        C_Respawning
     }
 }

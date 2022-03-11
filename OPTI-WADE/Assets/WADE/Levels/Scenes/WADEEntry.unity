@@ -270,6 +270,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 222789578969201417, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
+      propertyPath: m_Icon
+      value: 
+      objectReference: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
     - target: {fileID: 222789580069901180, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
       propertyPath: m_Name
       value: Debugger
@@ -318,6 +322,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 222789580300775511, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
+      propertyPath: m_Icon
+      value: 
+      objectReference: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
 --- !u!1001 &4111443254555794933
