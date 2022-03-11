@@ -22,7 +22,7 @@ namespace WADE.Codes.Triggers
         {
             if (prefab != null)
             {
-                var item = Instantiate(prefab,pivotPosition.position,Quaternion.identity);
+                var item = Instantiate(prefab,pivotPosition.position,prefab.transform.rotation);
                 DenialSpawn.Instance.CollectItem(item);
             }
         }
