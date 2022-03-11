@@ -22,6 +22,7 @@ namespace WADE.Codes.ItemsCtrl
 
         private Floater.Floater _floater;
         private Rigidbody _rigidbody;
+        private Collider _collider;
         private Vector3 spawnPosition;
         
         private void Start()
@@ -29,6 +30,7 @@ namespace WADE.Codes.ItemsCtrl
             itemRunningState = ItemGameState.Normal;
             _rigidbody = GetComponent<Rigidbody>();
             _rigidbody.maxAngularVelocity = 2;
+            _collider = GetComponent<Collider>();
             _floater = GetComponent<Floater.Floater>();
         }
 
@@ -41,6 +43,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             _floater.enabled = false;
             _rigidbody.useGravity = true;
+            _collider.enabled = false;
         }
         
         /// <summary>

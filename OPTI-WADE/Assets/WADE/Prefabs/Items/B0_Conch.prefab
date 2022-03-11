@@ -13,10 +13,10 @@ GameObject:
   - component: {fileID: 2722024870656761796}
   - component: {fileID: 3604857257309029180}
   - component: {fileID: 3604857257309029183}
-  - component: {fileID: 3604857257309029182}
   - component: {fileID: -3585900008029345752}
   - component: {fileID: 277470619759896610}
   - component: {fileID: 5760883971692148850}
+  - component: {fileID: -4318500593745207836}
   m_Layer: 0
   m_Name: B0_Conch
   m_TagString: Untagged
@@ -119,19 +119,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 56
   m_CollisionDetection: 0
---- !u!65 &3604857257309029182
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4523425207614570001}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 0.016540624, y: 0.031441618, z: 0.016623395}
-  m_Center: {x: -4.656613e-10, y: 0, z: 0.0000051055104}
 --- !u!114 &-3585900008029345752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,3 +165,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   collisionCount: 0
   _collisionType: 0
+--- !u!64 &-4318500593745207836
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4523425207614570001}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6423405641550180272, guid: 6d06c8ff36db0bc48bebf5d927171d16, type: 3}

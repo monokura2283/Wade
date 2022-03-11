@@ -121,7 +121,7 @@ MonoBehaviour:
   waterDrag: 3
   waterAngularDrag: 0.5
   isRelative: 0
-  floatingHeight: 0.56
+  floatingHeight: 1.24
 --- !u!114 &7059185877695925142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,10 +146,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3129ca1322e3da842aac3e7522b6c9f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clearY: -0.75
-  cleared: 0
+  clearY: -0.4
   maxAngularVelocity: 2
-  gameState: 0
+  itemGameState: 0
 --- !u!135 &1875563275423659953
 SphereCollider:
   m_ObjectHideFlags: 0

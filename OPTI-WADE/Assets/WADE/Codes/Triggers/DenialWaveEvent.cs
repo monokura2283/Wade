@@ -31,7 +31,7 @@ namespace WADE.Codes.Triggers
         {
             foreach (var prefab in _prefabs)
             {
-                var item = Instantiate(prefab,_pivots[count].position,Quaternion.identity);
+                var item = Instantiate(prefab,_pivots[count].position,prefab.transform.rotation);
                 item.name = prefab.name + "_" + count;
                 count++;
             }

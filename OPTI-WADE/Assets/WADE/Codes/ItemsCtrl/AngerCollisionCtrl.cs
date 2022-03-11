@@ -24,7 +24,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             var baseProp = other.transform.GetComponent<AngerItemBaseCtrl>();
             var otherCollisionCtrl = other.transform.GetComponent<AngerCollisionCtrl>();
-            if (baseProp != null && _collisionType == otherCollisionCtrl._collisionType)
+            if (baseProp != null && _collisionType == otherCollisionCtrl._collisionType && other.relativeVelocity.magnitude > 1.5f)
             {
                 collisionCount ++;
                 HandleAngerCollision(collisionCount);  

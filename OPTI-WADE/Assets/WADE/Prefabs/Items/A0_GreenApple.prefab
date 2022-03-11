@@ -127,10 +127,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3129ca1322e3da842aac3e7522b6c9f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clearY: -0.75
-  cleared: 0
+  clearY: -0.4
   maxAngularVelocity: 2
-  gameState: 0
+  itemGameState: 0
 --- !u!114 &-5438892782963917824
 MonoBehaviour:
   m_ObjectHideFlags: 0
