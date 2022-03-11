@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes.ItemsCtrl;
 
@@ -6,9 +7,17 @@ namespace WADE.Codes.Triggers
     public class DenialWaveEvent : WadeTriggerEvent
     {
         
-        public GameObject prefab;
-        [Header("Spawn Position")]
-        public Transform pivotPosition;
+        public List<GameObject> _prefabs = new List<GameObject>();
+        public List<Transform> _pivots = new List<Transform>();
+        private int maxCount;
+        private int count;
+
+        private void Start()
+        {
+            //  unable items
+            maxCount = _prefabs.Count;
+        }
+        
         /// <summary>
         ///  spawn the next round
         /// </summary>
@@ -20,10 +29,11 @@ namespace WADE.Codes.Triggers
 
         private void SpawnItem()
         {
-            if (prefab != null)
+            foreach (var prefab in _prefabs)
             {
-                var item = Instantiate(prefab,pivotPosition.position,prefab.transform.rotation);
-                DenialSpawn.Instance.CollectItem(item);
+                var item = Instantiate(prefab,_pivots[count].position,Quaternion.identity);
+                item.name = prefab.name + "_" + count;
+                count++;
             }
         }
     }

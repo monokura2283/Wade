@@ -410,8 +410,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62ebbc190b981c8418d97c5b3fa76bb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefab: {fileID: 2806618000791936043, guid: 7f82cdb374f75954687d86499c977b6d, type: 3}
-  pivotPosition: {fileID: 8742313143228350452}
+  _prefabs:
+  - {fileID: 8736351776724063525, guid: a524267f5c050454bb992a99b0ec0ae3, type: 3}
+  _pivots:
+  - {fileID: 8742313143228350452}
 --- !u!114 &153868764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2772,8 +2774,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62ebbc190b981c8418d97c5b3fa76bb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefab: {fileID: 8736351776724063525, guid: a524267f5c050454bb992a99b0ec0ae3, type: 3}
-  pivotPosition: {fileID: 8742313143228350450}
+  _prefabs:
+  - {fileID: 8736351776724063525, guid: a524267f5c050454bb992a99b0ec0ae3, type: 3}
+  _pivots:
+  - {fileID: 8742313143228350450}
 --- !u!1 &1162413804
 GameObject:
   m_ObjectHideFlags: 0
@@ -4362,8 +4366,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62ebbc190b981c8418d97c5b3fa76bb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefab: {fileID: 9091552190023516831, guid: 924bcc0f19cd15d41a844b7d185a4390, type: 3}
-  pivotPosition: {fileID: 8742313143228350451}
+  _prefabs:
+  - {fileID: 8736351776724063525, guid: a524267f5c050454bb992a99b0ec0ae3, type: 3}
+  _pivots:
+  - {fileID: 8742313143228350451}
 --- !u!114 &1588433413
 MonoBehaviour:
   m_ObjectHideFlags: 0
