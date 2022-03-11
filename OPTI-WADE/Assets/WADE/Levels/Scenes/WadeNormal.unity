@@ -4516,9 +4516,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _prefabs:
+  - {fileID: 2285626630468704503, guid: 2d77e6d78c947904ea059b8d7883c6d3, type: 3}
   - {fileID: 9091552190023516831, guid: 924bcc0f19cd15d41a844b7d185a4390, type: 3}
   - {fileID: 5737936775798003849, guid: 3b7d550e8194fba46a84c6466ce6adc9, type: 3}
-  - {fileID: 8736351776724063525, guid: a524267f5c050454bb992a99b0ec0ae3, type: 3}
   _pivots:
   - {fileID: 8742313143228350451}
   - {fileID: 8742313143228350455}
