@@ -16,11 +16,13 @@ namespace WADE.Codes.ItemsCtrl
         [SerializeField] private float idleDrag = 30;
         [Header("运行时状态")]
         [SerializeField] private ItemGameState itemRunningState;
+
+        [Header("丢失拖拽高度")] private float loseDragHeight = 0;
        [HideInInspector] public int CollisionMaxCount => collisionMaxCount;
 
         private Floater.Floater _floater;
         private Rigidbody _rigidbody;
-        private Vector3 _backDestination;
+        private Vector3 spawnPosition;
         
         private void Start()
         {
@@ -40,24 +42,31 @@ namespace WADE.Codes.ItemsCtrl
             _floater.enabled = false;
             _rigidbody.useGravity = true;
         }
-
-     
         
         /// <summary>
         ///  change the drag
         /// </summary>
         public void SetDragging()
         {
+            itemRunningState = ItemGameState.Dragging;
             _rigidbody.drag = draggingDrag;
         }
-        
-      
 
 
-        public bool IsDead()
+        private void FixedUpdate()
         {
-            return itemRunningState == ItemGameState.Dead;
+            if (itemRunningState == ItemGameState.Dragging)
+            {
+                if (transform.position.y < loseDragHeight)
+                {
+                    GetComponent<Collider>().enabled = false;
+                    ThrowBack();
+                }
+            }
+            
+            UpdateBackMoving(); 
         }
+
 
         public void LoseDragging()
         {
@@ -72,27 +81,45 @@ namespace WADE.Codes.ItemsCtrl
             float factor = 1;
             if (itemRunningState == ItemGameState.Return)
             {
-                var dist =  Vector2.Distance(_backDestination, transform.position);
+                var dist =  Vector2.Distance(spawnPosition, transform.position);
                 if (dist < .8)
                 {
                     factor = dist;
                 }
  
-                _rigidbody.velocity = (_backDestination - transform.position).normalized * factor ;
+                if (dist < 0.3)
+                {
+                    factor = 0;
+                    GetComponent<Collider>().enabled = true;
+                    itemRunningState = ItemGameState.Normal;
+                }
+                
+                _rigidbody.velocity = (spawnPosition - transform.position).normalized * factor ;
             }
         }
         
-        public void ThrowBack(Vector3 backPosition)
+        public void ThrowBack()
         {
             itemRunningState = ItemGameState.Return;
             _floater.enabled = false;
             _rigidbody.velocity = Vector3.zero;
-            var revertDir = (backPosition - transform.position).normalized;
+            var revertDir = (spawnPosition - transform.position).normalized;
             _rigidbody.velocity = revertDir;
-            _backDestination = backPosition;
         }
 
-        #endregion    
+        #endregion
+
+        #region Status
+        public bool IsDead()
+        {
+            return itemRunningState == ItemGameState.Dead;
+        }
+
+        public void SetSpawnPosition(Vector3 pos)
+        {
+            spawnPosition = pos;
+        }
+        #endregion
     }
     
     

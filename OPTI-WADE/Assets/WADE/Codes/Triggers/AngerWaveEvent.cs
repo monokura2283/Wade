@@ -29,7 +29,9 @@ namespace WADE.Codes.Triggers
         {
             foreach (var prefab in _prefabs)
             {
-                var item = Instantiate(prefab,_pivots[count].position,Quaternion.identity);
+                var spawnPos = _pivots[count].position;
+                var item = Instantiate(prefab,spawnPos,Quaternion.identity);
+                item.GetComponent<AngerItemBaseCtrl>().SetSpawnPosition(spawnPos);
                 item.name = prefab.name + "_" + count;
                 count++;
             }
