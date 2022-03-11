@@ -97,7 +97,7 @@ Rigidbody:
   m_Mass: 1
   m_Drag: 0
   m_AngularDrag: 0.05
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 56
@@ -121,7 +121,7 @@ MonoBehaviour:
   waterDrag: 3
   waterAngularDrag: 0.5
   isRelative: 0
-  floatingHeight: 0.72
+  floatingHeight: 0.52
 --- !u!114 &340245548372408036
 MonoBehaviour:
   m_ObjectHideFlags: 0
