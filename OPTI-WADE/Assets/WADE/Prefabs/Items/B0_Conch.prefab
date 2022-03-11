@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3604857257309029183}
   - component: {fileID: 3604857257309029182}
   - component: {fileID: -3585900008029345752}
+  - component: {fileID: 277470619759896610}
   m_Layer: 0
   m_Name: B0_Conch
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   m_GameObject: {fileID: 4523425207614570001}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.0026092231, y: 0.0018269361, z: -0.00066771044}
-  m_LocalScale: {x: 20, y: 20, z: 20}
+  m_LocalScale: {x: 15, y: 15, z: 15}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -63,7 +64,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5561349426305759274, guid: 6d06c8ff36db0bc48bebf5d927171d16, type: 3}
+  - {fileID: 2100000, guid: d56c2f7594929a145b971cb9c3613731, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -113,7 +114,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 8
+  m_Constraints: 56
   m_CollisionDetection: 0
 --- !u!65 &3604857257309029182
 BoxCollider:
@@ -148,3 +149,15 @@ MonoBehaviour:
   waterAngularDrag: 0.5
   isRelative: 0
   floatingHeight: 0.56
+--- !u!114 &277470619759896610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4523425207614570001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca650d7e1b9e9fe48bba1327a3537b3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

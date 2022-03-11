@@ -138,7 +138,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 2
   m_Height: 3.17
-  m_Radius: 0.34
+  m_Radius: 0.16
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -151,7 +151,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3514923852745450809}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b83e6614e9eca5e4eab34a47b8d97143, type: 2}
   m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.155

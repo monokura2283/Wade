@@ -12,6 +12,7 @@ using System.Collections;
 */
 public class Wind : MonoBehaviour {
 	
+	public Vector3 windDirection = new Vector3(1,1,0);
 	public float lift = 30.0f;
 	public bool onlyAffectInteractableItems = false;
 
@@ -20,23 +21,24 @@ public class Wind : MonoBehaviour {
 			GetComponent<Collider>().isTrigger = true; //Force Trigger
 		}
 		lift = lift / 100.0f;
+		windDirection = windDirection.normalized;
 	}
 	
 	void OnTriggerStay(Collider other){
 		if(other.GetComponent<Rigidbody>()){
 			if (onlyAffectInteractableItems) {
 				if (other.GetComponent<InteractableItem> ()) {
-					other.GetComponent<Rigidbody> ().AddForce (lift * transform.up, ForceMode.Impulse);
+					other.GetComponent<Rigidbody> ().AddForce (lift * windDirection, ForceMode.Impulse);
 				}
 			} else {
-				other.GetComponent<Rigidbody> ().AddForce (lift * transform.up, ForceMode.Impulse);
+				other.GetComponent<Rigidbody> ().AddForce (lift * windDirection, ForceMode.Impulse);
 			}
 		}
 	}
 
 	void OnDrawGizmos(){
 		Gizmos.color = Color.cyan;
-		Gizmos.DrawLine (transform.position, transform.position + transform.up * 1.0f);
+		Gizmos.DrawLine (transform.position, transform.position + windDirection * 1.0f);
 		Gizmos.color = Color.red;
 		Gizmos.DrawWireSphere (transform.position, 0.1f);
 	}

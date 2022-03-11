@@ -91,7 +91,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - _AffectedbyTurbulence: 1
-    - _Angle1: -42.84
+    - _Angle1: 137.16
     - _Angle2: -180
     - _AngleFoam1: 21.54
     - _AngleFoam2: 0
