@@ -626,7 +626,7 @@ GameObject:
   - component: {fileID: 272334049}
   - component: {fileID: 272334048}
   - component: {fileID: 272334047}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: WindZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
