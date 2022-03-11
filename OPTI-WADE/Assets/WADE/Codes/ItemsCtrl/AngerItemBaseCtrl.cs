@@ -8,11 +8,15 @@ namespace WADE.Codes.ItemsCtrl
 {
     public class AngerItemBaseCtrl : MonoBehaviour
     {
+        [Header("碰撞次数")]
         [SerializeField]        
         private int collisionMaxCount = 3; // 
-
+        [Header("刚体参数")]
+        [SerializeField] private float draggingDrag = 5;
+        [SerializeField] private float idleDrag = 30;
+        [Header("运行时状态")]
         [SerializeField] private ItemGameState itemRunningState;
-        public int CollisionMaxCount => collisionMaxCount;
+       [HideInInspector] public int CollisionMaxCount => collisionMaxCount;
 
         private Floater.Floater _floater;
         private Rigidbody _rigidbody;
@@ -33,37 +37,36 @@ namespace WADE.Codes.ItemsCtrl
 
         public void CrushItem(Vector3 destination)
         {
-            GetComponent<Collider>().enabled = false;
-            var rigidbody = GetComponent<Rigidbody>();
-            if (rigidbody != null)
-            {
-                rigidbody.velocity = Vector3.zero;
-                rigidbody.Sleep();
-            }
-            // float
-            transform.DOMove(destination, 1.3f).OnComplete(() =>
-            {
-                CleanSelf();
-                var stage = (AngerGameStage) WADEGameMain.Instance.currentStage;
-                stage.CollectItem();
-            });
+            _floater.enabled = false;
+            _rigidbody.useGravity = true;
         }
 
-        public void ThrowBack(Vector3 backPosition)
-        {
-            itemRunningState = ItemGameState.Return;
-            _floater.enabled = false;
-            _rigidbody.velocity = Vector3.zero;
-            var revertDir = (backPosition - transform.position).normalized;
-            _rigidbody.velocity = revertDir;
-            _backDestination = backPosition;
-        }
+     
         
+        /// <summary>
+        ///  change the drag
+        /// </summary>
         public void SetDragging()
         {
-            
+            _rigidbody.drag = draggingDrag;
         }
         
+      
+
+
+        public bool IsDead()
+        {
+            return itemRunningState == ItemGameState.Dead;
+        }
+
+        public void LoseDragging()
+        {
+            itemRunningState = ItemGameState.Normal;
+            _rigidbody.drag = idleDrag;
+        }
+
+        #region MovingBack
+
         private void UpdateBackMoving()
         {
             float factor = 1;
@@ -78,17 +81,18 @@ namespace WADE.Codes.ItemsCtrl
                 _rigidbody.velocity = (_backDestination - transform.position).normalized * factor ;
             }
         }
-
-
-        public bool IsDead()
+        
+        public void ThrowBack(Vector3 backPosition)
         {
-            return itemRunningState == ItemGameState.Dead;
+            itemRunningState = ItemGameState.Return;
+            _floater.enabled = false;
+            _rigidbody.velocity = Vector3.zero;
+            var revertDir = (backPosition - transform.position).normalized;
+            _rigidbody.velocity = revertDir;
+            _backDestination = backPosition;
         }
 
-        public void LoseDragging()
-        {
-            itemRunningState = ItemGameState.Normal;
-        }
+        #endregion    
     }
     
     

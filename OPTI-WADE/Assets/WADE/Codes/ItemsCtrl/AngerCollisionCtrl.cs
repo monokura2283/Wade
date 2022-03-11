@@ -7,9 +7,10 @@ namespace WADE.Codes.ItemsCtrl
 {
     public class AngerCollisionCtrl:MonoBehaviour
     {
+        [Header("当前碰撞次数")]
         [SerializeField]
         private int collisionCount = 0;
-
+        [Header("碰撞类型， 一致类型才可生效")]
         [SerializeField] private AngerCollisionType _collisionType;
 
         private AngerItemBaseCtrl _angerItemBase;
@@ -19,40 +20,42 @@ namespace WADE.Codes.ItemsCtrl
             _angerItemBase = GetComponent<AngerItemBaseCtrl>();
         }
 
-        private void OnTriggerEnter(Collider other)
+        private void OnCollisionEnter (Collision other)
         {
-            var baseProp = other.GetComponent<BasicPropCtrl>();
-            var otherCollisionCtrl = other.GetComponent<AngerCollisionCtrl>();
-            if (baseProp != null && baseProp.itemStage == ItemStage.AngerStage)
+            var baseProp = other.transform.GetComponent<AngerItemBaseCtrl>();
+            var otherCollisionCtrl = other.transform.GetComponent<AngerCollisionCtrl>();
+            if (baseProp != null && _collisionType == otherCollisionCtrl._collisionType)
             {
-                HandleAngerCollision();  
-                otherCollisionCtrl.HandleAngerCollision();   
+                collisionCount ++;
+                HandleAngerCollision(collisionCount);  
+                Debug.Log($"{gameObject.name} , {collisionCount}");
             }
         }
 
         /// <summary>
         ///  3 times
         /// </summary>
-        public void HandleAngerCollision()
+        private void HandleAngerCollision(int count)
         {
-            collisionCount++;
-           
+            collisionCount = count;
+            
             // todo visual change color placeholder
            var maRenderer =  gameObject.GetComponent<MeshRenderer>();
            float colorVal = 1.0f / 3 * collisionCount;
            maRenderer.material.color = new Color(colorVal, colorVal, colorVal);
 
+           // float up
            if (collisionCount >= _angerItemBase.CollisionMaxCount)
            {
-               var angerState =  WADEGameMain.Instance._setting.GetComponent<AngerLogicState>();
-               _angerItemBase.CrushItem(angerState.blackHolePoint.position);
+               _angerItemBase.CrushItem(transform.position);
            }
         }
     }
 
     public enum AngerCollisionType
     {
-        CUBE,
-        SPHERE
+        Conch,
+        Marble,
+        Vase
     }
 }

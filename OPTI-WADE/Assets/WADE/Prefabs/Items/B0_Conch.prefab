@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3604857257309029183}
   - component: {fileID: 3604857257309029182}
   - component: {fileID: -3585900008029345752}
+  - component: {fileID: -3701031605599927996}
   m_Layer: 0
   m_Name: B0_Conch
   m_TagString: Untagged
@@ -98,6 +99,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   collisionMaxCount: 3
+  draggingDrag: 5
+  idleDrag: 30
   itemRunningState: 0
 --- !u!54 &3604857257309029183
 Rigidbody:
@@ -148,3 +151,17 @@ MonoBehaviour:
   waterAngularDrag: 0.5
   isRelative: 0
   floatingHeight: 0.56
+--- !u!114 &-3701031605599927996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4523425207614570001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39c6e854db424e358a7ef8fa3e8aeec4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collisionCount: 0
+  _collisionType: 0

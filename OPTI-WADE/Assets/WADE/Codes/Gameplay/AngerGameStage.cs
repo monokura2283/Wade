@@ -19,11 +19,6 @@ namespace WADE.Codes.Gameplay
         private Rigidbody selectedRigidbody;
         private bool isLoaded = false;
 
-        // spawn points
-        private AngerSpawn _angerSpawn;
-       
-        
-        
         public AngerGameStage()
         {
             _stageName = "AngerStage";
@@ -90,8 +85,6 @@ namespace WADE.Codes.Gameplay
         public override void InitializeStage()
         {
             base.InitializeStage();
-            var root = GameObject.Instantiate(Resources.Load<GameObject>("prefabs/AngerObstacles"));
-            _angerSpawn = root.GetComponent<AngerSpawn>();
             isLoaded = true;
         }
 
@@ -103,16 +96,7 @@ namespace WADE.Codes.Gameplay
 
         public void CollectItem()
         {
-            killedCount++;
-            if (killedCount % 2 == 0 && killedCount < _angerSpawn.MaxCount)
-            {
-                _angerSpawn.SpawnItems();
-            }
-
-            if (killedCount >= _angerSpawn.MaxCount)
-            {
-                // clean game stage
-            }
+           
         }
       
         private void CleanUp()

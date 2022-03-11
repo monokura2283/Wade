@@ -30,7 +30,7 @@ namespace WADE.Codes.Triggers
             foreach (var prefab in _prefabs)
             {
                 var item = Instantiate(prefab,_pivots[count].position,Quaternion.identity);
-                DenialSpawn.Instance.CollectItem(item);
+                item.name = prefab.name + "_" + count;
                 count++;
             }
         }
