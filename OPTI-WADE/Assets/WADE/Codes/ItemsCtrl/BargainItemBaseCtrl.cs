@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -14,7 +15,11 @@ namespace WADE.Codes.ItemsCtrl
         private Vector3 spawnPosition;
         private float fallingTime = 0;
 
+        private bool isJumped = false;
+        private float jumpCounter = 0;
 
+        public ItemGameState RunningState => itemRunningState;
+        
         private void Start()
         {
             _rigidbody = GetComponent<Rigidbody>();
@@ -53,6 +58,19 @@ namespace WADE.Codes.ItemsCtrl
                 vel.y = 1f;
                 _rigidbody.velocity = vel;
             }
+
+            if (itemRunningState == ItemGameState.C_InWater)
+            {
+                var vel = _rigidbody.velocity;
+                vel.x = 1;
+                _rigidbody.velocity = vel;
+                jumpCounter += Time.fixedDeltaTime;
+                if (jumpCounter > 1.5f)
+                {
+                    // RandomJump();
+                    jumpCounter = 0;
+                }
+            }
         }
 
         public void OnHandArea()
@@ -63,6 +81,22 @@ namespace WADE.Codes.ItemsCtrl
         public void SetSpawnPosition(Vector3 spawnPos)
         {
             
+        }
+
+        public void Respawn(Vector3 pos)
+        {
+            isJumped = false;
+            transform.position = pos;
+        }
+
+        private void RandomJump()
+        {
+           var rNum =  Random.Range(1, 10);
+           if (rNum <= 5)
+           {
+               _rigidbody.AddForce(Vector3.up * 50);
+               Debug.Log("add up force");
+           }
         }
     }
 }

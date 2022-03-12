@@ -149,6 +149,7 @@ namespace WADE.Codes.Gameplay
                 .GetComponent<WADECharacterController>();
             _player = _gameMain._wadeCharacterController;
           VirtualCamCtrl.Instance.BindFollowTarget(_player.transform);
+          _gameMain.wadeCamera = DragRigidbodyHelper.Instance.GetComponent<Camera>();
           isLoaded = true;
         }
 

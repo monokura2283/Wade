@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using WADE.Codes.CameraMrg;
 using WADE.Codes.Core;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.Gameplay;
@@ -20,7 +21,7 @@ namespace WADE.Codes
         [SerializeField] private string currentStageName;
         public GameplaySetting _setting;
         public GameObject draggingObject = null;
-
+        public Camera wadeCamera;
         
         private void Start()
         {
