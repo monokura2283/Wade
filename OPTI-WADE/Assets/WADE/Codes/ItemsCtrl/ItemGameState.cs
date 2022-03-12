@@ -10,7 +10,7 @@ namespace WADE.Codes.ItemsCtrl
       
         C_InWater,
         C_Drag,
-        C_InBowl,
+        C_OnHand,
         C_Falling,
         C_Respawning
     }

@@ -43,6 +43,11 @@ namespace WADE.Codes.ItemsCtrl
             }
         }
 
+        public void OnHandArea()
+        {
+            itemRunningState = ItemGameState.C_OnHand;
+        }
+
         public void SetSpawnPosition(Vector3 spawnPos)
         {
             
