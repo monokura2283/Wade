@@ -22,6 +22,7 @@ namespace WADE.Codes.ItemsCtrl
 
         public void SetDragging()
         {
+            GetComponent<Collider>().isTrigger = true;
             fallingTime = 0;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Drag;
@@ -36,6 +37,7 @@ namespace WADE.Codes.ItemsCtrl
 
         void FallOff()
         {
+            GetComponent<Collider>().isTrigger = false;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Falling;
             fallingTime = 0;

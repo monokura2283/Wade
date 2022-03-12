@@ -23,12 +23,20 @@ namespace WADE.Codes.ItemsCtrl
             onHandPool = new List<BargainItemBaseCtrl>();
         }
 
-        private void OnTriggerStay(Collider other)
+        private void OnTriggerEnter(Collider other)
         {
             var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
             if (bargainItem != null)
             {
                 PushIntoPool(bargainItem);
+            }
+        } 
+        private void OnTriggerExit(Collider other)
+        {
+            var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
+            if (bargainItem != null)
+            {
+                RemovePool(bargainItem);
             }
         }
 
@@ -36,12 +44,14 @@ namespace WADE.Codes.ItemsCtrl
         public void PushIntoPool(BargainItemBaseCtrl item)
         {
             item.OnHandArea();
+            item.transform.SetParent(this.transform);
             onHandPool.Add(item);
             _balance.UpdateBalance();
 
         }
          public void RemovePool(BargainItemBaseCtrl item)
         {
+            item.transform.SetParent(null);
             onHandPool.Remove(item);
             _balance.UpdateBalance();
 

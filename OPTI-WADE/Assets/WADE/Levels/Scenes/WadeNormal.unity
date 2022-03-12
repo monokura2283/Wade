@@ -277,7 +277,7 @@ GameObject:
   - component: {fileID: 118684498}
   - component: {fileID: 118684499}
   - component: {fileID: 118684500}
-  m_Layer: 29
+  m_Layer: 2
   m_Name: LogicHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1982,7 +1982,7 @@ Transform:
   m_GameObject: {fileID: 930382973}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -12.9, y: -0.181, z: -5.1507807}
-  m_LocalScale: {x: 0.6704077, y: 0.2138709, z: 1.922382}
+  m_LocalScale: {x: 0.6704077, y: 0.2138709, z: 4.7338657}
   m_Children:
   - {fileID: 118684498}
   m_Father: {fileID: 472883663}
@@ -2315,7 +2315,7 @@ Transform:
   m_GameObject: {fileID: 992748821}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -13.799999, y: -0.719, z: -5.1507807}
-  m_LocalScale: {x: 0.6704077, y: 0.2138709, z: 1.922382}
+  m_LocalScale: {x: 0.6704077, y: 0.2138709, z: 6.103563}
   m_Children:
   - {fileID: 1109506478}
   m_Father: {fileID: 472883663}
@@ -2727,7 +2727,7 @@ GameObject:
   - component: {fileID: 1109506478}
   - component: {fileID: 1109506480}
   - component: {fileID: 1109506479}
-  m_Layer: 29
+  m_Layer: 2
   m_Name: 'LogicHolder '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4956,7 +4956,7 @@ GameObject:
   - component: {fileID: 1958945744}
   - component: {fileID: 1958945743}
   - component: {fileID: 1958945742}
-  m_Layer: 29
+  m_Layer: 2
   m_Name: Stairs_C(Thrown by a hand)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4971,7 +4971,7 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1958945741}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
