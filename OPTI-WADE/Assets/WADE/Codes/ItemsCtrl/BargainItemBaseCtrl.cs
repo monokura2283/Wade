@@ -13,9 +13,16 @@ namespace WADE.Codes.ItemsCtrl
         private Rigidbody _rigidbody;
         private Vector3 spawnPosition;
         private float fallingTime = 0;
-        
+
+
+        private void Start()
+        {
+            _rigidbody = GetComponent<Rigidbody>();
+        }
+
         public void SetDragging()
         {
+            fallingTime = 0;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Drag;
         }
@@ -29,7 +36,9 @@ namespace WADE.Codes.ItemsCtrl
 
         void FallOff()
         {
+            _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Falling;
+            fallingTime = 0;
         }
 
 
@@ -37,8 +46,9 @@ namespace WADE.Codes.ItemsCtrl
         {
             if (itemRunningState == ItemGameState.C_Falling)
             {
+                fallingTime += Time.fixedTime;
                 var vel = _rigidbody.velocity;
-                vel.y = -0.5f * 9.8f * fallingTime * fallingTime;
+                vel.y = 1f;
                 _rigidbody.velocity = vel;
             }
         }

@@ -17,6 +17,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             leftHand.SetBalance(this);
             rightHand.SetBalance(this);
+            UpdateBalance();
         }
 
 
@@ -31,8 +32,8 @@ namespace WADE.Codes.ItemsCtrl
             var lower = lWeight >= rWeight ? leftHand : rightHand;
             var higher = lower == leftHand ? rightHand : leftHand;
 
-            lower.UpdatePosition(balanceHeight + absOffset / 2 * unitOffsetY);
-            higher.UpdatePosition(balanceHeight - absOffset / 2 * unitOffsetY);
+            lower.UpdateLocalPosition(balanceHeight + absOffset / 2 * unitOffsetY);
+            higher.UpdateLocalPosition(balanceHeight - absOffset / 2 * unitOffsetY);
             
         }
     }

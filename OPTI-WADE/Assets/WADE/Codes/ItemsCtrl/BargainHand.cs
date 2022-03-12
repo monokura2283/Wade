@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -10,7 +11,7 @@ namespace WADE.Codes.ItemsCtrl
         public HandType hand;
 
         public List<BargainItemBaseCtrl> onHandPool;
-        [Header("初始重量")] private int orignalMass = 3;
+        [Header("初始重量")][SerializeField] private int originalMass = 3;
         
         [Header("物品重量")]
         private float totalMass = 0;
@@ -54,7 +55,7 @@ namespace WADE.Codes.ItemsCtrl
                  totalMass += itemBaseCtrl.massValue;
              }
 
-             return orignalMass + totalMass;
+             return originalMass + totalMass;
          }
 
 
@@ -63,11 +64,12 @@ namespace WADE.Codes.ItemsCtrl
              _balance = balance;
          }
 
-         public void UpdatePosition(float positionY)
+         public void UpdateLocalPosition(float positionY)
          {
-             var pos = transform.position;
+             var parent = transform.parent;
+             var pos = parent.localPosition;
              pos.y = positionY;
-             transform.position = pos;
+             parent.localPosition = pos;
          }
          
         public enum HandType

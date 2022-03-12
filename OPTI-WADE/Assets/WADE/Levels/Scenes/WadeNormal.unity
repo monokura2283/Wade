@@ -325,6 +325,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hand: 0
   onHandPool: []
+  originalMass: 0
 --- !u!1 &121510612
 GameObject:
   m_ObjectHideFlags: 0
@@ -2727,7 +2728,7 @@ GameObject:
   - component: {fileID: 1109506480}
   - component: {fileID: 1109506479}
   m_Layer: 29
-  m_Name: LogicHolder (1)
+  m_Name: 'LogicHolder '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2761,6 +2762,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hand: 1
   onHandPool: []
+  originalMass: 3
 --- !u!65 &1109506480
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4668,7 +4670,7 @@ BoxCollider:
   m_GameObject: {fileID: 1685681017}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Size: {x: 1, y: 2.85, z: 3.4831238}
   m_Center: {x: 0, y: 0, z: 1.6097627}
@@ -5902,10 +5904,6 @@ PrefabInstance:
     - target: {fileID: 3247518289144978329, guid: 7f554c4ff3fe43244a8aa04ce7da429e, type: 3}
       propertyPath: m_Name
       value: Bargain
-      objectReference: {fileID: 0}
-    - target: {fileID: 3248318705636370568, guid: 7f554c4ff3fe43244a8aa04ce7da429e, type: 3}
-      propertyPath: m_Name
-      value: Pivot_1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f554c4ff3fe43244a8aa04ce7da429e, type: 3}
