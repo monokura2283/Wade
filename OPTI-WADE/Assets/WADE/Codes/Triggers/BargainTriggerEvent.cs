@@ -23,7 +23,7 @@ namespace WADE.Codes.Triggers
           foreach (var prefab in _prefabs)
           {
               var spawnPos = pivot.position;
-              var item = Instantiate(prefab,spawnPos,Quaternion.identity);
+              var item = Instantiate(prefab,spawnPos,prefab.transform.rotation);
               item.SetActive(false);
               item.GetComponent<BargainItemBaseCtrl>().SetSpawnPosition(spawnPos);
               item.name = prefab.name + "_" + Time.frameCount;

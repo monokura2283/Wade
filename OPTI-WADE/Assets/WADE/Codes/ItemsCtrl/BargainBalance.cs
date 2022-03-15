@@ -11,7 +11,7 @@ namespace WADE.Codes.ItemsCtrl
         private BargainHand rightHand;
 
         [Header("单位重量 - 高度系数 Y轴")] [SerializeField]
-        private float unitOffsetY = 0.1f;
+        private float unitOffsetY = 0.03f;
         
         private void Start()
         {

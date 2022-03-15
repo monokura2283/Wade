@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -23,10 +24,10 @@ namespace WADE.Codes.ItemsCtrl
             onHandPool = new List<BargainItemBaseCtrl>();
         }
 
-        private void OnTriggerEnter(Collider other)
+        private void OnTriggerStay(Collider other)
         {
             var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
-            if (bargainItem != null)
+            if (bargainItem != null && bargainItem.RunningState!=ItemGameState.C_Drag)
             {
                 PushIntoPool(bargainItem);
             }
@@ -43,6 +44,11 @@ namespace WADE.Codes.ItemsCtrl
 
         public void PushIntoPool(BargainItemBaseCtrl item)
         {
+            if (onHandPool.Contains(item))
+            {
+                return;
+            }
+            
             item.OnHandArea();
             item.transform.SetParent(this.transform);
             onHandPool.Add(item);
@@ -79,7 +85,9 @@ namespace WADE.Codes.ItemsCtrl
              var parent = transform.parent;
              var pos = parent.localPosition;
              pos.y = positionY;
-             parent.localPosition = pos;
+             parent.DOLocalMoveY(positionY, 0.5f).SetEase(Ease.OutBack);
+             //parent.localPosition = pos;
+             
          }
          
         public enum HandType

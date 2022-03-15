@@ -30,7 +30,7 @@ namespace WADE.Codes.ItemsCtrl
 
         public void SetDragging()
         {
-            GetComponent<Collider>().isTrigger = true;
+            //GetComponent<Collider>().isTrigger = true;
             fallingTime = 0;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Drag;
@@ -45,7 +45,7 @@ namespace WADE.Codes.ItemsCtrl
 
         void FallOff()
         {
-            GetComponent<Collider>().isTrigger = false;
+            //GetComponent<Collider>().isTrigger = false;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Falling;
             fallingTime = 0;
@@ -57,9 +57,10 @@ namespace WADE.Codes.ItemsCtrl
             if (itemRunningState == ItemGameState.C_Falling)
             {
                 fallingTime += Time.fixedTime;
-                var vel = _rigidbody.velocity;
-                vel.y = 1f;
-                _rigidbody.velocity = vel;
+                //var vel = _rigidbody.velocity;
+                //vel.y = 1f;
+                //_rigidbody.velocity = vel;
+                _rigidbody.AddForce(-Physics.gravity*0.1f);
             }
 
             if (itemRunningState == ItemGameState.C_InWater )

@@ -542,6 +542,14 @@ PrefabInstance:
       propertyPath: m_Icon
       value: 
       objectReference: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
+    - target: {fileID: 222789578969201418, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -19.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 222789578969201418, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 222789580069901180, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
       propertyPath: m_Name
       value: Debugger
