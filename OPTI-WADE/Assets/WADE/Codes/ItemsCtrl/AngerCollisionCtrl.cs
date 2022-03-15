@@ -12,7 +12,6 @@ namespace WADE.Codes.ItemsCtrl
         private int collisionCount = 0;
         [Header("碰撞类型， 一致类型才可生效")]
         [SerializeField] private AngerCollisionType _collisionType;
-
         private AngerItemBaseCtrl _angerItemBase;
         
         private void Start()

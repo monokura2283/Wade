@@ -18,6 +18,8 @@ namespace WADE.Codes.ItemsCtrl
         [SerializeField] private ItemGameState itemRunningState;
 
         [Header("丢失拖拽高度")] private float loseDragHeight = 0;
+        [Header("破碎预制体")]
+        [SerializeField] private GameObject _shatterredPrefab;
        [HideInInspector] public int CollisionMaxCount => collisionMaxCount;
 
         private Floater.Floater _floater;
@@ -44,6 +46,10 @@ namespace WADE.Codes.ItemsCtrl
             _floater.enabled = false;
             _rigidbody.useGravity = true;
             _collider.enabled = false;
+            var shatterredObj = Instantiate(_shatterredPrefab, transform.position, transform.rotation);
+            shatterredObj.transform.localScale = transform.localScale;
+            CleanSelf();
+            
         }
         
         /// <summary>
