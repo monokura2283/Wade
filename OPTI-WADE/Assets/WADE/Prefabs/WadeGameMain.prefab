@@ -51,6 +51,7 @@ MonoBehaviour:
   currentStageName: 
   _setting: {fileID: 0}
   draggingObject: {fileID: 0}
+  wadeCamera: {fileID: 0}
 --- !u!114 &321546202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78,3 +79,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b91f9d3ff164c71bd82142b49216df2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  testSpawnPosition:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  index: 0

@@ -444,6 +444,11 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!4 &831776132 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 831776132, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
+  m_PrefabInstance: {fileID: 222789580243320668}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1064554252 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 222789580300775504, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
@@ -522,18 +527,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 222789578969201417, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
-      propertyPath: m_Icon
-      value: 
-      objectReference: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
-    - target: {fileID: 222789578969201418, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -19.54
-      objectReference: {fileID: 0}
-    - target: {fileID: 222789578969201418, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.8
-      objectReference: {fileID: 0}
     - target: {fileID: 222789580069901180, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
       propertyPath: m_Name
       value: Debugger
@@ -582,10 +575,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 222789580300775511, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
-      propertyPath: m_Icon
-      value: 
-      objectReference: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9759aae53039eef43a7d362d48ca393a, type: 3}
 --- !u!1001 &4111443254555794933
@@ -596,10 +585,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
-      propertyPath: testSpawnPosition.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: testSpawnPosition.Array.data[0]
       value: 
       objectReference: {fileID: 1064554252}
@@ -607,6 +592,10 @@ PrefabInstance:
       propertyPath: testSpawnPosition.Array.data[1]
       value: 
       objectReference: {fileID: 1276216406}
+    - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
+      propertyPath: testSpawnPosition.Array.data[2]
+      value: 
+      objectReference: {fileID: 831776132}
     - target: {fileID: 4111443255015936808, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: m_Name
       value: WadeGameMain
