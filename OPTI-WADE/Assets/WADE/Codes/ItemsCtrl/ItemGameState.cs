@@ -8,10 +8,17 @@ namespace WADE.Codes.ItemsCtrl
         Dead,
         Crushing,
       
+        // Bargain Item State
         C_InWater,
         C_Drag,
         C_OnHand,
         C_Falling,
-        C_Respawning
+        C_Respawning,
+        
+        // Depression Item State
+        D_Idle,
+        D_FloatingUp,
+       
+        
     }
 }

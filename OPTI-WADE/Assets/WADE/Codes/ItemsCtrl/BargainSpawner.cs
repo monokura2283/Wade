@@ -43,7 +43,6 @@ namespace WADE.Codes.ItemsCtrl
             screenBounds = cam.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, cam.transform.position.z));
             var right = cam.ScreenToWorldPoint(new Vector3(0 - cam.pixelWidth, cam.pixelHeight, cam.transform.position.z));
             // for all the fish in the pool check if in the bound
-            Debug.Log($" right: {right}");
             for (int i = 0; i < _group.Count; i++)
             {
                 var item = _group[i];

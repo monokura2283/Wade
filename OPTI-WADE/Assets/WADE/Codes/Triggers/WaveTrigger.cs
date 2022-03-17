@@ -32,6 +32,7 @@ namespace WADE.Codes.Triggers
         C_WAVE_0, 
         D_WAVE_TRAP, 
         D_WAVE_BUBBLE, 
+        E_WAVE_ACCEPT, 
     }
 }
 

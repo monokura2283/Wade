@@ -1,4 +1,7 @@
-﻿using WADE.Codes.GameMrgs;
+﻿using UnityEngine;
+using WADE.Codes.GameMrgs;
+using WADE.Codes.Helpers;
+using WADE.Codes.ItemsCtrl;
 
 namespace WADE.Codes.Gameplay
 {
@@ -16,8 +19,21 @@ namespace WADE.Codes.Gameplay
         public override void Update()
         {
             base.Update();
+            DetectCharacterMove();
         }
-      
+
+
+        void DetectCharacterMove()
+        {
+            if (Input.GetMouseButtonUp(0))
+            {
+                _gameMain.characterInteractable = true;
+                _gameMain.draggingObject = null;
+                DragRigidbodyHelper.Instance.SetMove(false);
+            }
+        }
+        
+        
         public override void SwitchNext()
         {
             base.SwitchNext();

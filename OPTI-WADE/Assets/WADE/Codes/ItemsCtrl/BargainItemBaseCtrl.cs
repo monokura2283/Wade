@@ -45,7 +45,6 @@ namespace WADE.Codes.ItemsCtrl
 
         void FallOff()
         {
-            //GetComponent<Collider>().isTrigger = false;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Falling;
             fallingTime = 0;
