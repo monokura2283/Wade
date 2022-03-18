@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Turbulent Ocean SSpace
-  m_Shader: {fileID: 4800000, guid: c9ba6aa4107b13d4380f3ced0d2c2282, type: 3}
+  m_Name: Ocean_Upper_Space
+  m_Shader: {fileID: 4800000, guid: f1e3418ca54591341b6fd9a6ed914442, type: 3}
   m_ShaderKeywords: _AFFECTEDBYTURBULENCE_ON _ENABLEFOAM_ON _ENABLEHORZIONBLENDING_ON
     _ENABLENORMALWAVES_ON _ENABLETRANSPARENCYBYCAMERADISTANCE_ON _ENABLETURBULENCE_ON
     _USEWORLDCOORDINATE_ON
@@ -26,7 +26,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Cubemap:
-        m_Texture: {fileID: 8900000, guid: 528f2313fcf0b4741924477c984822d1, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -65,6 +65,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 08439beb4bec00b44b539f6cf7e9ebe5, type: 3}
         m_Scale: {x: 0.2, y: 0.2}
         m_Offset: {x: 0, y: 0}
+    - _Normalwave:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Normalwave1:
         m_Texture: {fileID: 2800000, guid: e8f93c30a1896c749b475119ff6ff140, type: 3}
         m_Scale: {x: 0.2, y: 0.2}
@@ -98,7 +102,7 @@ Material:
     - _AngleTurbulence: -115.82
     - _AnimationSpeed1: 0.211
     - _AnimationSpeed2: 0.129
-    - _Blur: 0.31
+    - _Blur: 0.49
     - _BumpScale: 1
     - _ContrastHeight: 0
     - _Cutoff: 0.5
@@ -119,13 +123,13 @@ Material:
     - _FoamIntensity2: 0
     - _Foamspeed: 0
     - _FresnelSpread: 23.5
-    - _FresnelStrength: -2
+    - _FresnelStrength: -0.67
     - _FresnelStrength_copy: 17.7
     - _GeneralTiling: 0.5
     - _GeneralTransparency: 0
     - _Gloss: 0.8
     - _GlossMapScale: 1
-    - _Glossiness: 1.02
+    - _Glossiness: 0.72
     - _GlossyReflections: 1
     - _HorizonCameraDistance: 10
     - _HorizonFalloff: 0.1
@@ -145,21 +149,22 @@ Material:
     - _RealReflectionIntensity: 0
     - _Refraction: 0.128
     - _ShoreColorDepth: 0
+    - _ShoreDepth: 1
     - _ShoreFoamAmount05: 0.57
     - _ShoreFoamContrast: -1
-    - _ShoreTransparencyDepth: 0.1
+    - _ShoreTransparencyDepth: 1.45
     - _SmoothDeformation: 6.6
     - _SmoothnessTextureChannel: 0
     - _Specualr: 0
     - _SpecularHighlight: 0.28
     - _SpecularHighlights: 1
-    - _SpecularIntensity: 2
+    - _SpecularIntensity: 1.8
     - _Speed: 1.83
     - _Spread: 0
     - _SrcBlend: 1
-    - _TideDepth: 2.7
+    - _TideDepth: 2.33
     - _TideIntensity: 0.286
-    - _TideSharpen: 0.16
+    - _TideSharpen: 0.077
     - _TilingFoam: 1
     - _TilingFoam2: 1
     - _TilingTurbulencemap: 0.1
@@ -176,11 +181,11 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Color1: {r: 1, g: 0, b: 0, a: 1}
     - _Color2: {r: 0.03448248, g: 0, b: 1, a: 1}
-    - _CubemapColor: {r: 0, g: 0, b: 0, a: 1}
+    - _CubemapColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
     - _FresnelColor: {r: 0.16911763, g: 0.44989866, b: 1, a: 1}
-    - _ShoreColor: {r: 0.10137326, g: 0.4583469, b: 0.5514706, a: 1}
-    - _SpecColor: {r: 0.6931292, g: 0.8476259, b: 0.9339623, a: 1}
+    - _ShoreColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SpecColor: {r: 0.6076302, g: 0.7343895, b: 0.9245283, a: 1}
     - _TideColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Turbulent Ocean T2
+  m_Name: Ocean_Plane
   m_Shader: {fileID: 4800000, guid: c9ba6aa4107b13d4380f3ced0d2c2282, type: 3}
   m_ShaderKeywords: _AFFECTEDBYTURBULENCE_ON _ENABLEFOAM_ON _ENABLEHORZIONBLENDING_ON
     _ENABLENORMALWAVES_ON _ENABLETRANSPARENCYBYCAMERADISTANCE_ON _ENABLETURBULENCE_ON
@@ -46,7 +46,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _FoamTextureGrayscale:
-        m_Texture: {fileID: 2800000, guid: 7cdda4a2b49c3eb4a89acf231fcf9bab, type: 3}
+        m_Texture: {fileID: 2800000, guid: 518780dcfb679a64bba14e970855072f, type: 3}
         m_Scale: {x: 0.1, y: 0.1}
         m_Offset: {x: 0, y: 0}
     - _HeightmapWaveDetails:
@@ -91,14 +91,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - _AffectedbyTurbulence: 1
-    - _Angle1: -42.84
+    - _Angle1: 137.16
     - _Angle2: -180
     - _AngleFoam1: 21.54
     - _AngleFoam2: 0
     - _AngleTurbulence: -115.82
     - _AnimationSpeed1: 0.211
     - _AnimationSpeed2: 0.129
-    - _Blur: 0.31
+    - _Blur: 0.41
     - _BumpScale: 1
     - _ContrastHeight: 0
     - _Cutoff: 0.5
@@ -113,10 +113,10 @@ Material:
     - _EnabletransparencybyCameraDistance: 1
     - _ExcludeFoamFromTransparency: 0
     - _FoamCameraDistance: 38.9
-    - _FoamDepth: 0
+    - _FoamDepth: 0.56
     - _FoamFalloff: 1
-    - _FoamIntensity1: 0
-    - _FoamIntensity2: 0
+    - _FoamIntensity1: 0.18
+    - _FoamIntensity2: 0.22
     - _Foamspeed: 0
     - _FresnelSpread: 23.5
     - _FresnelStrength: -2
@@ -173,14 +173,14 @@ Material:
     - _node_5125: 1
     - _node_7536: 0.419
     m_Colors:
-    - _Color: {r: 0.0959416, g: 0.21767768, b: 0.31132078, a: 1}
+    - _Color: {r: 0.037854515, g: 0.074934, b: 0.103773594, a: 1}
     - _Color1: {r: 1, g: 0, b: 0, a: 1}
     - _Color2: {r: 0.03448248, g: 0, b: 1, a: 1}
     - _CubemapColor: {r: 0, g: 0, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
     - _FresnelColor: {r: 0.16911763, g: 0.44989866, b: 1, a: 1}
-    - _ShoreColor: {r: 0.10137326, g: 0.4583469, b: 0.5514706, a: 1}
+    - _ShoreColor: {r: 0.062477704, g: 0.617715, b: 0.764151, a: 1}
     - _SpecColor: {r: 0, g: 0, b: 0, a: 1}
     - _TideColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

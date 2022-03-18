@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Turbulent Ocean S2 Backup
+  m_Name: Ocean_Upper
   m_Shader: {fileID: 4800000, guid: c9ba6aa4107b13d4380f3ced0d2c2282, type: 3}
   m_ShaderKeywords: _AFFECTEDBYTURBULENCE_ON _ENABLEFOAM_ON _ENABLEHORZIONBLENDING_ON
     _ENABLENORMALWAVES_ON _ENABLETRANSPARENCYBYCAMERADISTANCE_ON _ENABLETURBULENCE_ON
@@ -91,7 +91,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - _AffectedbyTurbulence: 1
-    - _Angle1: 137.16
+    - _Angle1: -42.84
     - _Angle2: -180
     - _AngleFoam1: 21.54
     - _AngleFoam2: 0
@@ -173,7 +173,7 @@ Material:
     - _node_5125: 1
     - _node_7536: 0.419
     m_Colors:
-    - _Color: {r: 0.037854515, g: 0.074934, b: 0.103773594, a: 1}
+    - _Color: {r: 0.0959416, g: 0.21767768, b: 0.31132078, a: 1}
     - _Color1: {r: 1, g: 0, b: 0, a: 1}
     - _Color2: {r: 0.03448248, g: 0, b: 1, a: 1}
     - _CubemapColor: {r: 0, g: 0, b: 0, a: 1}
