@@ -37,7 +37,7 @@ namespace WADE.Codes
             {
                 timeCounter += Time.deltaTime;
                 Vector3 move = moveLeft ? Vector3.right : Vector3.left;
-               _player.Move(move  * Time.deltaTime *  speed );
+               //_player.Move(move  * Time.deltaTime *  speed );
                if (timeCounter > movePeriod)
                {
                    isWalking = false;
@@ -48,7 +48,7 @@ namespace WADE.Codes
             if (Input.GetMouseButtonDown(0))
             {
                 var selected =  DragRigidbodyHelper.Instance.GetRigidbodyFromMouseClick();
-                if (selected != null && selected.gameObject.name == this.name)
+                if (selected != null)
                 {
                     validSwipe = true;
                 }

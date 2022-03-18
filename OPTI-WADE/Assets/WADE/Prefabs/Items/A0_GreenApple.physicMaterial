@@ -9,6 +9,6 @@ PhysicMaterial:
   m_Name: A0_GreenApple
   dynamicFriction: 0.6
   staticFriction: 0.5
-  bounciness: 0.8
+  bounciness: 0
   frictionCombine: 0
   bounceCombine: 0
