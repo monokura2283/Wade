@@ -123,6 +123,73 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &22278803
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 580655929}
+    m_Modifications:
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_RootOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7387857298852457641, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: m_Name
+      value: Depression
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+--- !u!4 &22278804 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+  m_PrefabInstance: {fileID: 22278803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &22278805 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7388497859544878920, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+  m_PrefabInstance: {fileID: 22278803}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &76837406
 GameObject:
   m_ObjectHideFlags: 0
@@ -1466,6 +1533,7 @@ Transform:
   - {fileID: 1042558177}
   - {fileID: 8742313143228350453}
   - {fileID: 5759589818747154406}
+  - {fileID: 22278804}
   m_Father: {fileID: 0}
   m_RootOrder: 20
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1577,6 +1645,7 @@ GameObject:
   - component: {fileID: 660926002}
   - component: {fileID: 660926001}
   - component: {fileID: 660926004}
+  - component: {fileID: 660926005}
   m_Layer: 2
   m_Name: D_Trap
   m_TagString: Untagged
@@ -1673,6 +1742,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   waveType: 6
+--- !u!114 &660926005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660925999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f2cc89fe9c4b834494f6c4ac1aff37d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &776613004
 GameObject:
   m_ObjectHideFlags: 0
@@ -6438,6 +6519,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2362824921528147636, guid: 8040465f2248340418780d9e60eac40b, type: 3}
+      propertyPath: spawnEmitterPosition
+      value: 
+      objectReference: {fileID: 22278805}
     - target: {fileID: 3102508805350696808, guid: 8040465f2248340418780d9e60eac40b, type: 3}
       propertyPath: m_Name
       value: GameplaySetting

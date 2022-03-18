@@ -4,7 +4,7 @@ using WADE.Codes.Core;
 
 namespace WADE.Codes.ItemsCtrl
 {
-    public class DepressionSpawner:MonoBehaviourSingleton<DenialSpawn>
+    public class DepressionSpawner:MonoBehaviourSingleton<DepressionSpawner>
     { 
         [Header("Bubble 发射原点")]
         [SerializeField] private Transform spawnEmitterPosition;
