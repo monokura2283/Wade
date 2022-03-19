@@ -36,7 +36,10 @@ namespace Forrest.Codes.Util.MessageManager
         private static List<MessageListener> _listenersAdds = new List<MessageListener>();
         private static List<MessageListener> _listenersRemoves = new List<MessageListener>();
 
-        
+        /// <summary>
+        ///  create a new gameobject as tick
+        /// </summary>
+        private static MessageManagerMono messageManagerMono = (new GameObject("MessageManager")).AddComponent<MessageManagerMono>();
         /// <summary>
         ///  check each frame if send messages
         /// </summary>
