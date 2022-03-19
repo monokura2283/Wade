@@ -53,7 +53,7 @@ namespace Forrest.Codes.Util.MessageManager
                         message.Delay = MessageDelayType.IMMEDIATE;
                     }
                 }
-            }-
+            }
             
         }
 
