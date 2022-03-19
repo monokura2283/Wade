@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
+using WADE.Codes.SoundSystem;
 
 public class TestSoundEvent : MonoBehaviour
 {
@@ -15,7 +17,7 @@ public class TestSoundEvent : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
-            GetComponent<SoundEvent>().Play(0.5f,1f,0.5f,2f);
+          MessageManager.SendMessage(SoundEventsCollection.SD_EVENT_TEST);
         }
     }
 }
