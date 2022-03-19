@@ -37,10 +37,23 @@ namespace Forrest.Codes.Util.MessageManager
         private static List<MessageListener> _listenersRemoves = new List<MessageListener>();
 
         
-
-        // public static  
+        /// <summary>
+        ///  check each frame if send messages
+        /// </summary>
         public static void Update()
         {
+            for (int i = 0; i < _messages.Count; i++)
+            {
+                var message = _messages[i];
+                
+                if (message.Delay == MessageDelayType.NEXT_UPDATE)
+                {
+                    if (message.FrameIndex < FrameIndex)
+                    {
+                        message.Delay = MessageDelayType.IMMEDIATE;
+                    }
+                }
+            }-
             
         }
 
@@ -57,8 +70,9 @@ namespace Forrest.Codes.Util.MessageManager
             _listenersRemoves.Clear();
         }
 
-        
-        /// <summary>
+        #region Add Listener
+
+          /// <summary>
         ///  Global Listener
         /// </summary>
         /// <param name="msgType"></param>
@@ -157,5 +171,112 @@ namespace Forrest.Codes.Util.MessageManager
 
             MessageListener.Release(listener);
         }
+
+        #endregion
+
+        #region Remove Listener
+  public static void RemoveListener(string msgType, MsgAction callback)
+        {
+            RemoveListener(msgType, "", callback, false);
+        }
+        
+        public static void RemoveListener(string msgType, MsgAction callback, bool isImmediate)
+        {
+            RemoveListener(msgType, "", callback, isImmediate);
+        }
+        
+        public static void RemoveListener(UnityEngine.Object rOwner, string msgType, MsgAction callback)
+        {
+            RemoveListener(rOwner, msgType, callback, false);
+        }
+        
+        public static void RemoveListener(UnityEngine.Object rOwner, string msgType, MsgAction callback, bool isImmediate)
+        {
+            // If there is no owner, setup a general listener
+            if (rOwner == null)
+            {
+                RemoveListener(msgType, "", callback, isImmediate);
+            }
+            // Depending on how the dispatcher is setup, use the name
+            else if (receiverType == MessageReceiverType.NAME)
+            {
+                if (rOwner is UnityEngine.Object)
+                {
+                    RemoveListener(msgType, ((UnityEngine.Object)rOwner).name, callback, isImmediate);
+                }
+            }
+            // Depending on how the dispatcher is setup, use the tag
+            else if (receiverType == MessageReceiverType.TAG)
+            {
+                if (rOwner is GameObject)
+                {
+                    RemoveListener(msgType, ((GameObject)rOwner).tag, callback, isImmediate);
+                }
+            }
+            // Use a general listener
+            else
+            {
+                RemoveListener(msgType, "", callback, isImmediate);
+            }
+        }
+        
+        public static void RemoveListener(string msgType, string filter, MsgAction callback)
+        {
+            RemoveListener(msgType, filter, callback, false);
+        }
+
+        public static void RemoveListener(string msgType, string filter, MsgAction callback, bool isImmediate)
+        {
+            // Post for clean up outside of any processing loops
+            MessageListener lListener = MessageListener.Allocate();
+            lListener.MessageType = msgType;
+            lListener.Filter = filter;
+            lListener.actionCallback = callback;
+
+            if (isImmediate)
+            {
+                RemoveListener(lListener);
+                //MessageListenerDefinition.Release(lListener);
+            }
+            else
+            {
+                _listenersRemoves.Add(lListener);
+            }
+        }
+        
+        private static void RemoveListener(MessageListener rListener)
+        {
+            if (_messageActions.ContainsKey(rListener.MessageType))
+            {
+                if (_messageActions[rListener.MessageType].ContainsKey(rListener.Filter))
+                {
+                    // Test if we have listeners assigned
+                    if (_messageActions[rListener.MessageType][rListener.Filter] != null && rListener.actionCallback != null)
+                    {
+                        _messageActions[rListener.MessageType][rListener.Filter] -= rListener.actionCallback;
+                    }
+
+                    // TT 2/18 - If removing the handler leaves no handlers left, remove the filter
+                    if (_messageActions[rListener.MessageType][rListener.Filter] == null)
+                    {
+                        _messageActions[rListener.MessageType].Remove(rListener.Filter);
+                    }
+
+                    // TT 2/18 - If removing the filter leaves no filters left, remove the message type
+                    if (_messageActions[rListener.MessageType].Count == 0)
+                    {
+                        _messageActions.Remove(rListener.MessageType);
+                    }
+                }
+            }
+
+            // Release the definition
+            MessageListener.Release(rListener);
+        }
+        
+
+        #endregion
+        
+      
     }
 }
