@@ -42,7 +42,13 @@ namespace WADE.Codes.Helpers
             if (selectedRigidbody && canMove)
             {
                 Vector3 mousePositionOffset = targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance)) - originalScreenTargetPosition;
-                selectedRigidbody.velocity = (originalRigidbodyPos + mousePositionOffset - selectedRigidbody.transform.position) * forceAmount * Time.deltaTime;
+                Vector3 dragVector = originalRigidbodyPos + mousePositionOffset - selectedRigidbody.transform.position;
+                float maxDragVectorMagnitude = 1f;
+                if (dragVector.magnitude > maxDragVectorMagnitude)
+                {
+                    dragVector = dragVector.normalized * maxDragVectorMagnitude;
+                }
+                selectedRigidbody.velocity = dragVector * forceAmount * Time.fixedDeltaTime;
             }
         }
 
