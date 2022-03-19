@@ -80,6 +80,7 @@ namespace WADE.Codes
             if(WADEGameMain.Instance.characterInteractable && validSwipe)
             {
                 _player.transform.localEulerAngles = new Vector3(0, 270, -180);
+                timeCounter = 0;
                 isWalking = true;
                 moveLeft = false;
             }
