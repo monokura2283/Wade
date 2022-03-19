@@ -277,6 +277,219 @@ namespace Forrest.Codes.Util.MessageManager
 
         #endregion
         
+        
+        public static void SendMessage(string msgType, float delay = 0f)
+        {
+            // Create the message
+            Message lMessage = Message.Allocate();
+            lMessage.Sender = null;
+            lMessage.Receiver = "";
+            lMessage.Type = msgType;
+            lMessage.Data = null;
+            lMessage.Delay = delay;
+
+            // Send it or store it
+            SendMessage(lMessage);
+
+            // Free up the message since we created it
+            if (delay == MessageDelayType.IMMEDIATE) { lMessage.Release(); }
+        }
+        
+        
+        public static void SendMessageData(string msgType, object data, float delay = 0f)
+        {
+            // Create the message
+            Message lMessage = Message.Allocate();
+            lMessage.Sender = null;
+            lMessage.Receiver = "";
+            lMessage.Type = msgType;
+            lMessage.Data = data;
+            lMessage.Delay = delay;
+
+            // Send it or store it
+            SendMessage(lMessage);
+
+            // Free up the message since we created it
+            if (delay == MessageDelayType.IMMEDIATE) { lMessage.Release(); }
+        }
+
+        
+        public static void SendMessage(string msgType, string filter, float delay = 0f)
+        {
+            // Create the message
+            Message lMessage = Message.Allocate();
+            lMessage.Sender = null;
+            lMessage.Receiver = filter;
+            lMessage.Type = msgType;
+            lMessage.Data = null;
+            lMessage.Delay = delay;
+
+            // Send it or store it
+            SendMessage(lMessage);
+
+            // Free up the message since we created it
+            if (delay == MessageDelayType.IMMEDIATE) { lMessage.Release(); }
+        }
+        
+        public static void SendMessage(object sender, string msgType, object data, float delay)
+        {
+            // Create the message
+            Message lMessage = Message.Allocate();
+            lMessage.Sender = sender;
+            lMessage.Receiver= "";
+            lMessage.Type = msgType;
+            lMessage.Data = data;
+            lMessage.Delay = delay;
+
+            // Send it or store it
+            SendMessage(lMessage);
+
+            // Free up the message since we created it
+            if (delay == MessageDelayType.IMMEDIATE) { lMessage.Release(); }
+        }
+        
+        public static void SendMessage(object sender, object receiver, string msgType, object data, float delay)
+        {
+            // Create the message
+            Message lMessage = Message.Allocate();
+            lMessage.Sender = sender;
+            lMessage.Receiver = (receiver != null ? receiver : "");
+            lMessage.Type = msgType;
+            lMessage.Data = data;
+            lMessage.Delay = delay;
+
+            // Send it or store it
+            SendMessage(lMessage);
+
+            // Free up the message since we created it
+            if (delay == MessageDelayType.IMMEDIATE) { lMessage.Release(); }
+        }
+        
+        
+        public static void SendMessage(object sender, string receiver, string msgType, object data, float delay)
+        {
+            // Create the message
+            var message = Message.Allocate();
+            message.Sender = sender;
+            message.Receiver = receiver;
+            message.Type = msgType;
+            message.Data = data;
+            message.Delay = delay;
+
+            // Send it or store it
+            SendMessage(message);
+
+            // Free up the message since we created it
+            if (delay == MessageDelayType.IMMEDIATE) { message.Release(); }
+        }
       
+           public static void SendMessage(IMessage message, bool isSetUnhandledToHandled = false)
+        {
+            if (message == null) { return; }
+
+            bool reportMissingRecipient = true;
+
+            // Use the ID of the message as the default type
+            if (message.Type.Length == 0 && message.ID != 0)
+            {
+                message.Type = message.ID.ToString();
+            }
+
+            // Hold the message for the delay or the next frame (< 0)
+            if (message.Delay > 0 || message.Delay < 0)
+            {
+                if (!_messages.Contains(message))
+                {
+                    message.FrameIndex = FrameIndex;
+                    _messages.Add(message);
+                }
+
+                reportMissingRecipient = false;
+            }
+            // Send the message now if there are handlers
+            else if (_messageActions.ContainsKey(message.Type))
+            {
+                // Get handlers for the message type
+                Dictionary<string, MsgAction> messageAction = _messageActions[message.Type];
+
+                // Process the results of the solve. We use the enumerator to
+                // avoid garbage from the ForEach
+                Dictionary<string, MsgAction>.Enumerator lEnumerator = messageAction.GetEnumerator();
+                while (lEnumerator.MoveNext())
+                {
+                    string lFilter = lEnumerator.Current.Key;
+
+                    // If there are no listeners left, flag the entries for removal
+                    if (messageAction[lFilter] == null)
+                    {
+                        RemoveListener(message.Type, lFilter, null);
+                        continue;
+                    }
+
+                    // Send to anyone listening to all filters
+                    if (lFilter == "")
+                    {
+                        message.IsSent = true;
+                        messageAction[lFilter](message);
+
+                        reportMissingRecipient = false;
+                    }
+                    // Check if we are filtering by name (with an object)
+                    else if (receiverType == MessageReceiverType.NAME && message.Receiver is UnityEngine.Object)
+                    {
+                        if (lFilter.ToLower() == ((UnityEngine.Object)message.Receiver).name.ToLower())
+                        {
+                            message.IsSent = true;
+                            messageAction[lFilter](message);
+
+                            reportMissingRecipient = false;
+                        }
+                    }
+                    // Check if we are filtering by tag (with an object)
+                    else if (receiverType == MessageReceiverType.TAG && message.Receiver is UnityEngine.GameObject)
+                    {
+                        if (lFilter.ToLower() == ((UnityEngine.GameObject)message.Receiver).tag.ToLower())
+                        {
+                            message.IsSent = true;
+                            messageAction[lFilter](message);
+
+                            reportMissingRecipient = false;
+                        }
+                    }
+                    // If we have a string as the recipient, just test it
+                    else if (message.Receiver is string)
+                    {
+                        if (lFilter.ToLower() == ((string)message.Receiver).ToLower())
+                        {
+                            message.IsSent = true;
+                            messageAction[lFilter](message);
+
+                            reportMissingRecipient = false;
+                        }
+                    }
+                }
+            }
+
+            // If we were unable to send the message, we may need to report it
+            if (reportMissingRecipient)
+            {
+                if (isReportUnhandledMsg)
+                {
+                    if (NotHandledAction == null)
+                    {
+#if UNITY_EDITOR
+                        Debug.LogWarning("MessageDispatcher: Unhandled Message of type " + message.Type);
+#endif
+                    }
+                    else
+                    {
+                        NotHandledAction(message);
+                    }
+                }
+
+                // Flag the message as handled so we can remove it
+                if (!message.IsHandled) { message.IsHandled = isSetUnhandledToHandled; }
+            }
+        }
     }
 }
