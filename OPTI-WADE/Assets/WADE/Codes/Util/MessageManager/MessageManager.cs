@@ -55,9 +55,51 @@ namespace Forrest.Codes.Util.MessageManager
                     {
                         message.Delay = MessageDelayType.IMMEDIATE;
                     }
+                }  else
+                {
+                    // Reduce the delay
+                    message.Delay -= Time.deltaTime;
+                    if (message.Delay < 0)
+                    {
+                        message.Delay = MessageDelayType.IMMEDIATE;
+                    }
+                }
+                
+                if (!message.IsSent && message.Delay == MessageDelayType.IMMEDIATE)
+                {
+                    SendMessage(message, true);
                 }
             }
             
+            // Remove sent messages
+            for (int i = _messages.Count - 1; i >= 0; i--)
+            {
+                IMessage lMessage = _messages[i];
+                if (lMessage.IsSent || lMessage.IsHandled)
+                {
+                    _messages.RemoveAt(i);
+
+                    // If a message is handled (done being processed),
+                    // we'll release it for reuse.
+                    if (lMessage.IsHandled)
+                    {
+                        lMessage.Release();
+                    }
+                }
+            }
+            
+            // Remove listeners
+            for (int i = _listenersRemoves.Count - 1; i >= 0; i--)
+            {
+                RemoveListener(_listenersRemoves[i]);
+            }
+            _listenersRemoves.Clear();
+            // Add Listeners
+            for (int i = _listenersAdds.Count - 1; i >= 0; i--)
+            {
+                AddListener(_listenersAdds[i]);
+            }
+            _listenersAdds.Clear();
         }
 
 
