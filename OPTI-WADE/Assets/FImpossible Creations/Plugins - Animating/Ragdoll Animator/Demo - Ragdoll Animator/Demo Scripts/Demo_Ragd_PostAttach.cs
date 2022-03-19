@@ -1,4 +1,5 @@
-﻿using FIMSpace.FProceduralAnimation;
+﻿using System;
+using FIMSpace.FProceduralAnimation;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,9 +11,11 @@ namespace FIMSpace.RagdollAnimatorDemo
         public Joint joint;
         public RagdollAnimator ragdoll;
         private Transform tr;
+        private Vector3 oriPos;
 
         void Awake()
         {
+            oriPos = transform.localPosition;
             if (joint == null) joint = GetComponentInChildren<Joint>();
 
             if (joint.connectedBody != null)
@@ -22,6 +25,11 @@ namespace FIMSpace.RagdollAnimatorDemo
         void Start()
         {
             StartCoroutine(DelayedStart());
+        }
+
+        private void Update()
+        {
+            transform.localPosition = oriPos;
         }
 
         IEnumerator DelayedStart()
