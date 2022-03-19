@@ -38,6 +38,7 @@ namespace WADE.Codes
                 timeCounter += Time.deltaTime;
                 Vector3 move = moveLeft ? Vector3.right : Vector3.left;
                //_player.Move(move  * Time.deltaTime *  speed );
+               transform.Translate(0,0,Time.deltaTime * speed);
                if (timeCounter > movePeriod)
                {
                    isWalking = false;
