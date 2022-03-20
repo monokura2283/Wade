@@ -228,6 +228,7 @@ GameObject:
   - component: {fileID: 1393664493}
   - component: {fileID: 1393664492}
   - component: {fileID: 1393664495}
+  - component: {fileID: 1393664496}
   m_Layer: 0
   m_Name: SoundEvent
   m_TagString: Untagged
@@ -375,6 +376,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1659f03473f86c44fafe39231a0bc8f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1393664496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393664491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88953737bc1f9f6439185a38e2cddea8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _list:
+  - {fileID: 11400000, guid: df0deff17639cd4498755cc3a117d0b1, type: 2}
 --- !u!1 &2040812208
 GameObject:
   m_ObjectHideFlags: 0
