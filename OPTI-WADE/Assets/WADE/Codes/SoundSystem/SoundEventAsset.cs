@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
@@ -13,11 +14,13 @@ namespace WADE.Codes.SoundSystem
         public string fileName;
         public  List<AudioClip> clipList;
         public RandomPlayType randomPlayType = RandomPlayType.RandomListRoundRobin;
-        public SoundSource _soundSource;
+        public AudioMixerGroup mixerGroup;
         public bool isRandomVolume = false;
         private int currentPlayIndex;
         private int prevPlayIndex = -1; // initial magic number
-        
+        [Header("自动初始值")]
+        public SoundSource _soundSource;
+
         #region API
 
         public void Play()
@@ -32,7 +35,7 @@ namespace WADE.Codes.SoundSystem
 
         public void Play(float volume)
         {
-            _soundSource.Play(volume);
+           Play(null,1,1,1,1);
         }
         
         public void Play(Transform sourceTransform, 
@@ -63,43 +66,45 @@ namespace WADE.Codes.SoundSystem
             if (clipList.Count == 1)
             {
                 _soundSource.Clip = clipList[0];
-                _soundSource.Play();
-                return;
             }
-            
-            //if length > 1, randomize by RandomPlayType
-            switch (randomPlayType)
+            else
             {
-                case RandomPlayType.RoundRobin:
-                    currentPlayIndex = currentPlayIndex >= clipList.Count ? 0 : currentPlayIndex; 
-                    _soundSource.Clip = clipList[currentPlayIndex];
-                    currentPlayIndex++;
-                    break;
-                case RandomPlayType.RandomListRoundRobin:
-                   //shuffule
-                    if (prevPlayIndex == -1 || currentPlayIndex >= clipList.Count) //when first-time triggered, shuffle it.
-                    {
-                        ShuffleClipArray();
-                    }
-                    currentPlayIndex = currentPlayIndex >= clipList.Count ? 0 : currentPlayIndex; 
-                   _soundSource.Clip = clipList[currentPlayIndex];
-                    prevPlayIndex = currentPlayIndex;
-                    currentPlayIndex++;
-                    break;
-                case RandomPlayType.Random:
-                    currentPlayIndex = Random.Range(0, clipList.Count);
-                    _soundSource.Clip = clipList[currentPlayIndex];
-                    break;
-                case RandomPlayType.NoRepeatRandom:
-                    currentPlayIndex = Random.Range(0, clipList.Count);
-                    if (currentPlayIndex == prevPlayIndex)
-                    {
-                        currentPlayIndex = (currentPlayIndex + 1) % clipList.Count;
-                    }
-                    _soundSource.Clip = clipList[currentPlayIndex];
-                    prevPlayIndex = currentPlayIndex;
-                    break;
+                //if length > 1, randomize by RandomPlayType
+                switch (randomPlayType)
+                {
+                    case RandomPlayType.RoundRobin:
+                        currentPlayIndex = currentPlayIndex >= clipList.Count ? 0 : currentPlayIndex; 
+                        _soundSource.Clip = clipList[currentPlayIndex];
+                        currentPlayIndex++;
+                        break;
+                    case RandomPlayType.RandomListRoundRobin:
+                        //shuffule
+                        if (prevPlayIndex == -1 || currentPlayIndex >= clipList.Count) //when first-time triggered, shuffle it.
+                        {
+                            ShuffleClipArray();
+                        }
+                        currentPlayIndex = currentPlayIndex >= clipList.Count ? 0 : currentPlayIndex; 
+                        _soundSource.Clip = clipList[currentPlayIndex];
+                        prevPlayIndex = currentPlayIndex;
+                        currentPlayIndex++;
+                        break;
+                    case RandomPlayType.Random:
+                        currentPlayIndex = Random.Range(0, clipList.Count);
+                        _soundSource.Clip = clipList[currentPlayIndex];
+                        break;
+                    case RandomPlayType.NoRepeatRandom:
+                        currentPlayIndex = Random.Range(0, clipList.Count);
+                        if (currentPlayIndex == prevPlayIndex)
+                        {
+                            currentPlayIndex = (currentPlayIndex + 1) % clipList.Count;
+                        }
+                        _soundSource.Clip = clipList[currentPlayIndex];
+                        prevPlayIndex = currentPlayIndex;
+                        break;
+                }
             }
+
+            _soundSource.MixerGroup = mixerGroup;         
             _soundSource.Play();
         }
   

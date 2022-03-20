@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace WADE.Codes.SoundSystem
 {
@@ -17,6 +18,7 @@ namespace WADE.Codes.SoundSystem
         [SerializeField] private float dopplerLevel;
         [SerializeField] private float spread;
         [SerializeField] private AudioRolloffMode rolloffMode;
+        [SerializeField] private AudioMixer audioMixer;
         [SerializeField] private float max3DDistance;
         [SerializeField] private float min3DDistance;
         [SerializeField] private float targetVolume;
@@ -26,7 +28,9 @@ namespace WADE.Codes.SoundSystem
         [SerializeField] private float onFadeStartVolume;
         [SerializeField] private Transform sourceTransform;
         [SerializeField] private AudioClip clip;
+        [SerializeField] private AudioMixerGroup mixerGroup;
         #region Properties
+
 
         
          public int AudioID { get; private set; }
@@ -106,6 +110,18 @@ namespace WADE.Codes.SoundSystem
             }
         }
 
+        public AudioMixerGroup MixerGroup
+        {
+            get { return mixerGroup; }
+            set
+            {
+                mixerGroup = value;
+                if (AudioSource != null)
+                {
+                    AudioSource.outputAudioMixerGroup = mixerGroup;
+                }
+            }
+        }
 
         /// <summary>
         /// Whether the audio will be lopped
@@ -397,6 +413,7 @@ namespace WADE.Codes.SoundSystem
             AudioSource.rolloffMode = RolloffMode;
             AudioSource.maxDistance = Max3DDistance;
             AudioSource.minDistance = Min3DDistance;
+            AudioSource.outputAudioMixerGroup = MixerGroup;
         }
         
     }
