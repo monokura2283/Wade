@@ -78,7 +78,7 @@ namespace WADE.Codes.SoundSystem
       
         private static void PrepareSoundAudio(SoundEventAsset soundEventAsset,Transform sourceTransform, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
         {
-            if (soundEventAsset._soundSource == null)
+            if (soundEventAsset._soundSource == null || soundEventAsset._soundSource.AudioSource == null)
             {
                 soundEventAsset._soundSource = new SoundSource(loop, persist, volume, fadeInSeconds, fadeOutSeconds, sourceTransform);
             }
