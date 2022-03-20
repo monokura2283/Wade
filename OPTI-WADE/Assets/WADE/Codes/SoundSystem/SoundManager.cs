@@ -11,11 +11,27 @@ namespace WADE.Codes.SoundSystem
     {
         [SerializeField] private List<WADE.Codes.SoundSystem.SoundEventAsset> _list = new List<WADE.Codes.SoundSystem.SoundEventAsset>();
         private Dictionary<string, SoundEventAsset> _dictionary;
+        
+        
+        
+        
         private void Start()
         {
-            _dictionary = _list.ToDictionary(asset => asset.EventName, asset => asset);
+            _dictionary = _list.ToDictionary(asset => asset.fileName, asset => asset);
         }
 
+
+
+        public static void PlayAudio(string soundEvent,float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
+        {
+                
+        }
+        
+        
+        private static void PlayAudio(SoundEventAsset soundAsset, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
+        {
+      //     soundAsset.Play(sourceTransform);
+        }
         
 
         public void AddSoundEvents(string soundEventName)

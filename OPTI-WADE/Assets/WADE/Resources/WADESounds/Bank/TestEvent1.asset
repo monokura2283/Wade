@@ -10,11 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: daf4d6a66aa24500a82aaa7110c5f728, type: 3}
-  m_Name: SoundEvent
+  m_Name: TestEvent1
   m_EditorClassIdentifier: 
-  EventName: 
-  clipArray:
-  - {fileID: 8300000, guid: 82af122120d515b4690413aa12f2044d, type: 3}
-  - {fileID: 8300000, guid: 34cb142134ceac94a84cc8edc266ca2c, type: 3}
-  - {fileID: 8300000, guid: 27cceb2a277e0d546a93649bb4d7a048, type: 3}
+  fileName: 
+  clipArray: []
   randomPlayType: 1
