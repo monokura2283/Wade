@@ -267,7 +267,7 @@ MonoBehaviour:
   _animator: {fileID: 8766370624380367175}
   isWalking: 0
   timeCounter: 0
-  movePeriod: 1.2
+  movePeriod: 1
   validSwipe: 0
 --- !u!114 &2071364070
 MonoBehaviour:

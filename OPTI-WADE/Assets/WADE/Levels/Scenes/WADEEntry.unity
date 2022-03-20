@@ -466,6 +466,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2312135191303573042, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: movePeriod
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_RootOrder
       value: 2
