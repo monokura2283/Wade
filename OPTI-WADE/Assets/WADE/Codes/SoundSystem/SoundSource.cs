@@ -6,6 +6,7 @@ namespace WADE.Codes.SoundSystem
     [Serializable]
     public class SoundSource
     {
+        [SerializeField] private int audioID;
         [SerializeField]private bool loop;
         [SerializeField]private bool mute;
         [SerializeField]private int priority;
@@ -24,7 +25,7 @@ namespace WADE.Codes.SoundSystem
         [SerializeField] private float fadeInterpolater;
         [SerializeField] private float onFadeStartVolume;
         [SerializeField] private Transform sourceTransform;
-
+        [SerializeField] private AudioClip clip;
         #region Properties
 
         
@@ -63,7 +64,7 @@ namespace WADE.Codes.SoundSystem
         /// <summary>
         /// The volume of the audio. Use SetVolume to change it.
         /// </summary>
-        public float Volume { get; private set; }
+        public float Volume { get; set; }
 
         /// <summary>
         /// The audio source that is responsible for this audio. Do not modify the audiosource directly as it could result to unpredictable behaviour. Use the Audio class instead.
@@ -85,6 +86,22 @@ namespace WADE.Codes.SoundSystem
                 else
                 {
                     sourceTransform = value;
+                }
+            }
+        }
+        
+        /// <summary>
+        /// Audio clip to play/is playing
+        /// </summary>
+        public AudioClip Clip
+        {
+            get { return clip; }
+            set
+            {
+                clip = value;
+                if (AudioSource != null)
+                {
+                    AudioSource.clip = clip;
                 }
             }
         }
@@ -297,11 +314,91 @@ namespace WADE.Codes.SoundSystem
         /// </summary>
         public float FadeOutSeconds { get; set; }
 
-        
-        
-
         #endregion 
        
+        private static int audioCounter = 0;
+
+        public SoundSource(bool loop, bool persist, float volume, float fadeInValue,
+            float fadeOutValue, Transform sourceTransform)
+        {
+            //auto increase id
+            AudioID = audioCounter;
+            audioCounter++;
+
+            this.SourceTransform = sourceTransform;
+            this.Loop = loop;
+            this.Persist = persist;
+            this.targetVolume = volume;
+            this.initTargetVolume = volume;
+            this.tempFadeSeconds = -1;
+            this.FadeInSeconds = fadeInValue;
+            this.FadeOutSeconds = fadeOutValue;
+
+            Volume = 0f;
+            Pooled = false;
+
+            Mute = false;
+            Priority = 128;
+            Pitch = 1;
+            StereoPan = 0;
+            ReverbZoneMix = 1;
+            DopplerLevel = 1;
+            Spread = 0;
+            RolloffMode = AudioRolloffMode.Logarithmic;
+            Min3DDistance = 1;
+            Max3DDistance = 500;
+
+            IsPlaying = false;
+            Paused = false;
+            Activated = false;
+        }
+
+        #region Play Function
+
+        public void Play()
+        {
+            Play(initTargetVolume);
+        }
+        
+        public void Play(float volume)
+        {
+            if (AudioSource == null)
+            {
+                CreateAudioSource();
+            } 
       
+            
+            AudioSource.Play();
+            IsPlaying = true;
+            fadeInterpolater = 0f;
+            onFadeStartVolume = Volume;
+            targetVolume = volume;
+        }
+        
+
+
+
+        #endregion
+   
+        
+        public void CreateAudioSource()
+        {
+            AudioSource = SourceTransform.gameObject.AddComponent<AudioSource>() as AudioSource;
+            AudioSource.clip = Clip;
+            AudioSource.loop = Loop;
+            AudioSource.mute = Mute;
+            AudioSource.volume = Volume;
+            AudioSource.priority = Priority;
+            AudioSource.pitch = Pitch;
+            AudioSource.panStereo = StereoPan;
+            AudioSource.spatialBlend = SpatialBlend;
+            AudioSource.reverbZoneMix = ReverbZoneMix;
+            AudioSource.dopplerLevel = DopplerLevel;
+            AudioSource.spread = Spread;
+            AudioSource.rolloffMode = RolloffMode;
+            AudioSource.maxDistance = Max3DDistance;
+            AudioSource.minDistance = Min3DDistance;
+        }
+        
     }
 }

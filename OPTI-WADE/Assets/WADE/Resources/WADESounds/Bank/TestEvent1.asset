@@ -12,6 +12,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daf4d6a66aa24500a82aaa7110c5f728, type: 3}
   m_Name: TestEvent1
   m_EditorClassIdentifier: 
-  fileName: 
-  clipArray: []
+  fileName: TestEvent1
+  clipList:
+  - {fileID: 8300000, guid: 8298893751b412641822bd66ad765f8d, type: 3}
+  - {fileID: 8300000, guid: a446d59ba5c9e92469c8aa47e0845433, type: 3}
+  - {fileID: 8300000, guid: fef2dacd80c12f14a9bd21f8f73586ec, type: 3}
+  - {fileID: 8300000, guid: d2427d1e275feca4298146a62689c255, type: 3}
   randomPlayType: 1
+  _soundSource:
+    audioID: 0
+    loop: 0
+    mute: 0
+    priority: 0
+    pitch: 0
+    stereoPan: 0
+    spatialBlend: 0
+    reverbZoneMix: 0
+    dopplerLevel: 0
+    spread: 0
+    rolloffMode: 0
+    max3DDistance: 0
+    min3DDistance: 0
+    targetVolume: 0
+    initTargetVolume: 0
+    tempFadeSeconds: 0
+    fadeInterpolater: 0
+    onFadeStartVolume: 0
+    sourceTransform: {fileID: 0}

@@ -9,18 +9,12 @@ namespace WADE.Codes.SoundSystem
 {
     public class SoundManager : MonoBehaviourSingleton<SoundManager>
     {
-        [SerializeField] private List<WADE.Codes.SoundSystem.SoundEventAsset> _list = new List<WADE.Codes.SoundSystem.SoundEventAsset>();
-        private Dictionary<string, SoundEventAsset> _dictionary;
-        
-        
-        
-        
-        private void Start()
+      
+        public static void PlayAudio(SoundEventAsset soundEvent, Transform sourceTransform = null)
         {
-            _dictionary = _list.ToDictionary(asset => asset.fileName, asset => asset);
+            PrepareSoundAudio(soundEvent);
+            soundEvent.Play();
         }
-
-
 
         public static void PlayAudio(string soundEvent,float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
         {
@@ -30,29 +24,31 @@ namespace WADE.Codes.SoundSystem
         
         private static void PlayAudio(SoundEventAsset soundAsset, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
         {
-      //     soundAsset.Play(sourceTransform);
         }
         
 
         public void AddSoundEvents(string soundEventName)
         {
-            if (_dictionary.ContainsKey(soundEventName))
-            {
-              //  MessageManager.AddListener(soundEventName,AddSoundEvents(soundEventName,_dictionary[soundEventName]));
-            }
+           
         }  
         
         public void AddSoundEvents(string soundEventName, SoundEventAsset asset)
         {
             
-         //  MessageManager.AddListener(soundEventName,);
         }
-        
-        
 
-        void PlaySoundEventAsset( SoundEventAsset asset, float volumeMin = 1f, float volumeMax= 1f, float pitchMin= 1f, float pitchMax= 1f)
+
+        public static void PrepareSoundAudio(SoundEventAsset soundEventAsset)
         {
-            
+             PrepareSoundAudio(soundEventAsset,  1f, false, false, 0f, 0f, -1f, null);
+        }
+
+        private static void PrepareSoundAudio(SoundEventAsset soundEventAsset, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
+        {
+            if (soundEventAsset._soundSource == null || soundEventAsset._soundSource.AudioSource == null)
+            {
+                soundEventAsset._soundSource = new SoundSource(loop, persist, volume, fadeInSeconds, fadeOutSeconds, sourceTransform);
+            }
         }
       
     }

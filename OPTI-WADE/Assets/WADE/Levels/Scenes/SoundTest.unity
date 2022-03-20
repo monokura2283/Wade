@@ -228,7 +228,6 @@ GameObject:
   - component: {fileID: 1393664493}
   - component: {fileID: 1393664492}
   - component: {fileID: 1393664495}
-  - component: {fileID: 1393664496}
   m_Layer: 0
   m_Name: SoundEvent
   m_TagString: Untagged
@@ -344,12 +343,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bb1834a0482b0a4994facb5ceb1c4b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clipArray:
-  - {fileID: 8300000, guid: 639849484ebf9174b9277e2b6fb40185, type: 3}
-  - {fileID: 8300000, guid: ea63b67af43f4f04e9c2eb1defea6762, type: 3}
-  - {fileID: 8300000, guid: e986af4590f252b4fb4bafeb22a764f6, type: 3}
-  audioSource: {fileID: 1393664492}
-  randomPlayType: 1
 --- !u!4 &1393664494
 Transform:
   m_ObjectHideFlags: 0
@@ -376,20 +369,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1659f03473f86c44fafe39231a0bc8f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1393664496
+  asset: {fileID: 11400000, guid: df0deff17639cd4498755cc3a117d0b1, type: 2}
+--- !u!1 &1906916743
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1906916745}
+  - component: {fileID: 1906916744}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1906916744
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1393664491}
+  m_GameObject: {fileID: 1906916743}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 88953737bc1f9f6439185a38e2cddea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _list:
-  - {fileID: 11400000, guid: df0deff17639cd4498755cc3a117d0b1, type: 2}
+  _list: []
+--- !u!4 &1906916745
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906916743}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2040812208
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,18 +6,18 @@ using WADE.Codes.SoundSystem;
 
 public class TestSoundEvent : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
+    public SoundEventAsset asset;
     // Update is called once per frame
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
           MessageManager.SendMessage(SoundEventsCollection.SD_EVENT_TEST);
+        }
+        
+        if (Input.GetKeyDown(KeyCode.D))
+        {
+            SoundManager.PlayAudio(asset,null);
         }
     }
 }

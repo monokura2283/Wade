@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -10,137 +11,128 @@ namespace WADE.Codes.SoundSystem
     public class SoundEventAsset:ScriptableObject
     {
         public string fileName;
-        public  AudioClip[] clipArray;
+        public  List<AudioClip> clipList;
         public RandomPlayType randomPlayType = RandomPlayType.RandomListRoundRobin;
-        public SoundSource _soundSource;
-     
-
-
-
+        public SoundSource _soundSource = null;
+        public bool isRandomVolume = false;
+        private int currentPlayIndex;
+        private int prevPlayIndex = -1; // initial magic number
+        
         #region API
-    //     public void Play(Transform sourceTransform = null, float volumeMin = 1f, float volumeMax= 1f, float pitchMin= 1f, float pitchMax= 1f)
-    // {
-    //     if (clipArray.Length == 0)
-    //     {
-    //         Debug.Log("WARNING: clipArray is empty");
-    //         return;
-    //     }
-    //
-    //     if (_audioSource == null)
-    //     {
-    //         Debug.Log("WARNING: audioSource is null");
-    //     }
-    //     
-    //     //random volume and pitch
-    //     audioSource.volume = Random.Range(volumeMin, volumeMax);
-    //     audioSource.pitch = Random.Range(pitchMin, pitchMax);
-    //     
-    //     //play sound
-    //     //if length == 1, no need to randomize
-    //     if (clipArray.Length == 1) 
-    //     {
-    //         audioSource.PlayOneShot(clipArray[0]);
-    //         return;
-    //     }
-    //     
-    //     //if length > 1, randomize by RandomPlayType
-    //     switch (randomPlayType)
-    //     {
-    //         case RandomPlayType.RoundRobin:
-    //             if (clipIndex < clipArray.Length)
-    //             {
-    //                 audioSource.PlayOneShot(clipArray[clipIndex]);
-    //                 clipIndex++;
-    //             }
-    //             else
-    //             {
-    //                 clipIndex = 0;
-    //                 audioSource.PlayOneShot(clipArray[clipIndex]);
-    //                 clipIndex++;
-    //             }
-    //             break;
-    //         
-    //         case RandomPlayType.RandomListRoundRobin:
-    //             if (previousClipIndex == -1)//when first-time triggered, shuffle it.
-    //             {
-    //                 ShuffleClipArray();
-    //                 previousClipIndex = 0;
-    //             }
-    //             if (clipIndex < clipArray.Length)
-    //             {
-    //                 audioSource.PlayOneShot(clipArray[clipIndex]);
-    //                 clipIndex++;
-    //             }
-    //             else
-    //             {
-    //                 clipIndex = 0;
-    //                 ShuffleClipArray();
-    //                 audioSource.PlayOneShot(clipArray[clipIndex]);
-    //                 clipIndex++;
-    //             }
-    //             break;
-    //         
-    //         case RandomPlayType.Random:
-    //             clipIndex = Random.Range(0, clipArray.Length);
-    //             audioSource.PlayOneShot(clipArray[clipIndex]);
-    //             break;
-    //         
-    //         case RandomPlayType.NoRepeatRandom:
-    //             clipIndex = Random.Range(0, clipArray.Length);
-    //             if (clipIndex == previousClipIndex)
-    //             {
-    //                 clipIndex = (clipIndex + 1) % clipArray.Length;
-    //             }
-    //             audioSource.PlayOneShot(clipArray[clipIndex]);
-    //             break;
-    //         
-    //         default:
-    //             Debug.Log("WARNING: No such a RandomPlayType!");
-    //             break;
-    //     }
-    // }
+
+        public void Play()
+        {
+            Play(null);
+        }
+
+        public void Play(Transform sourceTransform)
+        {
+            Play(sourceTransform,1,1,1,1);
+        }
+
+        public void Play(float volume)
+        {
+            _soundSource.Play(volume);
+        }
+        
+        public void Play(Transform sourceTransform, 
+            float volumeMin , float volumeMax, float pitchMin, float pitchMax)
+        {
+            if (clipList.Count == 0)
+            {
+                Debug.Log("WARNING: clipArray is empty");
+                return;
+            }
+            
+            if (_soundSource == null)
+            {
+                Debug.Log("WARNING: audioSource is null");
+                return;
+            }
+
+            if (isRandomVolume)
+            {
+                //random volume and pitch
+                _soundSource.Volume = (float)Random.Range(volumeMin, volumeMax);
+                _soundSource.Pitch = Random.Range(pitchMin, pitchMax);
+            }
+         
+            
+            //play sound
+            //if length == 1, no need to randomize
+            if (clipList.Count == 1)
+            {
+                _soundSource.Clip = clipList[0];
+                _soundSource.Play();
+                return;
+            }
+            
+            //if length > 1, randomize by RandomPlayType
+            switch (randomPlayType)
+            {
+                case RandomPlayType.RoundRobin:
+                    currentPlayIndex = currentPlayIndex >= clipList.Count ? 0 : currentPlayIndex; 
+                    _soundSource.Clip = clipList[currentPlayIndex];
+                    currentPlayIndex++;
+                    break;
+                case RandomPlayType.RandomListRoundRobin:
+                   //shuffule
+                    if (prevPlayIndex == -1 || currentPlayIndex >= clipList.Count) //when first-time triggered, shuffle it.
+                    {
+                        ShuffleClipArray();
+                    }
+                    currentPlayIndex = currentPlayIndex >= clipList.Count ? 0 : currentPlayIndex; 
+                   _soundSource.Clip = clipList[currentPlayIndex];
+                    prevPlayIndex = currentPlayIndex;
+                    currentPlayIndex++;
+                    break;
+                case RandomPlayType.Random:
+                    currentPlayIndex = Random.Range(0, clipList.Count);
+                    _soundSource.Clip = clipList[currentPlayIndex];
+                    break;
+                case RandomPlayType.NoRepeatRandom:
+                    currentPlayIndex = Random.Range(0, clipList.Count);
+                    if (currentPlayIndex == prevPlayIndex)
+                    {
+                        currentPlayIndex = (currentPlayIndex + 1) % clipList.Count;
+                    }
+                    _soundSource.Clip = clipList[currentPlayIndex];
+                    prevPlayIndex = currentPlayIndex;
+                    break;
+            }
+            _soundSource.Play();
+        }
+  
         #endregion
-
-
 
         #region Helper
-        // private void CreateAudioSource()
-        // {
-        //     _audioSource = SourceTransform.gameObject.AddComponent<AudioSource>() as AudioSource;
-        //     _audioSource.clip = Clip;
-        //     _audioSource.loop = Loop;
-        //     _audioSource.mute = Mute;
-        //     _audioSource.volume = Volume;
-        //     _audioSource.priority = Priority;
-        //     _audioSource.pitch = Pitch;
-        //     _audioSource.panStereo = StereoPan;
-        //     _audioSource.spatialBlend = SpatialBlend;
-        //     _audioSource.reverbZoneMix = ReverbZoneMix;
-        //     _audioSource.dopplerLevel = DopplerLevel;
-        //     _audioSource.spread = Spread;
-        //     _audioSource.rolloffMode = RolloffMode;
-        //     _audioSource.maxDistance = Max3DDistance;
-        //     _audioSource.minDistance = Min3DDistance;
-        // }
-        //
 
+        private void PrepSoundSource()
+        {
+            if (clipList == null || clipList.Count <= 0)
+            {
+                return;
+            }
+        }
+
+        private void ShuffleClipArray() 
+        {
+            for (int i = 0; i < clipList.Count - 1; i++) 
+            {
+                int rnd = Random.Range(i, clipList.Count);
+                (clipList[rnd], clipList[i]) = (clipList[i], clipList[rnd]);
+            }
+        }
         #endregion
           
-          private void ShuffleClipArray() 
-          {
-              for (int i = 0; i < clipArray.Length - 1; i++) 
-              {
-                  int rnd = Random.Range(i, clipArray.Length);
-                  (clipArray[rnd], clipArray[i]) = (clipArray[i], clipArray[rnd]);
-              }
-          }
+ 
 
-          #region Mono
-          private void OnValidate()
-          {
-              fileName = name;
-          }
-          #endregion          
+        #region Mono
+        private void OnValidate()
+        {
+            fileName = name;
+        }
+        #endregion          
       
 
     }

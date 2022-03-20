@@ -2,6 +2,6 @@
 {
     public class SoundEventsCollection
     {
-        public static string SD_EVENT_TEST = "SD_EVENT_TEST";
+        public static string SD_EVENT_TEST = "TestEvent1";
     }
 }
