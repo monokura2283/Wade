@@ -6,6 +6,9 @@ using WADE.Codes.SoundSystem;
 
 public class TestSoundEvent : MonoBehaviour
 {
+    /// <summary>
+    ///  asset 指定 audio files
+    /// </summary>
     public SoundEventAsset asset;
     // Update is called once per frame
     void Update()
@@ -17,7 +20,17 @@ public class TestSoundEvent : MonoBehaviour
         
         if (Input.GetKeyDown(KeyCode.D))
         {
+            //直接传入soundAsset， Audio Source 传 null则audio source 为global manager
             SoundManager.PlayAudio(asset,null);
         }
+        
+        
+        if (Input.GetKeyDown(KeyCode.A))
+        {
+            //直接传入soundAsset，自定义transform
+            SoundManager.PlayAudio(asset,transform);
+        }
+        
+        
     }
 }

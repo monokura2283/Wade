@@ -12,7 +12,7 @@ namespace WADE.Codes.SoundSystem
       
         public static void PlayAudio(SoundEventAsset soundEvent, Transform sourceTransform = null)
         {
-            PrepareSoundAudio(soundEvent);
+            PrepareSoundAudio(soundEvent,sourceTransform);
             soundEvent.Play();
         }
 
@@ -20,7 +20,6 @@ namespace WADE.Codes.SoundSystem
         {
                 
         }
-        
         
         private static void PlayAudio(SoundEventAsset soundAsset, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
         {
@@ -37,19 +36,28 @@ namespace WADE.Codes.SoundSystem
             
         }
 
+        #region Prepare Sound Asset 
 
         public static void PrepareSoundAudio(SoundEventAsset soundEventAsset)
         {
-             PrepareSoundAudio(soundEventAsset,  1f, false, false, 0f, 0f, -1f, null);
+            PrepareSoundAudio(soundEventAsset,  1f, false, false, 0f, 0f, -1f, null);
+        }
+        
+        public static void PrepareSoundAudio(SoundEventAsset soundEventAsset,Transform sourceTransform)
+        {
+            PrepareSoundAudio(soundEventAsset,  1f, false, false, 0f, 0f, -1f, sourceTransform);
         }
 
         private static void PrepareSoundAudio(SoundEventAsset soundEventAsset, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
         {
-            if (soundEventAsset._soundSource == null || soundEventAsset._soundSource.AudioSource == null)
+            if (soundEventAsset._soundSource == null)
             {
                 soundEventAsset._soundSource = new SoundSource(loop, persist, volume, fadeInSeconds, fadeOutSeconds, sourceTransform);
             }
         }
-      
+
+        #endregion
+
+  
     }
 }

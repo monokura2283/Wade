@@ -324,7 +324,6 @@ namespace WADE.Codes.SoundSystem
             //auto increase id
             AudioID = audioCounter;
             audioCounter++;
-
             this.SourceTransform = sourceTransform;
             this.Loop = loop;
             this.Persist = persist;

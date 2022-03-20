@@ -13,7 +13,7 @@ namespace WADE.Codes.SoundSystem
         public string fileName;
         public  List<AudioClip> clipList;
         public RandomPlayType randomPlayType = RandomPlayType.RandomListRoundRobin;
-        public SoundSource _soundSource = null;
+        public SoundSource _soundSource;
         public bool isRandomVolume = false;
         private int currentPlayIndex;
         private int prevPlayIndex = -1; // initial magic number
