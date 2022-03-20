@@ -13,10 +13,6 @@ public class TestSoundEvent : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-          MessageManager.SendMessage(SoundEventsCollection.SD_EVENT_TEST);
-        }
         
         if (Input.GetKeyDown(KeyCode.D))
         {
@@ -24,13 +20,17 @@ public class TestSoundEvent : MonoBehaviour
             SoundManager.PlayAudio(asset,null);
         }
         
-        
         if (Input.GetKeyDown(KeyCode.A))
         {
             //直接传入soundAsset，自定义transform
             SoundManager.PlayAudio(asset,transform);
         }
         
+        //从sound bank 播放, 
+        if (Input.GetKeyDown(KeyCode.S))
+        {
+            SoundManager.PlayAudio(SoundEventsCollection.SD_EVENT_TEST);
+        }
         
     }
 }
