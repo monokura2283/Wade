@@ -10,7 +10,7 @@ Material:
   m_Name: Items0_Distortion
   m_Shader: {fileID: 4800000, guid: fc23d9a7bc6cadd4b93a2f4ceebbd0d1, type: 3}
   m_ShaderKeywords: _EMISSION _METALLICGLOSSMAP _NORMALMAP _SPECGLOSSMAP
-  m_LightmapFlags: 5
+  m_LightmapFlags: 1
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
@@ -79,8 +79,10 @@ Material:
     - _BumpScale: 1
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
-    - _Distortion: 0.0064
+    - _Distortion: 0.006
+    - _Dithering: 0
     - _DstBlend: 0
+    - _FadeToWhite: 0
     - _Frequency: 3
     - _GlossMapScale: 0.84
     - _Glossiness: 0.5
@@ -98,6 +100,7 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0.08232465, g: 0.12761554, b: 0.14150941, a: 1}
+    - _EmissionWhite: {r: 4, g: 4, b: 4, a: 0}
     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
-    - _Tint: {r: 0.35691822, g: 0.4713836, b: 0.5, a: 1}
+    - _Tint: {r: 0.5019608, g: 0.37032592, b: 0.35686275, a: 1}
   m_BuildTextureStacks: []

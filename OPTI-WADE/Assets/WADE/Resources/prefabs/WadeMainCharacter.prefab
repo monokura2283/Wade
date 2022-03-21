@@ -263,11 +263,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 839b66b52d8754c43b214b777a51a9ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.6
+  speed: 0.5
   _animator: {fileID: 8766370624380367175}
   isWalking: 0
   timeCounter: 0
-  movePeriod: 1
+  movePeriod: 1.2
   validSwipe: 0
 --- !u!114 &2071364070
 MonoBehaviour:

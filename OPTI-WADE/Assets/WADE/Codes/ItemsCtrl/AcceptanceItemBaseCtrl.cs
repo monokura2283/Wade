@@ -1,0 +1,144 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using WADE.Codes;
+
+public class AcceptanceItemBaseCtrl : MonoBehaviour
+{
+    [SerializeField] private Transform pushBackPositionMark;
+    [SerializeField] private ParticleSystem absorbParticles;
+    public bool isShaking = false;
+    //todo: apply hold interaction 
+    public bool isHolding = false;
+    
+    private Rigidbody _rigidbody;
+    private Collider _collider;
+    
+    
+    private float distortionOri = 0f;
+    private float distortionAfter = 0.01f;
+    private float distortionEnd = 0.2f;
+    
+    private bool disableCollision = false;
+
+    private float timeCount = 0f;
+    private float holdingTimeLimit = 3f;
+
+    private bool isDisappeared = false;
+    
+    // Start is called before the first frame update
+    void Start()
+    {
+        _rigidbody = GetComponent<Rigidbody>();
+        _collider = GetComponent<Collider>();
+        
+    }
+
+    private void Update()
+    {
+        //test
+        if (Input.GetKey(KeyCode.P))
+        {
+            isHolding = true;
+        }
+        else
+        {
+            isHolding = false;
+        }//test
+        
+        if (isDisappeared)
+        {
+            return;
+        }
+        
+        
+        if (isShaking && isHolding)
+        {
+            timeCount += Time.deltaTime;
+
+            //effect
+            var absorbParticlesEmissionModule = absorbParticles.emission;
+            absorbParticlesEmissionModule.enabled = true;
+            
+            if (timeCount >= holdingTimeLimit)
+            {
+                timeCount = holdingTimeLimit;
+                Disappear();
+                
+                
+            }
+        }
+        else
+        {
+            //effect
+            var absorbParticlesEmissionModule = absorbParticles.emission;
+            absorbParticlesEmissionModule.enabled = false;
+            
+            if (timeCount > 0)
+            {
+                timeCount -= Time.deltaTime *5f;
+            }
+            if (timeCount < 0)
+            {
+                timeCount = 0;
+            }
+        }
+
+        if (!isShaking)
+        {
+            GetComponent<MeshRenderer>().material.SetFloat("_Distortion", distortionOri);
+            GetComponent<MeshRenderer>().material.SetFloat("_Dithering", 0f);
+            GetComponent<MeshRenderer>().material.SetFloat("_FadeToWhite", 0f);
+        }
+
+        if (isShaking)
+        {
+            var calculatedDistortion =
+                timeCount / holdingTimeLimit * (distortionEnd - distortionAfter) + distortionAfter;
+            var calculatedDithering = timeCount / holdingTimeLimit;
+            var calculatedFadeToWhite = timeCount / holdingTimeLimit;
+            GetComponent<MeshRenderer>().material.SetFloat("_Distortion", calculatedDistortion);
+            GetComponent<MeshRenderer>().material.SetFloat("_Dithering", calculatedDithering);
+            GetComponent<MeshRenderer>().material.SetFloat("_FadeToWhite", calculatedFadeToWhite);
+        }
+    }
+
+    public void StartShaking()
+    {
+        isShaking = true;
+    }
+
+    public void StopShaking()
+    {
+        isShaking = false;
+    }
+
+    void Disappear()
+    {
+        isDisappeared = true;
+        //effect
+        var absorbParticlesEmissionModule = absorbParticles.emission;
+        absorbParticlesEmissionModule.enabled = false;
+    }
+
+    // Update is called once per frame
+    private void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.layer == 28)
+        {
+            //prevent from colliding twice
+            disableCollision = true;
+            StartCoroutine(DelayToEnableCollision(0.4f));
+            
+            Debug.Log("push back");
+            WADEGameMain.Instance._wadeCharacterController.GetComponent<CharacterMove>().PushBack(pushBackPositionMark.position.x);
+        }
+    }
+
+    IEnumerator DelayToEnableCollision(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        disableCollision = false;
+    }
+}

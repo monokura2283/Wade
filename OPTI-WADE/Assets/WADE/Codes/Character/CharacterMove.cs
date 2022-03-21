@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using WADE.Codes.Helpers;
 using WADE.Codes.InputMrg;
+using DG.Tweening;
 
 namespace WADE.Codes
 {
@@ -94,6 +95,13 @@ namespace WADE.Codes
         void ResetAnimation()
         {
             _animator.SetBool("Walk",false);
+        }
+
+        public void PushBack(float backPosX)
+        {
+            isWalking = false;
+            timeCounter = 0;
+            transform.DOMoveX(backPosX, 1f, false).SetEase(Ease.OutElastic);
         }
 
       
