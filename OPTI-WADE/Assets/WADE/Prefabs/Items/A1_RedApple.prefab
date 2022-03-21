@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7059185877695925142}
   - component: {fileID: 2443385807504602294}
   - component: {fileID: 1875563275423659953}
+  - component: {fileID: -1899654032081973658}
   m_Layer: 0
   m_Name: A1_RedApple
   m_TagString: Untagged
@@ -162,3 +163,16 @@ SphereCollider:
   serializedVersion: 2
   m_Radius: 0.009095195
   m_Center: {x: 4.656613e-10, y: 0, z: 0}
+--- !u!114 &-1899654032081973658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4526852747213250814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8fcfbc791215c4a9d3993bda6b3a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onCollisionSound: {fileID: 11400000, guid: 42b00665d38a617428cd1d58e11711ea, type: 2}

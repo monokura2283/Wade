@@ -225,7 +225,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1393664494}
-  - component: {fileID: 1393664493}
   - component: {fileID: 1393664495}
   m_Layer: 0
   m_Name: SoundEvent
@@ -234,18 +233,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1393664493
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1393664491}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bb1834a0482b0a4994facb5ceb1c4b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1393664494
 Transform:
   m_ObjectHideFlags: 0
@@ -272,7 +259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1659f03473f86c44fafe39231a0bc8f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  asset: {fileID: 11400000, guid: df0deff17639cd4498755cc3a117d0b1, type: 2}
+  asset: {fileID: 11400000, guid: 42b00665d38a617428cd1d58e11711ea, type: 2}
 --- !u!1 &1906916743
 GameObject:
   m_ObjectHideFlags: 0

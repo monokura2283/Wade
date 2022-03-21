@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 340245548372408036}
   - component: {fileID: 7021881097214223048}
   - component: {fileID: 4962383476606202131}
+  - component: {fileID: -1515839595755502902}
   m_Layer: 0
   m_Name: A2_GasLamp
   m_TagString: Untagged
@@ -163,3 +164,17 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6634950617779108723, guid: c44c9c78579fb5843b77a66f9cffd81e, type: 3}
+--- !u!114 &-1515839595755502902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2806618000791936043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8fcfbc791215c4a9d3993bda6b3a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundPriority: 10
+  onCollisionSound: {fileID: 11400000, guid: 12cf6c07116c00b4b95591f13ab4a719, type: 2}
