@@ -38,10 +38,8 @@ namespace WADE.Codes.ItemsCtrl
         {
             collisionCount = count;
             
-            // todo visual change color placeholder
-           var maRenderer =  gameObject.GetComponent<MeshRenderer>();
-           float colorVal = 1.0f / 3 * collisionCount;
-           maRenderer.material.color = new Color(colorVal, colorVal, colorVal);
+            // change mat
+            _angerItemBase.CrackItem(count);
 
            // float up
            if (collisionCount >= _angerItemBase.CollisionMaxCount)

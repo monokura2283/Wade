@@ -20,6 +20,9 @@ namespace WADE.Codes.ItemsCtrl
         [Header("丢失拖拽高度")] private float loseDragHeight = 0;
         [Header("破碎预制体")]
         [SerializeField] private GameObject _shatterredPrefab;
+        [Header("破碎材质")]
+        [SerializeField] private Material _crackeddMaterial;
+        [SerializeField] private Material _shatterredMaterial;
        [HideInInspector] public int CollisionMaxCount => collisionMaxCount;
 
         private Floater.Floater _floater;
@@ -39,6 +42,19 @@ namespace WADE.Codes.ItemsCtrl
         void CleanSelf()
         {
             Destroy(gameObject);
+        }
+
+        public void CrackItem(int collisionCount)
+        {
+            if (collisionCount == 1)
+            {
+                transform.GetComponent<MeshRenderer>().material = _crackeddMaterial;
+            }
+            else if (collisionCount == 2)
+            {
+                transform.GetComponent<MeshRenderer>().material = _shatterredMaterial;
+            }
+            
         }
 
         public void CrushItem(Vector3 destination)

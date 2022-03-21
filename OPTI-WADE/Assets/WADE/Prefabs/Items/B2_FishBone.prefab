@@ -134,6 +134,8 @@ MonoBehaviour:
   idleDrag: 0.5
   itemRunningState: 0
   _shatterredPrefab: {fileID: 5024039210308459995, guid: a4cb79ae74e4d814cb91160c8f2ac9db, type: 3}
+  _crackeddMaterial: {fileID: 2100000, guid: 0a755b27622c02245988abd8bbf361c7, type: 2}
+  _shatterredMaterial: {fileID: 2100000, guid: 83bc1cc8c1aa51443a6cb813e304f005, type: 2}
 --- !u!114 &2351794430295090909
 MonoBehaviour:
   m_ObjectHideFlags: 0
