@@ -117,6 +117,7 @@ public class AcceptanceItemBaseCtrl : MonoBehaviour
     void Disappear()
     {
         isDisappeared = true;
+        gameObject.SetActive(false);
         //effect
         var absorbParticlesEmissionModule = absorbParticles.emission;
         absorbParticlesEmissionModule.enabled = false;
