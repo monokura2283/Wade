@@ -19,21 +19,6 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
---- !u!245 &-8082108531151112678
-AudioMixerSnapshotController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Snapshot2
-  m_AudioMixer: {fileID: 24100000}
-  m_SnapshotID: 407b0173f043469478a9a26fd2e6a853
-  m_FloatValues:
-    0590a742e4bf9bc41b687a3eec34044a: 0.04171297
-    7e8cc5150cbb0984ba7b3ced9413e1ba: -9.833286
-    6b6af9565798c804388d93414ede838d: -35.7
-    360976ea9e586ef4ba328d95115b99f0: -80
-  m_TransitionOverrides: {}
 --- !u!244 &-7983902481162014955
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -178,20 +163,25 @@ AudioMixerController:
   m_MasterGroup: {fileID: 24300002}
   m_Snapshots:
   - {fileID: 24500006}
-  - {fileID: -8082108531151112678}
   m_StartSnapshot: {fileID: 24500006}
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: 360976ea9e586ef4ba328d95115b99f0
+    name: Volume_HeartBeat
+  - guid: 0590a742e4bf9bc41b687a3eec34044a
+    name: Volume_Ocean
+  - guid: 7e8cc5150cbb0984ba7b3ced9413e1ba
+    name: MyExposedParam 2
   m_AudioMixerGroupViews:
   - guids:
     - 41e9290dafaef114fa2899d6370571aa
     - b2ab87b3255314c418c0027b5d5c51c6
-    - dbb56557f37f94c4786b127ce03af31c
     - 33bca6dd73bc3a54e93387a5b05b184a
     - 30bc422fe6b1c1442861498727736685
     - 2e58dd1b217b9f44998653d32c9d2401
+    - dbb56557f37f94c4786b127ce03af31c
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -240,7 +230,7 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 125d4e8ac69d06e45abc1511ab972f96
   m_FloatValues:
-    0590a742e4bf9bc41b687a3eec34044a: -1.2918884
+    0590a742e4bf9bc41b687a3eec34044a: 0.13552584
     5efbc252228f207428cf8139b3f08ef2: 6.1
     9ded76a444c9ca148a8a2f8bf51e9316: 0.875
     7e8cc5150cbb0984ba7b3ced9413e1ba: 20

@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 329150428}
   - component: {fileID: 329150430}
   - component: {fileID: 329150431}
+  - component: {fileID: 329150432}
   m_Layer: 0
   m_Name: Bgs
   m_TagString: Untagged
@@ -444,6 +445,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &329150432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 329150427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff70cd8cb99b7c34ab1b04df376c0f7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1064554252 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3869402003659678997, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
@@ -475,7 +488,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.26
+      value: 2.07
       objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_LocalPosition.z
