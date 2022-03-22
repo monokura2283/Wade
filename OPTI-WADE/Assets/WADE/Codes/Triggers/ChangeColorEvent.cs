@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using WADE.Codes.SoundSystem;
 
 public class ChangeColorEvent : MonoBehaviour
 {
@@ -16,6 +17,8 @@ public class ChangeColorEvent : MonoBehaviour
     [SerializeField] private Material Ocean_Upper_AfterMaterial;
 
     [SerializeField] private GameObject SpaceBg;
+
+    [SerializeField] private SoundEventAsset changeToSpaceSound;
     // Start is called before the first frame update
     void Start()
     {
@@ -38,5 +41,9 @@ public class ChangeColorEvent : MonoBehaviour
         Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_AfterMaterial;
         //show space bg
         SpaceBg.SetActive(true);
+        //sfx
+        SoundManager.PlayAudio(changeToSpaceSound, transform);
+
+        gameObject.GetComponent<Collider>().enabled = false;
     }
 }
