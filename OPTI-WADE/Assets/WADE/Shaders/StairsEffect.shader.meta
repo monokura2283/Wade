@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 3a1abf72f6235984ca481a43653a2ab1
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures:
+  - _Matcap: {fileID: 2800000, guid: 0a2702066098739458b46ca8a46ab838, type: 3}
+  nonModifiableTextures: []
+  preprocessorOverride: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
