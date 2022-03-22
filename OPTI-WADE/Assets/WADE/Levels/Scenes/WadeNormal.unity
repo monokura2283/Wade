@@ -7651,6 +7651,7 @@ MonoBehaviour:
   Ocean_Plane_AfterMaterial: {fileID: 2100000, guid: 0ee26ae8a4db49f40aabb6dab19ad590, type: 2}
   Ocean_Upper_AfterMaterial: {fileID: 2100000, guid: 5aa5272249a0f1747aae6b2a730dd4e3, type: 2}
   SpaceBg: {fileID: 1412630567}
+  changeToSpaceSound: {fileID: 11400000, guid: 6ce340e1027a69e4ca3b2e0e87071044, type: 2}
 --- !u!65 &783830109
 BoxCollider:
   m_ObjectHideFlags: 0

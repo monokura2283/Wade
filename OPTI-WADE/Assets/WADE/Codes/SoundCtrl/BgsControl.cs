@@ -12,6 +12,7 @@ public class BgsControl : MonoBehaviour
     private AudioSource oceanAudioSource;
     private AudioSource underwaterAudioSource;
     private AudioSource heartbeatAudioSource;
+    private AudioSource spaceAudioSource;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,6 +20,7 @@ public class BgsControl : MonoBehaviour
         oceanAudioSource = audioSources[0];
         underwaterAudioSource = audioSources[1];
         heartbeatAudioSource = audioSources[2];
+        spaceAudioSource = audioSources[3];
     }
 
     // Update is called once per frame

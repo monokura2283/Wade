@@ -52,6 +52,20 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &-6666110429418004369
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 0e9f0bde38f937d4b839ead2d839f248
+  m_EffectName: Attenuation
+  m_MixLevel: c27f64251db5a044087c824ee7afd8e9
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &-4534339201674766946
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -65,6 +79,7 @@ AudioMixerGroupController:
   - {fileID: -8767869757275513692}
   - {fileID: 6390668929846661596}
   - {fileID: -7563008955998894870}
+  - {fileID: 3616967191079185601}
   m_Volume: f5800ecd8666988448e017a496a854a5
   m_Pitch: bd5eb5db903e0704b88df70af721974d
   m_Send: 00000000000000000000000000000000
@@ -80,7 +95,7 @@ AudioMixerGroupController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Sfx
+  m_Name: ItemSfx
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: dbb56557f37f94c4786b127ce03af31c
   m_Children: []
@@ -104,6 +119,20 @@ AudioMixerEffectController:
   m_EffectID: 190678df4cf30794e8c3afb5de2f746f
   m_EffectName: Attenuation
   m_MixLevel: 123ae22d04c1c7c448df914c5e1a7fbc
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &-2643505589233560856
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 68cc3214bb20a9447b4852762b8218c7
+  m_EffectName: Attenuation
+  m_MixLevel: eafd8a875a2dabe45bf068bcea8fbf74
   m_Parameters: []
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
@@ -182,6 +211,8 @@ AudioMixerController:
     - 30bc422fe6b1c1442861498727736685
     - 2e58dd1b217b9f44998653d32c9d2401
     - dbb56557f37f94c4786b127ce03af31c
+    - a186a394fe9bd9d4dade3c9a000fd14d
+    - 3c65402f4e05bc94888e936fa38985f4
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -197,6 +228,7 @@ AudioMixerGroupController:
   m_Children:
   - {fileID: -4534339201674766946}
   - {fileID: -4149222954978829152}
+  - {fileID: 4217061398661893848}
   m_Volume: a614bd6dee66e0e47ad9e49e1694eee4
   m_Pitch: 3252768006cd3134793a6713d5261a6b
   m_Send: 00000000000000000000000000000000
@@ -234,6 +266,7 @@ AudioMixerSnapshotController:
     5efbc252228f207428cf8139b3f08ef2: 6.1
     9ded76a444c9ca148a8a2f8bf51e9316: 0.875
     7e8cc5150cbb0984ba7b3ced9413e1ba: 20
+    dfe0cf256be7be0438d930b3a409196a: -0.025776725
     41d68085b9da7a14c9db0af3635099f7: 520
     2218ea46186a02f4d9cee22802a02a15: 0.205
     6b6af9565798c804388d93414ede838d: 0
@@ -278,6 +311,44 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!243 &3616967191079185601
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Space
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 3c65402f4e05bc94888e936fa38985f4
+  m_Children: []
+  m_Volume: 3988984cd38c9ad43b47eafcbd8cd1d5
+  m_Pitch: 77df7d5dbe8f1394aa07b206e430e2c5
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -2643505589233560856}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!243 &4217061398661893848
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: OtherSfx
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: a186a394fe9bd9d4dade3c9a000fd14d
+  m_Children: []
+  m_Volume: dfe0cf256be7be0438d930b3a409196a
+  m_Pitch: 0e2f51f48cf12be4aa1ed23fc6b5a4ad
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -6666110429418004369}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!243 &6390668929846661596
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
