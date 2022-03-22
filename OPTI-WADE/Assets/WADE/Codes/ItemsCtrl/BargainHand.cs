@@ -85,7 +85,8 @@ namespace WADE.Codes.ItemsCtrl
              var parent = transform.parent;
              var pos = parent.localPosition;
              pos.y = positionY;
-             parent.DOLocalMoveY(positionY, 0.5f).SetEase(Ease.OutBack);
+             
+             parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack);
              //parent.localPosition = pos;
              
          }
