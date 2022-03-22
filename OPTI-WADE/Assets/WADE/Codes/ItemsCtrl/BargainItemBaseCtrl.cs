@@ -59,7 +59,7 @@ namespace WADE.Codes.ItemsCtrl
                 //var vel = _rigidbody.velocity;
                 //vel.y = 1f;
                 //_rigidbody.velocity = vel;
-                _rigidbody.AddForce(-Physics.gravity*0.1f);
+                _rigidbody.AddForce(Physics.gravity*0.1f);
             }
 
             if (itemRunningState == ItemGameState.C_InWater )

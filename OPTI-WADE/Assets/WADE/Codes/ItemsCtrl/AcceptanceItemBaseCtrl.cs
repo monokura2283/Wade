@@ -16,9 +16,9 @@ public class AcceptanceItemBaseCtrl : MonoBehaviour
     private Collider _collider;
     
     
-    private float distortionOri = 0f;
-    private float distortionAfter = 0.01f;
-    private float distortionEnd = 0.2f;
+    [SerializeField]private float distortionOri = 0f;
+    [SerializeField]private float distortionAfter = 0.01f;
+    [SerializeField]private float distortionEnd = 0.2f;
     
     private bool disableCollision = false;
 

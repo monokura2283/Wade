@@ -13,16 +13,20 @@ namespace WADE.Codes.ItemsCtrl
         [Header("单位重量 - 高度系数 Y轴")] [SerializeField]
         private float unitOffsetY = 0.03f;
         
+        [Header("平衡状态下高度")][SerializeField]
+        private float balanceHeight = -.5f;
+        
         private void Start()
         {
+            balanceHeight = (leftHand.transform.parent.localPosition.y + rightHand.transform.parent.localPosition.y)/2f;
+            unitOffsetY = (leftHand.transform.parent.localPosition.y - rightHand.transform.parent.localPosition.y) / 8f;
+            
             leftHand.SetBalance(this);
             rightHand.SetBalance(this);
             UpdateBalance();
         }
 
 
-        [Header("平衡状态下高度")][SerializeField]
-        private float balanceHeight = -.5f;
 
         public void UpdateBalance()
         {
