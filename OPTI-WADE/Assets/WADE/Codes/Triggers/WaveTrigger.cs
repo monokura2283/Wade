@@ -30,6 +30,8 @@ namespace WADE.Codes.Triggers
         B_WAVE_1, 
         B_WAVE_2, 
         C_WAVE_0, 
+        C_WAVE_CAMERAIN,
+        C_WAVE_CAMERAOUT,
         D_WAVE_TRAP, 
         D_WAVE_BUBBLE, 
         E_WAVE_ACCEPT, 
