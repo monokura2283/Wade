@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using WADE.Codes.Character;
 
 namespace WADE.Codes.Triggers
 {

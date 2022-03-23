@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes;
+using WADE.Codes.Character;
 
 public class AcceptanceItemBaseCtrl : MonoBehaviour
 {

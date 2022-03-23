@@ -186,7 +186,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3514923852745450808}
-  - component: {fileID: -5243440587304541673}
   - component: {fileID: -4846253190096938767}
   - component: {fileID: 2312135191303573042}
   - component: {fileID: 2071364070}
@@ -214,24 +213,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: -180}
---- !u!143 &-5243440587304541673
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3514923852745450809}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 0
-  serializedVersion: 2
-  m_Height: 2.01
-  m_Radius: 0.13
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!114 &-4846253190096938767
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,7 +248,7 @@ MonoBehaviour:
   _animator: {fileID: 8766370624380367175}
   isWalking: 0
   timeCounter: 0
-  movePeriod: 1.2
+  movePeriod: 0.5
   validSwipe: 0
 --- !u!114 &2071364070
 MonoBehaviour:
@@ -281,6 +262,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 545e00b27c7e7e6418bb5f79f59e2a24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canManualMove: 1
 --- !u!136 &4915101582713842328
 CapsuleCollider:
   m_ObjectHideFlags: 0
