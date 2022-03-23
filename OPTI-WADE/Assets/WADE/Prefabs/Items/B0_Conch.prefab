@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 277470619759896610}
   - component: {fileID: 5760883971692148850}
   - component: {fileID: -4318500593745207836}
+  - component: {fileID: 8646321350688263744}
   m_Layer: 0
   m_Name: B0_Conch
   m_TagString: Untagged
@@ -182,3 +183,17 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6423405641550180272, guid: 6d06c8ff36db0bc48bebf5d927171d16, type: 3}
+--- !u!114 &8646321350688263744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4523425207614570001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8fcfbc791215c4a9d3993bda6b3a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundPriority: -30
+  onCollisionSound: {fileID: 11400000, guid: 8752e97f9e1bb8c4ebf9272914a00718, type: 2}

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5617209280612279678}
   - component: {fileID: 2572941799546143056}
   - component: {fileID: 3069338403639749884}
+  - component: {fileID: 3161306770184568944}
   m_Layer: 0
   m_Name: A4_Wheel
   m_TagString: Untagged
@@ -163,3 +164,17 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2309305249758762421, guid: d0f6106ed7dcb5442b189b53f4e4b1af, type: 3}
+--- !u!114 &3161306770184568944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9091552190023516831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8fcfbc791215c4a9d3993bda6b3a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundPriority: -10
+  onCollisionSound: {fileID: 11400000, guid: 134bc2375fb4f264fb352e78b013898b, type: 2}
