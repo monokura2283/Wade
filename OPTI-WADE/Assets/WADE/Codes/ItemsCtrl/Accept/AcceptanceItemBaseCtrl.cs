@@ -9,13 +9,23 @@ namespace WADE.Codes.ItemsCtrl.Accept
     public class AcceptanceItemBaseCtrl : MonoBehaviour
     {
         #region components
-        public AcceptanceItemBodyCtrl _body;
-        public AcceptanceShakingTrigger _shakingTrigger;
+        private AcceptanceItemBodyCtrl _body;
+        private AcceptanceShakingTrigger _shakingTrigger;
         #endregion
         private void Start()
         {
             _body = GetComponentInChildren<AcceptanceItemBodyCtrl>();
             _shakingTrigger = GetComponentInChildren<AcceptanceShakingTrigger>();
+        }
+
+        public void StartHolding()
+        {
+            _body.StartHolding();
+        }
+
+        public void StopHolding()
+        {
+         _body.StopHolding(); 
         }
     }
 }

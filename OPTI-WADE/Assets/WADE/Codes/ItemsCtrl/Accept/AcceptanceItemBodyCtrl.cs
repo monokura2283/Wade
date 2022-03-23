@@ -9,6 +9,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
         #region component
         private Rigidbody _rigidbody;
         private Collider _collider;
+        private WADECharacterController _player;
         #endregion
         
         [SerializeField] private Transform pushBackPositionMark;
@@ -41,7 +42,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
             //test
             if (Input.GetKey(KeyCode.P))
             {
-                isHolding = true;
+                StartHolding();
             }
             else
             {
@@ -105,6 +106,23 @@ namespace WADE.Codes.ItemsCtrl.Accept
             }
         }
 
+        /// <summary>
+        ///  call by base item ctrl 
+        /// </summary>
+        public void StartHolding()
+        {
+            isHolding = true;
+        }
+         
+        /// <summary>
+        ///  call by base item ctrl 
+        /// </summary>
+        public void StopHolding()
+        {
+            isHolding = false;
+        }
+        
+
         public void StartShaking()
         {
             isShaking = true;
@@ -132,9 +150,8 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 //prevent from colliding twice
                 disableCollision = true;
                 StartCoroutine(DelayToEnableCollision(0.4f));
-            
                 Debug.Log("push back");
-                WADEGameMain.Instance.WadeCharacterController.GetComponent<CharacterMove>().PushBack(pushBackPositionMark.position.x);
+                _player.Mover.PushBack(pushBackPositionMark.position.x);
             }
         }
 

@@ -16,7 +16,16 @@ namespace WADE.Codes.Gameplay
         #endregion
 
         #region logic variables
-        private Rigidbody selectedRigidbody;
+        
+        private GameObject selectedObject;
+        private AcceptanceItemBaseCtrl baseItemCtrl;
+        /// <summary>
+        ///  0 : press begin
+        ///  1 : holding
+        ///  -1 : press up
+        /// </summary>
+        private int pressStatus = -1; 
+      
         #endregion
 
         private bool isLoaded;
@@ -53,7 +62,13 @@ namespace WADE.Codes.Gameplay
             EndGameStage endGameStage = new EndGameStage();
             _gameMain.SwitchStage(endGameStage);
         }
-        
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            DetectPressObject();
+        }
+
         void DetectPressObject()
         {
             if (!isLoaded)
@@ -65,39 +80,33 @@ namespace WADE.Codes.Gameplay
             if (Input.GetMouseButtonDown(0))
             {
                 //Check if we are hovering over Rigidbody, if so, select it
-                var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
-                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-                
-                if (selectedRigidbody)
+                selectedObject = DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
+                if (selectedObject && selectedObject.GetComponentInParent<AcceptanceItemBaseCtrl>())
                 {
-                    var accptItem = selectedRigidbody.GetComponentInParent<AcceptanceItemBaseCtrl>();
-                    if (accptItem != null)
-                    {
-                        _player.CanManualMove = false;
-                        _gameMain.draggingObject = selectedRigidbody.gameObject;
-                    }
+                    pressStatus = 0;
+                    baseItemCtrl = selectedObject.GetComponentInParent<AcceptanceItemBaseCtrl>();
+                    _player.CanManualMove = false;
+                    
                 }
             }
-            if (Input.GetMouseButtonUp(0))
+            else if (Input.GetMouseButton(0))
             {
-                DragRigidbodyHelper.Instance.SetMove(false);
-                //Release selected Rigidbody if there any
-                if (selectedRigidbody)
+                if(pressStatus == -1 || selectedObject == null) return;
+                if (baseItemCtrl != null)
                 {
-                    selectedRigidbody = null;
-                
-                    if (_gameMain.draggingObject != null)
-                    {
-                        var angerItemBase = _gameMain.draggingObject.GetComponent<AngerItemBaseCtrl>();
-                        angerItemBase.LoseDragging();
-                    }
-                    _player.CanManualMove = true;
-                    _gameMain.draggingObject = null;
+                    pressStatus = 1;
+                    baseItemCtrl.StartHolding();
                 }
+            }else if (Input.GetMouseButtonUp(0))
+            {
+                pressStatus = -1;
+                if (baseItemCtrl != null)
+                {
+                    baseItemCtrl.StopHolding();
+                }
+                selectedObject = null;
+                baseItemCtrl = null;
             }
         }
-
-        
-        
     }
 }
