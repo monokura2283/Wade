@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace WADE.Codes.SoundCtrl
 {
     public class BgsControl : MonoBehaviour
     {
+        public AudioMixer audioMixer;
+        
         private AudioSource oceanAudioSource;
         private AudioSource underwaterAudioSource;
         private AudioSource heartbeatAudioSource;
@@ -35,6 +38,7 @@ namespace WADE.Codes.SoundCtrl
             {
                 var distToOcean =  Mathf.Clamp01((_gameMain.WadeCharacterController.transform.position.y - (-0.2f)) / (1.26f - (-0.2f)));
                 oceanAudioSource.volume = distToOcean;
+                audioMixer.SetFloat("Walking_Lowpass_CutoffFreq", distToOcean * 19000f + 1000f);
         
                 if (distToOcean > 0.4f)
                 {
