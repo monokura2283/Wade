@@ -30,7 +30,7 @@ namespace WADE.Codes.Triggers
           foreach (var prefab in _prefabs)
           {
               var spawnPos = GetRandomPointInsideCollider(pivot.GetComponent<BoxCollider>());
-              spawnPos.z = transform.position.z;
+              spawnPos.z = pivot.position.z;
               var item = Instantiate(prefab,spawnPos,prefab.transform.rotation);
               item.SetActive(false);
               item.GetComponent<BargainItemBaseCtrl>().SetSpawnPosition(spawnPos);
