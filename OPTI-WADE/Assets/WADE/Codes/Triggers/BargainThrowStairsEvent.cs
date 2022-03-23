@@ -42,8 +42,8 @@ namespace WADE.Codes.Triggers
 
           handsGroup.transform.DOScale(handsGroup.transform.localScale, 6.5f).OnComplete(() =>
           {
-              handPlatform0Animator.SetTrigger("Start0");
-              handPlatform1Animator.SetTrigger("Start1");
+              handPlatform0Animator.SetTrigger("Start");
+              handPlatform1Animator.SetTrigger("Start");
           });//only used to delay the animator
           handsGroup.transform.DOMoveY(-0.2f, 3f).SetEase(Ease.OutBack).SetDelay(5.5f).OnComplete(() =>
           {

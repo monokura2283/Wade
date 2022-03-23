@@ -11,7 +11,7 @@ ModelImporter:
     second: HandMove1
   - first:
       74: 4854180139978558704
-    second: IDLE
+    second: IDLE_0
   - first:
       74: 1389121407789637250
     second: Take 001 (3)
@@ -21,6 +21,9 @@ ModelImporter:
   - first:
       74: 3880829431403450520
     second: HandMove0
+  - first:
+      74: -1159459952800226374
+    second: IDLE_1
   externalObjects: {}
   materials:
     materialImportMode: 2
@@ -108,7 +111,7 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: IDLE
+      name: IDLE_0
       takeName: Take 001
       internalID: 0
       firstFrame: 0
@@ -142,6 +145,35 @@ ModelImporter:
       internalID: 0
       firstFrame: 90
       lastFrame: 91
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: IDLE_1
+      takeName: Take 001
+      internalID: 0
+      firstFrame: 120
+      lastFrame: 121
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
