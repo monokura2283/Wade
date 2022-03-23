@@ -33723,6 +33723,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3251113049139624056, guid: 7f554c4ff3fe43244a8aa04ce7da429e, type: 3}
   m_PrefabInstance: {fileID: 7133610280318366846}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7133610280318366848 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3248318705636370568, guid: 7f554c4ff3fe43244a8aa04ce7da429e, type: 3}
+  m_PrefabInstance: {fileID: 7133610280318366846}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &7133610280318366849
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7133610280318366848}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &7290696693510235011
 Transform:
   m_ObjectHideFlags: 0

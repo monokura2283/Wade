@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Cinemachine;
 using UnityEngine;
 using WADE.Codes.ItemsCtrl;
+using Random = UnityEngine.Random;
 
 namespace WADE.Codes.Triggers
 {
@@ -28,14 +29,26 @@ namespace WADE.Codes.Triggers
       {
           foreach (var prefab in _prefabs)
           {
-              //todo random value in a small range
-              var spawnPos = pivot.position;
+              var spawnPos = GetRandomPointInsideCollider(pivot.GetComponent<BoxCollider>());
+              spawnPos.z = pivot.position.z;
               var item = Instantiate(prefab,spawnPos,prefab.transform.rotation);
               item.SetActive(false);
               item.GetComponent<BargainItemBaseCtrl>().SetSpawnPosition(spawnPos);
               _spawner.AddBargainItem(item.GetComponent<BargainItemBaseCtrl>());
           }
           _spawner.StartSpawn();
+      }
+      
+      
+      private Vector3 GetRandomPointInsideCollider( BoxCollider boxCollider )
+      {
+          Vector3 extents = boxCollider.size / 2f;
+          Vector3 point = new Vector3(
+              Random.Range( -extents.x, extents.x ),
+              Random.Range( -extents.y, extents.y ),
+              Random.Range( -extents.z, extents.z )
+          )  + boxCollider.center;
+          return boxCollider.transform.TransformPoint( point );
       }
     }
 }

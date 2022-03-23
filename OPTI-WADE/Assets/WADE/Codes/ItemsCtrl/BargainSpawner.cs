@@ -88,7 +88,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             if (!isLoadedUp) return;
 
-            timerCounter += Time.fixedTime;
+            timerCounter += Time.deltaTime;
             if (timerCounter > roundWaitTime)
             {
                 if (index < _group.Count)
