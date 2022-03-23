@@ -246,9 +246,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 0.5
   _animator: {fileID: 8766370624380367175}
-  isWalking: 0
-  timeCounter: 0
-  movePeriod: 0.5
+  _isWalking: 0
+  _timeCounter: 0
+  movePeriod: 1.2
+  _walkingStatus: 0
   validSwipe: 0
 --- !u!114 &2071364070
 MonoBehaviour:
@@ -262,7 +263,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 545e00b27c7e7e6418bb5f79f59e2a24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canManualMove: 1
 --- !u!136 &4915101582713842328
 CapsuleCollider:
   m_ObjectHideFlags: 0

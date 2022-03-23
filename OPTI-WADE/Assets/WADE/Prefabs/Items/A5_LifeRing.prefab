@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 441308133302521912}
   - component: {fileID: 5312426179855497238}
   - component: {fileID: 2997587355817998794}
+  - component: {fileID: 2603755080431687824}
   m_Layer: 0
   m_Name: A5_LifeRing
   m_TagString: Untagged
@@ -163,3 +164,17 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1461181888390751045, guid: 5b2c0bf1fbd07204e85a54733bcaa70f, type: 3}
+--- !u!114 &2603755080431687824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5737936775798003849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8fcfbc791215c4a9d3993bda6b3a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundPriority: -20
+  onCollisionSound: {fileID: 11400000, guid: dd46e02e4b52f8543a66798c64fd4297, type: 2}

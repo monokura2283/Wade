@@ -18,11 +18,18 @@ MonoBehaviour:
   - {fileID: 8300000, guid: cb64f82ae29bb4a47b9b23461b1e0722, type: 3}
   - {fileID: 8300000, guid: f53a91cf643ac8340a8e6d0a43ae3fd7, type: 3}
   - {fileID: 8300000, guid: 386e4fdbcd546a249aab55e77fb12be8, type: 3}
-  randomPlayType: 1
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 1
+  isRandomPitch: 1
   randomVolumeRange: {x: 1, y: 1}
   randomPitchRange: {x: 0.8, y: 1.2}
+  randomPlayType: 1
+  soundRandomProp:
+    isRandomVolume: 0
+    isRandomPitch: 0
+    randomVolumeRange: {x: 0, y: 0}
+    randomPitchRange: {x: 0, y: 0}
+    randomPlayType: 0
   _soundSource:
     audioID: 0
     loop: 0
