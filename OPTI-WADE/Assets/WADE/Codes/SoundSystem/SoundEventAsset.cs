@@ -13,13 +13,18 @@ namespace WADE.Codes.SoundSystem
     {
         public string fileName;
         public  List<AudioClip> clipList;
-        public RandomPlayType randomPlayType = RandomPlayType.RandomListRoundRobin;
         public AudioMixerGroup mixerGroup;
+        
+        [Header("随机设定")]
         public bool isRandomVolume = false;
+        public bool isRandomPitch = false;
         public Vector2 randomVolumeRange = new Vector2(0, 1);
         public Vector2 randomPitchRange = new Vector2(0, 1);
+        public RandomPlayType randomPlayType = RandomPlayType.RandomListRoundRobin;
+        
         private int currentPlayIndex;
         private int prevPlayIndex = -1; // initial magic number
+       
         [Header("自动初始值")]
         public SoundSource _soundSource;
 
@@ -59,6 +64,10 @@ namespace WADE.Codes.SoundSystem
             {
                 //random volume and pitch
                 _soundSource.Volume = (float)Random.Range(randVolumeRange.x, randVolumeRange.y);
+            }
+
+            if (isRandomPitch)
+            {
                 _soundSource.Pitch = (float) Random.Range(randPitchRange.x,randPitchRange.y );
             }
          

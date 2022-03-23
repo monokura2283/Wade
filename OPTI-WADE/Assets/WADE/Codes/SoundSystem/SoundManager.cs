@@ -62,7 +62,48 @@ namespace WADE.Codes.SoundSystem
         }
       
         #endregion
-   
+
+        #region Set AudioSource
+        /// <summary>
+        ///  Set random Properties for sound assets 
+        /// </summary>
+        /// <param name="soundEventAsset"> sound assets</param>
+        /// <param name="isRandomVolume">random status</param>
+        /// <param name="randomVolumeRange">a vector2 [min , max]</param>
+        /// <param name="isRandomPitch">random status </param>
+        /// <param name="randomPitchRange">a vector2 [min, max]</param>
+        public static void SetSoundAsset(SoundEventAsset soundEventAsset, bool isRandomVolume , Vector2 randomVolumeRange,
+            bool isRandomPitch,  Vector2 randomPitchRange)
+        {
+            if (soundEventAsset != null)
+            {
+                soundEventAsset.isRandomVolume = isRandomVolume;
+                soundEventAsset.isRandomPitch = isRandomPitch;
+                soundEventAsset.randomVolumeRange = randomVolumeRange;
+                soundEventAsset.randomPitchRange = randomPitchRange;
+            }
+        }
+
+        public static void SetSoundAssetRandomVol(SoundEventAsset soundEventAsset, bool isRandomVolume, Vector2 randomValueRange)
+        {
+            if (soundEventAsset != null)
+            {
+                SetSoundAsset(soundEventAsset, isRandomVolume, randomValueRange,
+                    soundEventAsset.isRandomPitch,
+                    soundEventAsset.randomPitchRange);
+            }
+        } 
+        
+        public static void SetSoundAssetRandomPitch(SoundEventAsset soundEventAsset, bool isRandomPitch, Vector2 randomPitchRange)
+        {
+            if (soundEventAsset != null)
+            {
+                SetSoundAsset(soundEventAsset, isRandomPitch, randomPitchRange,
+                    soundEventAsset.isRandomPitch,
+                    soundEventAsset.randomPitchRange);
+            }
+        }
+        #endregion
         public void AddSoundEvents(string soundEventName)
         {
            
