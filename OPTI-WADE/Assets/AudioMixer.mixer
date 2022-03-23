@@ -105,7 +105,6 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: -3702569569809792507}
-  - {fileID: -738071969939785213}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
@@ -125,6 +124,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 3015911873122960535}
+  - {fileID: -83905452130867127}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
@@ -171,33 +171,33 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
---- !u!244 &-738071969939785213
+--- !u!244 &-83905452130867127
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: 
-  m_EffectID: 07db671513fff0141a841dba6cd72158
+  m_EffectID: b4323e5b1de453a4181168efc621f4e1
   m_EffectName: Chorus
-  m_MixLevel: 3f3af486761e7db4d99f806a2295703c
+  m_MixLevel: 22a400a65c0198346a610ae9ce6a2e34
   m_Parameters:
   - m_ParameterName: Dry mix
-    m_GUID: 02b0a7bb328a07349bbee8b730ae35ac
+    m_GUID: bfd7d7680e4a70a4dbf2111e83867e1a
   - m_ParameterName: Wet mix tap 1
-    m_GUID: 9ded76a444c9ca148a8a2f8bf51e9316
+    m_GUID: bce57a8a75959ac4dad9f1a765e0e050
   - m_ParameterName: Wet mix tap 2
-    m_GUID: b21a7dce1bffb724b8f30c88bd807d58
+    m_GUID: e1fe3bde1c9c0ba4c85c5319f6c0cd70
   - m_ParameterName: Wet mix tap 3
-    m_GUID: 8796a6aae07b84047b10a3370b4c38c5
+    m_GUID: 1a79647edf46b0940a2e3894f4fc0926
   - m_ParameterName: Delay
-    m_GUID: d9191692bea9aae4ea1e7efae62447d4
+    m_GUID: 8be977fa669786845b323e52ab38c3ec
   - m_ParameterName: Rate
-    m_GUID: 8a8ceb155cd341f49a4ff08be25b1bb0
+    m_GUID: 133e8d3335fdd0e4a980594c82033f3e
   - m_ParameterName: Depth
-    m_GUID: 2218ea46186a02f4d9cee22802a02a15
+    m_GUID: 7d53d79783a84c2469e55f26af5e3c91
   - m_ParameterName: Feedback
-    m_GUID: ca19f9e787cea36439adc1b7d2121f54
+    m_GUID: 20734a6271997fb4aa66304095e9bbf2
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
@@ -292,11 +292,16 @@ AudioMixerSnapshotController:
     2218ea46186a02f4d9cee22802a02a15: 0.205
     6b6af9565798c804388d93414ede838d: 0
     f253494759eed1c449982445854c3f1b: 0.713
+    7d53d79783a84c2469e55f26af5e3c91: 1
+    bfd7d7680e4a70a4dbf2111e83867e1a: 0.41
     ce4bc0198f1254a41b2c0ac3a3ae4e1b: 0.8
     6c62d169bc7c59d4fa6afd468f56cd5c: 1
+    bce57a8a75959ac4dad9f1a765e0e050: 1
     8796a6aae07b84047b10a3370b4c38c5: 0.822
     e492c9bac399de349a2faa672ef5dfb3: 0.04171297
     360976ea9e586ef4ba328d95115b99f0: -5.4218063
+    8be977fa669786845b323e52ab38c3ec: 21
+    c97f655b58cd99246986988c9ac13eb8: 0.62
     02b0a7bb328a07349bbee8b730ae35ac: 0.101
     23c92a0c58346a14b904c5364d392dfd: 1
     922e101d380fd7647b579ce6a5d0f109: 1065
