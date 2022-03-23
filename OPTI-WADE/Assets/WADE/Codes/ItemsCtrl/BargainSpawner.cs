@@ -52,13 +52,16 @@ namespace WADE.Codes.ItemsCtrl
                 var item = _group[i];
                 if (item.gameObject.activeSelf && item.RunningState == ItemGameState.C_InWater)
                 {
+                    // move out of screen
                     if (item.transform.position.x > screenBounds.x + 3)
                     {
-                        // Reposition
-                        var position = item.transform.position;
-                        position = new Vector3(right.x  , position.y, position.z);
-                        item.Respawn(position);
-                    }                                            
+                        item.Respawn();
+                    }
+                }
+                
+                if (item.transform.position.y > 1.7f)
+                {
+                    item.Respawn();
                 }
             }
             

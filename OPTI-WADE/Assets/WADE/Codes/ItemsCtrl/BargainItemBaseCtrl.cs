@@ -122,10 +122,12 @@ namespace WADE.Codes.ItemsCtrl
             spawnPosition = spawnPos;
         }
 
-        public void Respawn(Vector3 pos)
+        public void Respawn()
         {
             isJumped = false;
-            transform.position = pos;
+            itemRunningState = ItemGameState.C_InWater;
+            _rigidbody.velocity = Vector3.zero;
+            transform.position = spawnPosition;
         }
 
         #region useless codes
