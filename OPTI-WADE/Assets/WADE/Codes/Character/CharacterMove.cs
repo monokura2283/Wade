@@ -85,7 +85,7 @@ namespace WADE.Codes.Character
             
             if (Input.GetMouseButtonDown(0))
             {
-                var selected =  DragRigidbodyHelper.Instance.GetRigidbodyFromMouseClick();
+                var selected =  DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
                 if (selected != null)
                 {
                     validSwipe = true;
