@@ -142,7 +142,7 @@ namespace WADE.Codes.Character
             Debug.Log("Move To X");
             moveSpeed = moveSpeed > 0 ? moveSpeed : speed;
             var duration = Mathf.Abs(destination.x - transform.position.x) / moveSpeed;
-            transform.DOMoveX(destination.x, duration).OnComplete(() =>
+            transform.DOMoveX(destination.x, duration).SetEase(Ease.Linear).OnComplete(() =>
             {
                 _wadeCharacterController.CanManualMove = true;
                 _walkingStatus = WalkingStatus.SWIPE_CONTROL;
