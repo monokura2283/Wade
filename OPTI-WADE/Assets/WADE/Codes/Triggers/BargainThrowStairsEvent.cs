@@ -24,7 +24,7 @@ namespace WADE.Codes.Triggers
           //todo: pause interaction
           //animation
           throwStairsAnimator.SetTrigger("Start");
-          handsGroup.transform.DOMoveY(-0.2f, 1.5f).SetEase(Ease.OutBack).SetDelay(3f).OnComplete(() =>
+          handsGroup.transform.DOMoveY(-0.2f, 3f).SetEase(Ease.OutBack).SetDelay(5.5f).OnComplete(() =>
           {
               bargainStageCamera.gameObject.SetActive(false);
               //todo: resume interaction

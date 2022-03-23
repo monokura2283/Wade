@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daf4d6a66aa24500a82aaa7110c5f728, type: 3}
   m_Name: impact-metal
   m_EditorClassIdentifier: 
-  fileName: MetalImpact
+  fileName: impact-metal
   clipList:
   - {fileID: 8300000, guid: 17d9ff8c3b685ec4dab4d9ef9598f705, type: 3}
   randomPlayType: 1
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 1
+  randomVolumeRange: {x: 1, y: 1}
+  randomPitchRange: {x: 0.8, y: 1.2}
   _soundSource:
     audioID: 0
     loop: 0
