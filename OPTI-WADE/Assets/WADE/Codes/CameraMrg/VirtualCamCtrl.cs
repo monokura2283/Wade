@@ -12,11 +12,10 @@ namespace WADE.Codes.CameraMrg
         private float aimRatio = 0.7f;
         private float seaLevelY = -0.2f;
 
-        private void Start()
+        private void Awake()
         {
             _virtualCamera = GetComponent<CinemachineVirtualCamera>();
             _virtualCameraTransposer = _virtualCamera.GetCinemachineComponent<CinemachineTransposer>();
-            
         }
 
         private void LateUpdate()

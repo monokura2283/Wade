@@ -24,7 +24,13 @@ public class TestSoundEvent : MonoBehaviour
         {
             //直接传入soundAsset，自定义transform
             SoundManager.PlayAudio(asset,transform);
+        }  
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            //直接传入soundAsset，自定义transform
+            SoundManager.PlayAudio(asset,0.5f,transform);
         }
+        
         
         //从sound bank 播放, 
         if (Input.GetKeyDown(KeyCode.S))

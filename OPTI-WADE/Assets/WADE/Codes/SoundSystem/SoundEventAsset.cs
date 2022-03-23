@@ -15,15 +15,19 @@ namespace WADE.Codes.SoundSystem
         public  List<AudioClip> clipList;
         public AudioMixerGroup mixerGroup;
         
-        [Header("随机设定")]
-        public bool isRandomVolume = false;
-        public bool isRandomPitch = false;
-        public Vector2 randomVolumeRange = new Vector2(0, 1);
-        public Vector2 randomPitchRange = new Vector2(0, 1);
-        public RandomPlayType randomPlayType = RandomPlayType.RandomListRoundRobin;
+        [Header("模板设定")]
+        [SerializeField] private bool isRandomVolume = false;
+        [SerializeField] private bool isRandomPitch = false;
+        [SerializeField] private Vector2 randomVolumeRange = new Vector2(0.5f, 1);
+        [SerializeField] private Vector2 randomPitchRange = new Vector2(0.5f, 1);
+        [SerializeField] public RandomPlayType randomPlayType = RandomPlayType.RandomListRoundRobin;
+
+        [Header("参数")]        
+        public SoundRandomProp soundRandomProp = null;
         
         private int currentPlayIndex;
         private int prevPlayIndex = -1; // initial magic number
+        private bool isRandomPropInitialized = false;
        
         [Header("自动初始值")]
         public SoundSource _soundSource;
@@ -37,17 +41,23 @@ namespace WADE.Codes.SoundSystem
 
         public void Play(Transform sourceTransform)
         {
-            Play(sourceTransform,randomVolumeRange,randomPitchRange);
+            Play(sourceTransform,-1, GetRandomProp());
         }
 
         public void Play(float volume)
         {
-           Play(null,randomVolumeRange,randomPitchRange);
+           Play(null,volume, null);
         }
         
-        public void Play(Transform sourceTransform, 
-             Vector2 randVolumeRange, Vector2 randPitchRange)
+        /// <summary>
+        ///  final update settings before play the audio
+        /// </summary>
+        /// <param name="sourceTransform"></param>
+        /// <param name="volume"></param>
+        /// <param name="soundRandomProp"></param>
+        public void Play(Transform sourceTransform, float volume, SoundRandomProp soundRandomProp)
         {
+            
             if (clipList.Count == 0)
             {
                 Debug.Log("WARNING: clipArray is empty");
@@ -60,17 +70,27 @@ namespace WADE.Codes.SoundSystem
                 return;
             }
 
-            if (isRandomVolume)
+            if (soundRandomProp != null)
             {
-                //random volume and pitch
-                _soundSource.Volume = (float)Random.Range(randVolumeRange.x, randVolumeRange.y);
-            }
+                var isRandomVolume = soundRandomProp.isRandomVolume;
+                var isRandomPitch = soundRandomProp.isRandomPitch;
+                var randVolumeRange = soundRandomProp.randomVolumeRange;
+                var randomPitchRange = soundRandomProp.randomPitchRange;
+                if (isRandomVolume)
+                {
+                    //random volume and pitch
+                    _soundSource.Volume = (float)Random.Range(randVolumeRange.x, randVolumeRange.y);
+                }
 
-            if (isRandomPitch)
-            {
-                _soundSource.Pitch = (float) Random.Range(randPitchRange.x,randPitchRange.y );
+                if (isRandomPitch)
+                {
+                    _soundSource.Pitch = (float) Random.Range(randomPitchRange.x,randomPitchRange.y );
+                }
             }
-         
+            else if(volume > 0)
+            {
+                _soundSource.Volume = volume;
+            }
             
             //play sound
             //if length == 1, no need to randomize
@@ -129,6 +149,16 @@ namespace WADE.Codes.SoundSystem
             {
                 return;
             }
+        }
+
+        private SoundRandomProp GetRandomProp()
+        {
+            if (!isRandomPropInitialized)
+            {
+                soundRandomProp = new SoundRandomProp(isRandomPitch, isRandomVolume, randomPitchRange, randomVolumeRange);
+                isRandomPropInitialized = true;
+            }
+            return soundRandomProp;
         }
 
         private void ShuffleClipArray() 

@@ -30,9 +30,6 @@ namespace WADE.Codes.SoundSystem
         [SerializeField] private AudioClip clip;
         [SerializeField] private AudioMixerGroup mixerGroup;
         #region Properties
-
-
-        
          public int AudioID { get; private set; }
 
         /// <summary>
@@ -381,8 +378,6 @@ namespace WADE.Codes.SoundSystem
             {
                 CreateAudioSource();
             } 
-      
-            
             AudioSource.Play();
             IsPlaying = true;
             fadeInterpolater = 0f;

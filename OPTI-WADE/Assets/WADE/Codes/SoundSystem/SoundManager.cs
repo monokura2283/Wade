@@ -23,17 +23,30 @@ namespace WADE.Codes.SoundSystem
         #region Play Function
         public static void PlayAudio(SoundEventAsset soundAsset, Transform sourceTransform = null)
         { 
-            PlayAudio(soundAsset,1f,sourceTransform);
+            PlayAudio(soundAsset,-1f,sourceTransform);
         }
         public static void PlayAudio(SoundEventAsset soundAsset, float volume, Transform sourceTransform = null)
-        { 
+        {
             PlayAudio(soundAsset,sourceTransform,volume, false, false, 0f, 0f, -1f);
+        } 
+        
+        public static void PlayAudio(SoundEventAsset soundAsset, float volume, bool loop, Transform sourceTransform = null)
+        {
+            PlayAudio(soundAsset,sourceTransform,volume, loop, false, 0f, 0f, -1f);
         } 
         
         public static void PlayAudio(SoundEventAsset soundAsset,  Transform sourceTransform, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
         {
             PrepareSoundAudio(soundAsset,sourceTransform,volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds);
-            soundAsset.Play();
+
+            if (volume >= 0)
+            {
+                soundAsset.Play(volume);
+            }
+            else
+            {
+                soundAsset.Play();
+            }
         }
 
 
@@ -62,8 +75,18 @@ namespace WADE.Codes.SoundSystem
         }
       
         #endregion
-
         #region Set AudioSource
+
+        // public static void SetSoundAssetRandomPitch(SoundEventAsset soundEventAsset, Vector2 randomPitchRange)
+        // {
+        //     SetSoundAssetRandomPitch(soundEventAsset, true, randomPitchRange);
+        // }
+        //
+        // public static void SetSoundAssetRandomVol(SoundEventAsset soundEventAsset, Vector2 randomVolumeRange)
+        // {
+        //     SetSoundAssetRandomVol(soundEventAsset, true, randomVolumeRange);
+        // }
+        
         /// <summary>
         ///  Set random Properties for sound assets 
         /// </summary>
@@ -72,37 +95,37 @@ namespace WADE.Codes.SoundSystem
         /// <param name="randomVolumeRange">a vector2 [min , max]</param>
         /// <param name="isRandomPitch">random status </param>
         /// <param name="randomPitchRange">a vector2 [min, max]</param>
-        public static void SetSoundAsset(SoundEventAsset soundEventAsset, bool isRandomVolume , Vector2 randomVolumeRange,
-            bool isRandomPitch,  Vector2 randomPitchRange)
-        {
-            if (soundEventAsset != null)
-            {
-                soundEventAsset.isRandomVolume = isRandomVolume;
-                soundEventAsset.isRandomPitch = isRandomPitch;
-                soundEventAsset.randomVolumeRange = randomVolumeRange;
-                soundEventAsset.randomPitchRange = randomPitchRange;
-            }
-        }
-
-        public static void SetSoundAssetRandomVol(SoundEventAsset soundEventAsset, bool isRandomVolume, Vector2 randomValueRange)
-        {
-            if (soundEventAsset != null)
-            {
-                SetSoundAsset(soundEventAsset, isRandomVolume, randomValueRange,
-                    soundEventAsset.isRandomPitch,
-                    soundEventAsset.randomPitchRange);
-            }
-        } 
-        
-        public static void SetSoundAssetRandomPitch(SoundEventAsset soundEventAsset, bool isRandomPitch, Vector2 randomPitchRange)
-        {
-            if (soundEventAsset != null)
-            {
-                SetSoundAsset(soundEventAsset, isRandomPitch, randomPitchRange,
-                    soundEventAsset.isRandomPitch,
-                    soundEventAsset.randomPitchRange);
-            }
-        }
+        // public static void SetSoundAsset(SoundEventAsset soundEventAsset, bool isRandomVolume , Vector2 randomVolumeRange,
+        //     bool isRandomPitch,  Vector2 randomPitchRange)
+        // {
+        //     if (soundEventAsset != null)
+        //     {
+        //         soundEventAsset.isRandomVolume = isRandomVolume;
+        //         soundEventAsset.isRandomPitch = isRandomPitch;
+        //         soundEventAsset.randomVolumeRange = randomVolumeRange;
+        //         soundEventAsset.randomPitchRange = randomPitchRange;
+        //     }
+        // }
+        //
+        // public static void SetSoundAssetRandomVol(SoundEventAsset soundEventAsset, bool isRandomVolume, Vector2 randomValueRange)
+        // {
+        //     if (soundEventAsset != null)
+        //     {
+        //         SetSoundAsset(soundEventAsset, isRandomVolume, randomValueRange,
+        //             soundEventAsset.isRandomPitch,
+        //             soundEventAsset.randomPitchRange);
+        //     }
+        // } 
+        //
+        // public static void SetSoundAssetRandomPitch(SoundEventAsset soundEventAsset, bool isRandomPitch, Vector2 randomPitchRange)
+        // {
+        //     if (soundEventAsset != null)
+        //     {
+        //         SetSoundAsset(soundEventAsset, isRandomPitch, randomPitchRange,
+        //             soundEventAsset.isRandomPitch,
+        //             soundEventAsset.randomPitchRange);
+        //     }
+        // }
         #endregion
         public void AddSoundEvents(string soundEventName)
         {
