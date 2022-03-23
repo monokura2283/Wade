@@ -80,6 +80,7 @@ MonoBehaviour:
   itemRunningState: 5
   massValue: 7
   outWaterHeight: -1.26
+  _collider: {fileID: 2464849446971416560}
 --- !u!1001 &8343799431432065813
 PrefabInstance:
   m_ObjectHideFlags: 0

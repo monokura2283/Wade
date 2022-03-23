@@ -4,6 +4,7 @@ using System.Numerics;
 using UnityEngine;
 using WADE.Codes.CameraMrg;
 using WADE.Codes.Core;
+using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
@@ -22,8 +23,8 @@ namespace WADE.Codes.ItemsCtrl
         private float roundWaitTime = 1f;        // round wait time
         private float timerCounter = 0;
         private int index = 0;
-        
 
+        private List<int> massSet = new List<int>() {3, 7, 14, 17, 27};
 
         private void Update()
         {
@@ -80,18 +81,21 @@ namespace WADE.Codes.ItemsCtrl
         }
         
         /// <summary>
-        ///  spawn fish after 
+        ///  spawn fish every [round wait time]
+        ///  randomly assign mass value
         /// </summary>
         private void SpawnFish()
         {
             if (!isLoadedUp) return;
-            
+
             timerCounter += Time.fixedTime;
-            if (timerCounter > 2)
+            if (timerCounter > roundWaitTime)
             {
                 if (index < _group.Count)
                 {
-                    _group[index++].gameObject.SetActive(true);
+                  var spawnMass = Random.Range(0, massSet.Count);
+                  _group[index++].WakeUp(massSet[spawnMass]);
+                  massSet.RemoveAt(spawnMass);
                 }
                 else
                 {
