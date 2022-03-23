@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using WADE.Codes.Character;
 using WADE.Codes.Core;
 
 namespace WADE.Codes.InputMrg

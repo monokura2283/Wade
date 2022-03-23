@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using WADE.Codes.CameraMrg;
+using WADE.Codes.Character;
 using WADE.Codes.Core;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.Gameplay;
@@ -14,18 +15,38 @@ namespace WADE.Codes
     public class WADEGameMain:MonoBehaviourSingleton<WADEGameMain>
     {
         public BaseGameStage currentStage = null;
-        public bool isTest;
         public bool characterInteractable = true;
-        public WADECharacterController _wadeCharacterController;
+        private WADECharacterController _wadeCharacterController;
         
         [SerializeField] private string currentStageName;
         public GameplaySetting _setting;
         public GameObject draggingObject = null;
         public Camera wadeCamera;
         
+        //status
+        public bool isCharacterInitialized = false;
+        
+        
+        [Header("in editor mode test")]
+        public bool isTest;
+
+        public WADECharacterController WadeCharacterController
+        {
+            get
+            {
+                return _wadeCharacterController;
+            }
+
+            set
+            {
+                _wadeCharacterController = value;
+                isCharacterInitialized = true;
+            }
+        }
+        
+        
         private void Start()
         {
-            if(!isTest)
                 InitializeScene();
         }
 
@@ -55,7 +76,9 @@ namespace WADE.Codes
         }
 
         private void InitializeScene()
-        {
+        {          
+            if(isTest) return;
+
             SwitchStage(new DenialGameStage());
             SceneMrg.Instance.LoadStageAsync(currentStage);
         }
