@@ -17,6 +17,7 @@ namespace WADE.Codes.Gameplay
             _stageName = "Depression Game Stage";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
+            _player = _gameMain.WadeCharacterController;
         }
         public override void Update()
         {

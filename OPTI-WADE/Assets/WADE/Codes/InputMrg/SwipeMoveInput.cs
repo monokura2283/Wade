@@ -74,7 +74,6 @@ namespace WADE.Codes.InputMrg
                     else
                     {
                         swipeRight = true;
-                        Debug.Log("Swipe Right");
                         SwipeRightEvent.Invoke();
                     }
                 }

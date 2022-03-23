@@ -26,6 +26,7 @@ namespace WADE.Codes.Gameplay
             _stageName = "AngerStage";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
+            _player = _gameMain.WadeCharacterController;
             InitializeStage();
         }
         public override void Update()
@@ -44,7 +45,8 @@ namespace WADE.Codes.Gameplay
             if (Input.GetMouseButtonDown(0))
             {
                 //Check if we are hovering over Rigidbody, if so, select it
-                selectedRigidbody = DragRigidbodyHelper.Instance.GetRigidbodyFromMouseClick();
+                var selectObject =   DragRigidbodyHelper.Instance.GetRigidbodyFromMouseClick();
+                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
                 if (selectedRigidbody)
                 {
                     var angerItem = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();

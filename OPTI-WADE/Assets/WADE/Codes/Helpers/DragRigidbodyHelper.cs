@@ -28,7 +28,8 @@ namespace WADE.Codes.Helpers
             if (Input.GetMouseButtonDown(0))
             {
                 //Check if we are hovering over Rigidbody, if so, select it
-                selectedRigidbody = GetRigidbodyFromMouseClick();
+                var selectObject =  GetRigidbodyFromMouseClick();
+                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
             }
             if (Input.GetMouseButtonUp(0) && selectedRigidbody)
             {
@@ -56,22 +57,21 @@ namespace WADE.Codes.Helpers
         ///  raycast object from camera
         /// </summary>
         /// <returns></returns>
-        public Rigidbody GetRigidbodyFromMouseClick()
+        public GameObject GetRigidbodyFromMouseClick()
         {
             RaycastHit hitInfo = new RaycastHit();
             Ray ray = targetCamera.ScreenPointToRay(Input.mousePosition);
             bool hit = Physics.Raycast(ray, out hitInfo);
             if (hit)
             {
-                if (hitInfo.collider.gameObject.GetComponent<Rigidbody>())
+                if (hitInfo.collider.gameObject)
                 {
                     selectionDistance = Vector3.Distance(ray.origin, hitInfo.point);
                     originalScreenTargetPosition = targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance));
                     originalRigidbodyPos = hitInfo.collider.transform.position;
-                    return hitInfo.collider.gameObject.GetComponent<Rigidbody>();
+                    return hitInfo.collider.gameObject;
                 }
             }
-
             return null;
         }
         

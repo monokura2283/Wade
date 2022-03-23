@@ -107,7 +107,9 @@ namespace WADE.Codes.Gameplay
             if (Input.GetMouseButtonDown(0))
             {
                 //Check if we are hovering over Rigidbody, if so, select it
-                selectedRigidbody = DragRigidbodyHelper.Instance.GetRigidbodyFromMouseClick();
+                var selectObject =   DragRigidbodyHelper.Instance.GetRigidbodyFromMouseClick();
+                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
+                
                 if (selectedRigidbody)
                 {
                     var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
