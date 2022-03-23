@@ -21,6 +21,8 @@ MonoBehaviour:
   randomPlayType: 1
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 1
+  randomVolumeRange: {x: 1, y: 1}
+  randomPitchRange: {x: 0.8, y: 1.2}
   _soundSource:
     audioID: 0
     loop: 0
