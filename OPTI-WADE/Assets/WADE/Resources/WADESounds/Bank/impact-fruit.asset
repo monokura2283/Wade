@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fileName: impact-fruit
   clipList:
+  - {fileID: 8300000, guid: e986af4590f252b4fb4bafeb22a764f6, type: 3}
   - {fileID: 8300000, guid: ea63b67af43f4f04e9c2eb1defea6762, type: 3}
   - {fileID: 8300000, guid: 639849484ebf9174b9277e2b6fb40185, type: 3}
-  - {fileID: 8300000, guid: e986af4590f252b4fb4bafeb22a764f6, type: 3}
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 1
   isRandomPitch: 1
@@ -25,7 +25,7 @@ MonoBehaviour:
   randomPlayType: 1
   soundRandomProp:
     isRandomVolume: 1
-    isRandomPitch: 1
+    isRandomPitch: 0
     randomVolumeRange: {x: 1, y: 1}
     randomPitchRange: {x: 0.8, y: 1.2}
     randomPlayType: 1
@@ -34,7 +34,7 @@ MonoBehaviour:
     loop: 0
     mute: 0
     priority: 128
-    pitch: 1.1647534
+    pitch: 1.1282575
     stereoPan: 0
     spatialBlend: 0
     reverbZoneMix: 1
@@ -44,11 +44,11 @@ MonoBehaviour:
     audioMixer: {fileID: 0}
     max3DDistance: 500
     min3DDistance: 1
-    targetVolume: 0.546826
-    initTargetVolume: 0.546826
+    targetVolume: -1
+    initTargetVolume: -1
     tempFadeSeconds: -1
     fadeInterpolater: 0
-    onFadeStartVolume: 0.546826
+    onFadeStartVolume: 1
     sourceTransform: {fileID: 0}
-    clip: {fileID: 8300000, guid: e986af4590f252b4fb4bafeb22a764f6, type: 3}
+    clip: {fileID: 8300000, guid: ea63b67af43f4f04e9c2eb1defea6762, type: 3}
     mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}

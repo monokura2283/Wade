@@ -4,6 +4,10 @@ using Random = UnityEngine.Random;
 
 namespace WADE.Codes.ItemsCtrl
 {
+    
+    /// <summary>
+    ///  fish item controller
+    /// </summary>
     public class BargainItemBaseCtrl : MonoBehaviour
     {
         #region parameters
@@ -15,6 +19,7 @@ namespace WADE.Codes.ItemsCtrl
 
         #region component
         private Rigidbody _rigidbody;
+        public Collider _collider;
         private Vector3 spawnPosition;
         #endregion
 
@@ -30,11 +35,26 @@ namespace WADE.Codes.ItemsCtrl
         private void Start()
         {
             _rigidbody = GetComponent<Rigidbody>();
+            _collider = GetComponent<CapsuleCollider>();
+        }
+
+        /// <summary>
+        ///  wake up and move
+        /// </summary>
+        /// <param name="weight"></param>
+        public void WakeUp(int weight = -1)
+        {
+            massValue = weight <= 0 ? massValue : weight;
+            transform.name = $"fish_{massValue}";
+            _collider.isTrigger = true;
+            
+            gameObject.SetActive(true);
         }
 
         public void SetDragging()
         {
             fallingTime = 0;
+            _collider.isTrigger = true;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Drag;
         }
@@ -45,9 +65,9 @@ namespace WADE.Codes.ItemsCtrl
             FallOff();
         }
 
-
         void FallOff()
         {
+            _collider.isTrigger = false;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Falling;
             fallingTime = 0;

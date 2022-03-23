@@ -19908,7 +19908,6 @@ GameObject:
   - component: {fileID: 1181223636}
   - component: {fileID: 1181223639}
   - component: {fileID: 1181223640}
-  - component: {fileID: 1181223641}
   m_Layer: 2
   m_Name: C_Wave0
   m_TagString: Untagged
@@ -20020,22 +20019,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _prefabs:
   - {fileID: 2423591525807991164, guid: abf18d7366f9984449378f1a9868ce68, type: 3}
+  - {fileID: 2423591525807991164, guid: abf18d7366f9984449378f1a9868ce68, type: 3}
+  - {fileID: 2423591525807991164, guid: abf18d7366f9984449378f1a9868ce68, type: 3}
+  - {fileID: 2423591525807991164, guid: abf18d7366f9984449378f1a9868ce68, type: 3}
+  - {fileID: 2423591525807991164, guid: abf18d7366f9984449378f1a9868ce68, type: 3}
   bargainStageCamera: {fileID: 568175877}
   pivot: {fileID: 7133610280318366847}
---- !u!114 &1181223641
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1181223634}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14d07ed6a88dac5468600a23f00a785e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  destination: {fileID: 24129407}
-  speed: -1
 --- !u!1 &1226936730
 GameObject:
   m_ObjectHideFlags: 0

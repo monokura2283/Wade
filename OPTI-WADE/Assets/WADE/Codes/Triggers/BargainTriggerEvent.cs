@@ -28,11 +28,11 @@ namespace WADE.Codes.Triggers
       {
           foreach (var prefab in _prefabs)
           {
+              //todo random value in a small range
               var spawnPos = pivot.position;
               var item = Instantiate(prefab,spawnPos,prefab.transform.rotation);
               item.SetActive(false);
               item.GetComponent<BargainItemBaseCtrl>().SetSpawnPosition(spawnPos);
-              item.name = prefab.name + "_" + Time.frameCount;
               _spawner.AddBargainItem(item.GetComponent<BargainItemBaseCtrl>());
           }
           _spawner.StartSpawn();
