@@ -8,7 +8,7 @@ public class ItemsOnCollisionSoundEvent : MonoBehaviour
 {
     public int soundPriority = 0;
     [SerializeField]private SoundEventAsset onCollisionSound;
-    private float speedLimit = 1f;
+    public float speedLimit = 1f;
     private void OnCollisionEnter(Collision other)
     {
         
@@ -33,7 +33,7 @@ public class ItemsOnCollisionSoundEvent : MonoBehaviour
         
         if (other.relativeVelocity.magnitude > speedLimit)
         {
-            var soundVolume = Mathf.Min((other.relativeVelocity.magnitude - speedLimit) * 1f + 0.5f, 1f);
+            var soundVolume = Mathf.Min((other.relativeVelocity.magnitude - speedLimit) * 1f + 0.2f, 1f);
             Debug.Log(soundVolume);
             SoundManager.PlayAudio(onCollisionSound,soundVolume, transform);
         }

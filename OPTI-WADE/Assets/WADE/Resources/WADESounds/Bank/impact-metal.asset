@@ -14,28 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fileName: impact-metal
   clipList:
-  - {fileID: 8300000, guid: 59dfc047e38bb6b4a96034fcffb39d07, type: 3}
+  - {fileID: 8300000, guid: 93a91f501c8a3a64190b1627d20b2562, type: 3}
   - {fileID: 8300000, guid: 640bbefc1beb4c341968cba66c1b1e72, type: 3}
   - {fileID: 8300000, guid: 17d9ff8c3b685ec4dab4d9ef9598f705, type: 3}
-  - {fileID: 8300000, guid: 93a91f501c8a3a64190b1627d20b2562, type: 3}
+  - {fileID: 8300000, guid: 59dfc047e38bb6b4a96034fcffb39d07, type: 3}
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 1
   isRandomPitch: 1
   randomVolumeRange: {x: 1, y: 1}
-  randomPitchRange: {x: 1.8, y: 2.2}
+  randomPitchRange: {x: 0.8, y: 1.2}
   randomPlayType: 1
   soundRandomProp:
     isRandomVolume: 1
     isRandomPitch: 1
     randomVolumeRange: {x: 1, y: 1}
-    randomPitchRange: {x: 1.8, y: 2.2}
+    randomPitchRange: {x: 0.8, y: 1.2}
     randomPlayType: 1
   _soundSource:
     audioID: 0
     loop: 0
     mute: 0
     priority: 128
-    pitch: 2.1937795
+    pitch: 0.9816567
     stereoPan: 0
     spatialBlend: 0
     reverbZoneMix: 1

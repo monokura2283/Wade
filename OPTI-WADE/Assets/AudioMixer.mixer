@@ -108,7 +108,7 @@ AudioMixerGroupController:
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
-  m_BypassEffects: 1
+  m_BypassEffects: 0
 --- !u!244 &-3702569569809792507
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -280,7 +280,7 @@ AudioMixerSnapshotController:
     23c92a0c58346a14b904c5364d392dfd: 1
     922e101d380fd7647b579ce6a5d0f109: 1065
     741ec12d8ec425247915a8d65b03863d: 86
-    a8c7d1be1c511064a8a93a0dc1765aa0: 0.34
+    a8c7d1be1c511064a8a93a0dc1765aa0: 1
     8e0b6dbefb3193e41b97c680738ce854: 0
     b21a7dce1bffb724b8f30c88bd807d58: 0.678
   m_TransitionOverrides: {}

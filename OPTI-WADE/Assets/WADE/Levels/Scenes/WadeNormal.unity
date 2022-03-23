@@ -6754,8 +6754,8 @@ MonoBehaviour:
   _prefabs:
   - {fileID: 3198164053502860168, guid: 643042900f5e66743a474ff296e45831, type: 3}
   - {fileID: 3198164053502860168, guid: 643042900f5e66743a474ff296e45831, type: 3}
-  - {fileID: 5320212243741221099, guid: 8c911e59de4f2f54a99340aeadc09e2a, type: 3}
-  - {fileID: 5320212243741221099, guid: 8c911e59de4f2f54a99340aeadc09e2a, type: 3}
+  - {fileID: 4523425207614570001, guid: a7b38b09d57371f42b6f1ac3211b5e42, type: 3}
+  - {fileID: 4523425207614570001, guid: a7b38b09d57371f42b6f1ac3211b5e42, type: 3}
   _pivots:
   - {fileID: 1042558176}
   - {fileID: 1042558175}
@@ -8592,8 +8592,8 @@ SphereCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Radius: 0.06797162
+  m_Center: {x: 0.00000000372529, y: -0.0000019073486, z: -0.00000000372529}
 --- !u!114 &935778223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8661,7 +8661,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6d172fde11a55b641bd13df7d9ca32cc, type: 2}
+  - {fileID: 2100000, guid: daf23a1027fb0134d91dbf052ab1b490, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8690,7 +8690,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 935778221}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -7630892198992904530, guid: 1289d7bd976f81d49a63b7c3006bf371, type: 3}
 --- !u!4 &935778228
 Transform:
   m_ObjectHideFlags: 0
@@ -8698,13 +8698,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 935778221}
-  m_LocalRotation: {x: -0, y: -0, z: -0.39417315, w: 0.9190362}
+  m_LocalRotation: {x: 0.178268, y: -0.41564128, z: -0.35155812, w: 0.81967664}
   m_LocalPosition: {x: -0.003768611, y: 0.002220723, z: -0.0006677151}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_Children: []
   m_Father: {fileID: 1904186001}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -46.429}
+  m_LocalEulerAnglesHint: {x: 0, y: -53.777, z: -46.429}
 --- !u!1 &964368344
 GameObject:
   m_ObjectHideFlags: 0
@@ -32642,8 +32642,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _prefabs:
-  - {fileID: 4523425207614570001, guid: a7b38b09d57371f42b6f1ac3211b5e42, type: 3}
-  - {fileID: 4523425207614570001, guid: a7b38b09d57371f42b6f1ac3211b5e42, type: 3}
+  - {fileID: 5320212243741221099, guid: 8c911e59de4f2f54a99340aeadc09e2a, type: 3}
+  - {fileID: 5320212243741221099, guid: 8c911e59de4f2f54a99340aeadc09e2a, type: 3}
   _pivots:
   - {fileID: 1910931906}
   - {fileID: 307778335}

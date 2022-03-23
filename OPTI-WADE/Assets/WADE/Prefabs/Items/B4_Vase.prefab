@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6103763364465759963}
   - component: {fileID: 4202094461637190230}
   - component: {fileID: 4729306387283179899}
+  - component: {fileID: 3322047618816892427}
   m_Layer: 0
   m_Name: B4_Vase
   m_TagString: Untagged
@@ -106,6 +107,8 @@ MonoBehaviour:
   _shatterredPrefab: {fileID: 562171158106572868, guid: 5cb85ef1304e4b44094d32a5da288140, type: 3}
   _crackeddMaterial: {fileID: 2100000, guid: ca4af4d046a852f409c0e9841c85ccf0, type: 2}
   _shatterredMaterial: {fileID: 2100000, guid: 2745fba7b312b33499a04c1489e1bd09, type: 2}
+  _crackedSound: {fileID: 11400000, guid: ad68245b5ddf4ae4385319c8e6e85c89, type: 2}
+  _shatterredSound: {fileID: 11400000, guid: 874c149d5f29f88408c77f072261de55, type: 2}
 --- !u!64 &4230873760794620599
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -182,3 +185,18 @@ MonoBehaviour:
   waterAngularDrag: 0.5
   isRelative: 0
   floatingHeight: 0.56
+--- !u!114 &3322047618816892427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5320212243741221099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8fcfbc791215c4a9d3993bda6b3a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundPriority: -40
+  onCollisionSound: {fileID: 11400000, guid: bdf61db061c986a44bf13b3522abf77e, type: 2}
+  speedLimit: 0.1

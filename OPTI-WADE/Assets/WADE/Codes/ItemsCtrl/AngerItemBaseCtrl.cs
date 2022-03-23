@@ -3,6 +3,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Gameplay;
+using WADE.Codes.SoundSystem;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -23,6 +24,9 @@ namespace WADE.Codes.ItemsCtrl
         [Header("破碎材质")]
         [SerializeField] private Material _crackeddMaterial;
         [SerializeField] private Material _shatterredMaterial;
+        [Header("破碎音效")]
+        [SerializeField] private SoundEventAsset _crackedSound;
+        [SerializeField] private SoundEventAsset _shatterredSound;
        [HideInInspector] public int CollisionMaxCount => collisionMaxCount;
 
         private Floater.Floater _floater;
@@ -54,6 +58,8 @@ namespace WADE.Codes.ItemsCtrl
             {
                 transform.GetComponent<MeshRenderer>().material = _shatterredMaterial;
             }
+            //sfx
+            SoundManager.PlayAudio(_crackedSound, transform);
             
         }
 
@@ -64,6 +70,10 @@ namespace WADE.Codes.ItemsCtrl
             _collider.enabled = false;
             var shatterredObj = Instantiate(_shatterredPrefab, transform.position, transform.rotation);
             shatterredObj.transform.localScale = transform.localScale;
+            //sfx
+            //todo: 需要在soundManager上播放，否则会被销毁。现在SoundManager.PlayAudio(_shatterredSound)会报空
+            SoundManager.PlayAudio(_shatterredSound, transform);
+            
             CleanSelf();
             
         }
