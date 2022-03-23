@@ -115,7 +115,7 @@ namespace WADE.Codes.Gameplay
                     {
                         denialCtrl.SetDragging();
                         DragRigidbodyHelper.Instance.SetMove(true);
-                        _gameMain.characterInteractable = false;
+                        _player.CanManualMove = false;
                         _gameMain.draggingObject = selectedRigidbody.gameObject;
                     }
                 }
@@ -133,7 +133,7 @@ namespace WADE.Codes.Gameplay
                         var denialCtrl = _gameMain.draggingObject.GetComponent<DenialItemCtrl>();
                         denialCtrl.LoseDragging();
                     }
-                    _gameMain.characterInteractable = true;
+                    _player.CanManualMove = true;
                     _gameMain.draggingObject = null;
                 }
             }

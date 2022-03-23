@@ -103,7 +103,7 @@ namespace WADE.Codes.Character
         /// </summary>
         void MoveRight()
         {
-            if(WADEGameMain.Instance.characterInteractable && validSwipe)
+            if(CanManualMove && validSwipe)
             {
                 transform.localEulerAngles = new Vector3(0, 270, -180);
                 UpdateWalingStatus(true, 0f);
@@ -139,22 +139,20 @@ namespace WADE.Codes.Character
         /// <param name="moveSpeed"> -1 : default useless value</param>
         public void MoveToInX(Vector3 destination, float moveSpeed = -1)
         {
-            Debug.Log("Move To X");
             moveSpeed = moveSpeed > 0 ? moveSpeed : speed;
             var duration = Mathf.Abs(destination.x - transform.position.x) / moveSpeed;
-            transform.DOMoveX(destination.x, duration).SetEase(Ease.Linear).OnComplete(() =>
-            {
-                _wadeCharacterController.CanManualMove = true;
-                _walkingStatus = WalkingStatus.SWIPE_CONTROL;
-                UpdateWalingStatus(false, 0);
-                
-            }).OnStart(() =>
-            {
-                _wadeCharacterController.CanManualMove = false;
-                UpdateWalingStatus(true, 0);
-                _walkingStatus = WalkingStatus.FIXED_WALKING;
-                Debug.Log($"is walking {_isWalking}");
-            });
+            transform.DOMoveX(destination.x, duration).SetEase(Ease.Linear)
+                .OnComplete(() => 
+                {
+                    _wadeCharacterController.CanManualMove = true;
+                    _walkingStatus = WalkingStatus.SWIPE_CONTROL;
+                    UpdateWalingStatus(false, 0);
+                }).OnStart(() =>
+                {
+                    _wadeCharacterController.CanManualMove = false;
+                    UpdateWalingStatus(true, 0);
+                    _walkingStatus = WalkingStatus.FIXED_WALKING;
+                });
         }
 
         #region moved
@@ -162,7 +160,7 @@ namespace WADE.Codes.Character
         // left =  ( world.x < 0)
         void MoveLeft()
         {
-            if(WADEGameMain.Instance.characterInteractable && validSwipe)
+            if(CanManualMove && validSwipe)
             {
                 transform.localEulerAngles = new Vector3(0, 90, -180);
                 UpdateWalingStatus(true, 0);

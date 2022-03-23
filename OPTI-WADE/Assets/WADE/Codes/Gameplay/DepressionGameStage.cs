@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.Helpers;
 using WADE.Codes.ItemsCtrl;
@@ -9,6 +10,7 @@ namespace WADE.Codes.Gameplay
     {
         private readonly SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
+        private WADECharacterController _player;
         
         public DepressionGameStage()
         {
@@ -27,7 +29,7 @@ namespace WADE.Codes.Gameplay
         {
             if (Input.GetMouseButtonUp(0))
             {
-                _gameMain.characterInteractable = true;
+                _player.CanManualMove= true;
                 _gameMain.draggingObject = null;
                 DragRigidbodyHelper.Instance.SetMove(false);
             }

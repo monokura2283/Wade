@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.Helpers;
 using WADE.Codes.ItemsCtrl;
@@ -11,6 +12,7 @@ namespace WADE.Codes.Gameplay
         // hub
         private readonly SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
+        private WADECharacterController _player;
         //game flow
         [SerializeField]
         private int killedCount = 0;
@@ -50,7 +52,7 @@ namespace WADE.Codes.Gameplay
                     {
                         angerItem.SetDragging();
                         DragRigidbodyHelper.Instance.SetMove(true);
-                        _gameMain.characterInteractable = false;
+                        _player.CanManualMove = false;
                         _gameMain.draggingObject = selectedRigidbody.gameObject;
                     }
                 }
@@ -68,7 +70,7 @@ namespace WADE.Codes.Gameplay
                         var angerItemBase = _gameMain.draggingObject.GetComponent<AngerItemBaseCtrl>();
                         angerItemBase.LoseDragging();
                     }
-                    _gameMain.characterInteractable = true;
+                    _player.CanManualMove = true;
                     _gameMain.draggingObject = null;
                 }
             }

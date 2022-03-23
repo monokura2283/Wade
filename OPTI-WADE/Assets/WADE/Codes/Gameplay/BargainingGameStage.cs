@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.Helpers;
 using WADE.Codes.ItemsCtrl;
@@ -9,6 +10,7 @@ namespace WADE.Codes.Gameplay
     {
         private readonly SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
+        private WADECharacterController _player;
         
         // dragging
         private Rigidbody selectedRigidbody;
@@ -20,6 +22,8 @@ namespace WADE.Codes.Gameplay
             _stageName = "BargainingGameStage";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
+            _player = _gameMain.WadeCharacterController;
+            
             Debug.Log("Enter Bargaining Stage");
             isLoaded = true;
         }
@@ -60,7 +64,7 @@ namespace WADE.Codes.Gameplay
                     {
                         bargainItem.SetDragging();
                         DragRigidbodyHelper.Instance.SetMove(true);
-                        _gameMain.characterInteractable = false;
+                        _player.CanManualMove = false;
                         _gameMain.draggingObject = selectedRigidbody.gameObject;
                     }
                 }
@@ -78,7 +82,7 @@ namespace WADE.Codes.Gameplay
                         var angerItemBase = _gameMain.draggingObject.GetComponent<BargainItemBaseCtrl>();
                         angerItemBase.LoseDragging();
                     }
-                    _gameMain.characterInteractable = true;
+                    _player.CanManualMove = true;
                     _gameMain.draggingObject = null;
                 }
             }

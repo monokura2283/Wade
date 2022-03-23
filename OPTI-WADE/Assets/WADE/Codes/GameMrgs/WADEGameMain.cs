@@ -15,7 +15,6 @@ namespace WADE.Codes
     public class WADEGameMain:MonoBehaviourSingleton<WADEGameMain>
     {
         public BaseGameStage currentStage = null;
-        public bool characterInteractable = true;
         private WADECharacterController _wadeCharacterController;
         
         [SerializeField] private string currentStageName;
