@@ -8,13 +8,18 @@ namespace WADE.Codes.Gameplay
 {
     public class BargainingGameStage:BaseGameStage
     {
+        #region component
         private readonly SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
         private WADECharacterController _player;
-        
-        // dragging
+        #endregion
+
+        #region variables
         private Rigidbody selectedRigidbody;
         private bool isLoaded = false;
+        #endregion
+        // dragging
+  
         
         
         public BargainingGameStage()
@@ -23,7 +28,6 @@ namespace WADE.Codes.Gameplay
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
             _player = _gameMain.WadeCharacterController;
-            
             isLoaded = true;
         }
         public override void Update()
@@ -77,7 +81,6 @@ namespace WADE.Codes.Gameplay
                 if (selectedRigidbody)
                 {
                     selectedRigidbody = null;
-                
                     if (_gameMain.draggingObject != null)
                     {
                         var angerItemBase = _gameMain.draggingObject.GetComponent<BargainItemBaseCtrl>();

@@ -6,21 +6,25 @@ namespace WADE.Codes.ItemsCtrl
 {
     public class BargainItemBaseCtrl : MonoBehaviour
     {
+        #region parameters
         [Header("运行时状态")]
         [SerializeField] private ItemGameState itemRunningState = ItemGameState.C_InWater;
-
         [Header("Mass Value")] public float massValue = 7;
-
         [Header("出水高度")] public float outWaterHeight = -1.26f;
+        #endregion
 
+        #region component
         private Rigidbody _rigidbody;
         private Vector3 spawnPosition;
-        private float fallingTime = 0;
+        #endregion
 
+        #region variables
+        private float fallingTime = 0;
         private bool isJumped = false;
         private float jumpCounter = 0;
         private float outWaterCounter = 0;
-
+        #endregion
+       
         public ItemGameState RunningState => itemRunningState;
         
         private void Start()
@@ -30,7 +34,6 @@ namespace WADE.Codes.ItemsCtrl
 
         public void SetDragging()
         {
-            //GetComponent<Collider>().isTrigger = true;
             fallingTime = 0;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Drag;
@@ -56,9 +59,6 @@ namespace WADE.Codes.ItemsCtrl
             if (itemRunningState == ItemGameState.C_Falling)
             {
                 fallingTime += Time.fixedTime;
-                //var vel = _rigidbody.velocity;
-                //vel.y = 1f;
-                //_rigidbody.velocity = vel;
                 _rigidbody.AddForce(Physics.gravity*0.1f);
             }
 
@@ -108,6 +108,8 @@ namespace WADE.Codes.ItemsCtrl
             transform.position = pos;
         }
 
+        #region useless codes
+
         private void RandomJump()
         {
             if (isJumped)
@@ -122,5 +124,8 @@ namespace WADE.Codes.ItemsCtrl
                 isJumped = true;
             }
         }
+
+        #endregion
+     
     }
 }

@@ -12,15 +12,18 @@ namespace WADE.Codes.ItemsCtrl
     public class BargainSpawner : MonoBehaviourSingleton<BargainSpawner>
     {
         private List<BargainItemBaseCtrl> _group = new List<BargainItemBaseCtrl>();
-        private float timerCounter = 0;
-        private int index = 0;
-
+      
         // 屏幕区域
         private Vector2 screenBounds;
         private Camera _wadeCamera;
-
-        public Vector2 ScreenBounds => screenBounds;
+        private Vector2 ScreenBounds => screenBounds;
+        // load properties
+        private bool isLoadedUp = false;
+        private float roundWaitTime = 1f;        // round wait time
+        private float timerCounter = 0;
+        private int index = 0;
         
+
 
         private void Update()
         {
@@ -61,25 +64,38 @@ namespace WADE.Codes.ItemsCtrl
             
         }
 
-
-        private void LateUpdate()
-        {
-          
-        }
-
         public void AddBargainItem(BargainItemBaseCtrl itemBaseCtrl)
         {
             _group.Add(itemBaseCtrl);
         }
+
+        public void StartSpawn()
+        {
+            isLoadedUp = true;
+        }
         
         private void FixedUpdate()
         {
+          SpawnFish();
+        }
+        
+        /// <summary>
+        ///  spawn fish after 
+        /// </summary>
+        private void SpawnFish()
+        {
+            if (!isLoadedUp) return;
+            
             timerCounter += Time.fixedTime;
             if (timerCounter > 2)
             {
                 if (index < _group.Count)
                 {
                     _group[index++].gameObject.SetActive(true);
+                }
+                else
+                {
+                    isLoadedUp = false;
                 }
                 timerCounter = 0;
             }

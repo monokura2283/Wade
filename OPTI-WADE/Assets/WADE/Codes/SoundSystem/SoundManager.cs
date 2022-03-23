@@ -27,21 +27,29 @@ namespace WADE.Codes.SoundSystem
         }
         public static void PlayAudio(SoundEventAsset soundAsset, float volume, Transform sourceTransform = null)
         {
-            PlayAudio(soundAsset,sourceTransform,volume, false, false, 0f, 0f, -1f);
-        } 
-        
-        public static void PlayAudio(SoundEventAsset soundAsset, float volume, bool loop, Transform sourceTransform = null)
+            PlayAudio(soundAsset,sourceTransform,volume, -1, false, false, 0f, 0f, -1f);
+        }  
+        public static void PlayAudioWithFixedPitch(SoundEventAsset soundAsset, float fixedPitch, Transform sourceTransform = null)
         {
-            PlayAudio(soundAsset,sourceTransform,volume, loop, false, 0f, 0f, -1f);
+            PlayAudio(soundAsset,sourceTransform,-1,fixedPitch, false, false, 0f, 0f, -1f);
+        } 
+        public static void PlayAudio(SoundEventAsset soundAsset, float volume, float pitch, bool loop, Transform sourceTransform = null)
+        {
+            PlayAudio(soundAsset,sourceTransform,volume, pitch, loop, false, 0f, 0f, -1f);
         } 
         
-        public static void PlayAudio(SoundEventAsset soundAsset,  Transform sourceTransform, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
+        public static void PlayAudio(SoundEventAsset soundAsset,  Transform sourceTransform, float volume, float pitch, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
         {
             PrepareSoundAudio(soundAsset,sourceTransform,volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds);
-
-            if (volume >= 0)
+            if (volume >= 0 && pitch >= 0)
             {
-                soundAsset.Play(volume);
+                soundAsset.Play(volume, pitch);
+            }else if (volume >= 0)
+            {
+                soundAsset.Play(volume, SoundParaType.Volume);
+            }else if (pitch >= 0)
+            {
+                soundAsset.Play(pitch, SoundParaType.Pitch);
             }
             else
             {
@@ -55,22 +63,22 @@ namespace WADE.Codes.SoundSystem
         #region PlayEvent
         public static void PlayAudio(string eventAssetPath, Transform sourceTransform = null)
         {
-            PlayAudio(eventAssetPath, 1, sourceTransform);
+            PlayAudio(eventAssetPath, -1, -1, sourceTransform);
         }
         
-        public static void PlayAudio(string eventAssetPath, float volume, Transform sourceTransform = null)
+        public static void PlayAudio(string eventAssetPath, float volume, float fixedPitch, Transform sourceTransform = null)
         { 
-            PlayAudio(eventAssetPath,sourceTransform,volume, false, false, 0f, 0f, -1f);
+            PlayAudio(eventAssetPath,sourceTransform,volume, fixedPitch,false, false, 0f, 0f, -1f);
         } 
         
-        public static void PlayAudio(string eventAssetPath, Transform sourceTransform, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
+        public static void PlayAudio(string eventAssetPath, Transform sourceTransform, float volume, float pitch, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
         {
             var fullPath= Path.Combine(soundBankResourceFolder, eventAssetPath);
             Debug.Log($"load sound asset from {fullPath} ");
             var soundAsset=  Resources.Load<SoundEventAsset>(fullPath);
             if (soundAsset != null)
             {
-                PlayAudio(soundAsset,sourceTransform,volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds);
+                PlayAudio(soundAsset,sourceTransform,volume, pitch, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds);
             }
         }
       

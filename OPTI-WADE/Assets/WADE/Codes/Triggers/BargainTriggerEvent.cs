@@ -35,6 +35,7 @@ namespace WADE.Codes.Triggers
               item.name = prefab.name + "_" + Time.frameCount;
               _spawner.AddBargainItem(item.GetComponent<BargainItemBaseCtrl>());
           }
+          _spawner.StartSpawn();
       }
     }
 }

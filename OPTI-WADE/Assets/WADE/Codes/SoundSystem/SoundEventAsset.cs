@@ -28,7 +28,7 @@ namespace WADE.Codes.SoundSystem
         private int currentPlayIndex;
         private int prevPlayIndex = -1; // initial magic number
         private bool isRandomPropInitialized = false;
-       
+        
         [Header("自动初始值")]
         public SoundSource _soundSource;
 
@@ -41,21 +41,33 @@ namespace WADE.Codes.SoundSystem
 
         public void Play(Transform sourceTransform)
         {
-            Play(sourceTransform,-1, GetRandomProp());
+            Play(sourceTransform,-1, -1);
         }
 
-        public void Play(float volume)
+        public void Play(float fixedValue,SoundParaType paraType = SoundParaType.Volume)
         {
-           Play(null,volume, null);
+            switch (paraType)
+            {
+                case SoundParaType.Volume:
+                    Play(null,fixedValue, -1);
+                    break; 
+                case SoundParaType.Pitch:
+                    Play(null,-1, fixedValue);
+                    break;
+            }
         }
-        
+
+        public void Play(float fixedVolume, float fixedPitch)
+        {
+            Play(null,fixedVolume, fixedPitch);
+        }
         /// <summary>
         ///  final update settings before play the audio
         /// </summary>
         /// <param name="sourceTransform"></param>
-        /// <param name="volume"></param>
+        /// <param name="fixedVolume"></param>
         /// <param name="soundRandomProp"></param>
-        public void Play(Transform sourceTransform, float volume, SoundRandomProp soundRandomProp)
+        public void Play(Transform sourceTransform, float fixedVolume, float fixedPitch)
         {
             
             if (clipList.Count == 0)
@@ -70,26 +82,30 @@ namespace WADE.Codes.SoundSystem
                 return;
             }
 
-            if (soundRandomProp != null)
+            var randomProp = GetRandomProp();
+            
+            if(randomProp != null)
             {
-                var isRandomVolume = soundRandomProp.isRandomVolume;
-                var isRandomPitch = soundRandomProp.isRandomPitch;
-                var randVolumeRange = soundRandomProp.randomVolumeRange;
-                var randomPitchRange = soundRandomProp.randomPitchRange;
-                if (isRandomVolume)
+                if (fixedVolume < 0 && isRandomVolume)
                 {
                     //random volume and pitch
-                    _soundSource.Volume = (float)Random.Range(randVolumeRange.x, randVolumeRange.y);
+                    _soundSource.Volume = (float)Random.Range(randomProp.randomVolumeRange.x, randomProp.randomVolumeRange.y);
                 }
-
-                if (isRandomPitch)
+                
+                if (fixedPitch < 0 && isRandomPitch)
                 {
-                    _soundSource.Pitch = (float) Random.Range(randomPitchRange.x,randomPitchRange.y );
+                    _soundSource.Pitch = (float) Random.Range(randomProp.randomPitchRange.x,randomProp.randomPitchRange.y );
                 }
             }
-            else if(volume > 0)
+            
+            if(fixedVolume > 0)
             {
-                _soundSource.Volume = volume;
+                _soundSource.Volume = fixedVolume;
+            }
+
+            if (fixedPitch > 0)
+            {
+                _soundSource.Pitch = fixedPitch;
             }
             
             //play sound
