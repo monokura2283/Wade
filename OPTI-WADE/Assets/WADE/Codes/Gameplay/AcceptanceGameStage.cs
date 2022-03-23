@@ -49,6 +49,7 @@ namespace WADE.Codes.Gameplay
         public override void Update()
         {
             base.Update();
+            DetectPressObject();
         }
       
         public override void SwitchNext()
@@ -66,7 +67,6 @@ namespace WADE.Codes.Gameplay
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            DetectPressObject();
         }
 
         void DetectPressObject()
@@ -106,6 +106,7 @@ namespace WADE.Codes.Gameplay
                 }
                 selectedObject = null;
                 baseItemCtrl = null;
+                _player.CanManualMove = true;
             }
         }
     }

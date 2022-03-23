@@ -8095,6 +8095,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 830944510}
+  - component: {fileID: 830944511}
   m_Layer: 2
   m_Name: E1_Conch
   m_TagString: Untagged
@@ -8120,6 +8121,18 @@ Transform:
   m_Father: {fileID: 121510613}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: -180, y: 0, z: 0}
+--- !u!114 &830944511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830944509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5908400cee84f499386ea76ca88b36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &852247175
 GameObject:
   m_ObjectHideFlags: 0
@@ -8251,11 +8264,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pushBackPositionMark: {fileID: 274459905}
   absorbParticles: {fileID: 407257755}
-  isShaking: 0
-  isHolding: 0
   distortionOri: 0
   distortionAfter: 0.005
   distortionEnd: 0.1
+  isShaking: 0
+  isHolding: 0
 --- !u!64 &854976484
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8570,11 +8583,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pushBackPositionMark: {fileID: 1571258416}
   absorbParticles: {fileID: 1925545976}
-  isShaking: 0
-  isHolding: 0
   distortionOri: 0
   distortionAfter: 0.01
   distortionEnd: 0.2
+  isShaking: 0
+  isHolding: 0
 --- !u!114 &935778224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20219,6 +20232,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1281121857}
+  - component: {fileID: 1281121858}
   m_Layer: 2
   m_Name: E3_FishingNet_PLACEHOLDER
   m_TagString: Untagged
@@ -20244,6 +20258,18 @@ Transform:
   m_Father: {fileID: 121510613}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: -180, y: 0, z: 0}
+--- !u!114 &1281121858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281121856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5908400cee84f499386ea76ca88b36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1296256096
 GameObject:
   m_ObjectHideFlags: 0
@@ -21651,11 +21677,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pushBackPositionMark: {fileID: 479434800}
   absorbParticles: {fileID: 1031288107}
-  isShaking: 0
-  isHolding: 0
   distortionOri: 0
   distortionAfter: 0.01
   distortionEnd: 0.2
+  isShaking: 0
+  isHolding: 0
 --- !u!64 &1574006610
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -21770,6 +21796,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1579458113}
+  - component: {fileID: 1579458114}
   m_Layer: 2
   m_Name: E2_Feather
   m_TagString: Untagged
@@ -21795,6 +21822,18 @@ Transform:
   m_Father: {fileID: 121510613}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: -180, y: 0, z: 0}
+--- !u!114 &1579458114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1579458112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5908400cee84f499386ea76ca88b36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1588433407
 GameObject:
   m_ObjectHideFlags: 0
@@ -22452,6 +22491,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1904186001}
+  - component: {fileID: 1904186002}
   m_Layer: 2
   m_Name: E4_Planet
   m_TagString: Untagged
@@ -22477,6 +22517,18 @@ Transform:
   m_Father: {fileID: 121510613}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: -180, y: 0, z: 0}
+--- !u!114 &1904186002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904186000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5908400cee84f499386ea76ca88b36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1904199234
 GameObject:
   m_ObjectHideFlags: 0
@@ -27489,6 +27541,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1966225401}
+  - component: {fileID: 1966225402}
   m_Layer: 2
   m_Name: E0_AlienHead
   m_TagString: Untagged
@@ -27514,6 +27567,18 @@ Transform:
   m_Father: {fileID: 121510613}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -180, y: 0, z: 0}
+--- !u!114 &1966225402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966225400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5908400cee84f499386ea76ca88b36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1998006235
 GameObject:
   m_ObjectHideFlags: 0
@@ -33308,11 +33373,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pushBackPositionMark: {fileID: 1933544193}
   absorbParticles: {fileID: 1102472374}
-  isShaking: 0
-  isHolding: 0
   distortionOri: 0
   distortionAfter: 0.01
   distortionEnd: 0.2
+  isShaking: 0
+  isHolding: 0
 --- !u!64 &1491227466953628364
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -33667,11 +33732,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pushBackPositionMark: {fileID: 1363367204}
   absorbParticles: {fileID: 1998006238}
-  isShaking: 0
-  isHolding: 0
   distortionOri: 0
   distortionAfter: 0.005
   distortionEnd: 0.1
+  isShaking: 0
+  isHolding: 0
 --- !u!23 &8459711593651181804
 MeshRenderer:
   m_ObjectHideFlags: 0

@@ -10,10 +10,13 @@ namespace WADE.Codes.ItemsCtrl.Accept
         private Rigidbody _rigidbody;
         private Collider _collider;
         private WADECharacterController _player;
+        private MeshRenderer _meshRenderer;
         #endregion
-        
+
+        #region attached component
         [SerializeField] private Transform pushBackPositionMark;
         [SerializeField] private ParticleSystem absorbParticles;
+        #endregion
         
         [SerializeField]private float distortionOri = 0f;
         [SerializeField]private float distortionAfter = 0.01f;
@@ -28,70 +31,34 @@ namespace WADE.Codes.ItemsCtrl.Accept
         private bool disableCollision = false;
         private float timeCount = 0f;
         private float holdingTimeLimit = 3f;
-        private bool isDisappeared = false;
+       [SerializeField] private bool isDisappeared = false;  // temp open in inspector for chckeing
     
         // Start is called before the first frame update
         void Start()
         {
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<Collider>();
+            _meshRenderer =GetComponent<MeshRenderer>();
         }
 
         private void Update()
         {
-            //test
-            if (Input.GetKey(KeyCode.P))
-            {
-                StartHolding();
-            }
-            else
-            {
-                isHolding = false;
-            }//test
         
             if (isDisappeared)
             {
                 return;
             }
-        
-        
-            if (isShaking && isHolding)
-            {
-                timeCount += Time.deltaTime;
+            UpdateAbsorbStatus();
+            UpdateShakingMaterial();           
+        }
 
-                //effect
-                var absorbParticlesEmissionModule = absorbParticles.emission;
-                absorbParticlesEmissionModule.enabled = true;
-            
-                if (timeCount >= holdingTimeLimit)
-                {
-                    timeCount = holdingTimeLimit;
-                    Disappear();
-                
-                
-                }
-            }
-            else
-            {
-                //effect
-                var absorbParticlesEmissionModule = absorbParticles.emission;
-                absorbParticlesEmissionModule.enabled = false;
-            
-                if (timeCount > 0)
-                {
-                    timeCount -= Time.deltaTime *5f;
-                }
-                if (timeCount < 0)
-                {
-                    timeCount = 0;
-                }
-            }
-
+        void UpdateShakingMaterial()
+        {
             if (!isShaking)
             {
-                GetComponent<MeshRenderer>().material.SetFloat("_Distortion", distortionOri);
-                GetComponent<MeshRenderer>().material.SetFloat("_Dithering", 0f);
-                GetComponent<MeshRenderer>().material.SetFloat("_FadeToWhite", 0f);
+                _meshRenderer.material.SetFloat("_Distortion", distortionOri);
+                _meshRenderer.material.SetFloat("_Dithering", 0f);
+                _meshRenderer.material.SetFloat("_FadeToWhite", 0f);
             }
 
             if (isShaking)
@@ -100,9 +67,39 @@ namespace WADE.Codes.ItemsCtrl.Accept
                     timeCount / holdingTimeLimit * (distortionEnd - distortionAfter) + distortionAfter;
                 var calculatedDithering = timeCount / holdingTimeLimit;
                 var calculatedFadeToWhite = timeCount / holdingTimeLimit;
-                GetComponent<MeshRenderer>().material.SetFloat("_Distortion", calculatedDistortion);
-                GetComponent<MeshRenderer>().material.SetFloat("_Dithering", calculatedDithering);
-                GetComponent<MeshRenderer>().material.SetFloat("_FadeToWhite", calculatedFadeToWhite);
+                _meshRenderer.material.SetFloat("_Distortion", calculatedDistortion);
+                _meshRenderer.material.SetFloat("_Dithering", calculatedDithering);
+                _meshRenderer.material.SetFloat("_FadeToWhite", calculatedFadeToWhite);
+            }
+        }
+
+        private void UpdateAbsorbStatus()
+        {
+            if (isShaking && isHolding)
+            {
+                timeCount += Time.deltaTime;
+
+                //effect
+                var absorbParticlesEmissionModule = absorbParticles.emission;
+                absorbParticlesEmissionModule.enabled = true;
+
+                if (timeCount >= holdingTimeLimit)
+                {
+                    timeCount = holdingTimeLimit;
+                    Disappear();
+                }
+            }
+            else
+            {
+                //effect
+                var absorbParticlesEmissionModule = absorbParticles.emission;
+                absorbParticlesEmissionModule.enabled = false;
+
+                if (timeCount > 0)
+                {
+                    timeCount -= Time.deltaTime * 5f;
+                    timeCount = Mathf.Clamp(timeCount, 0, timeCount);
+                }
             }
         }
 

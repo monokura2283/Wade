@@ -12,7 +12,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
         private AcceptanceItemBodyCtrl _body;
         private AcceptanceShakingTrigger _shakingTrigger;
         #endregion
-        private void Start()
+        private void Awake()
         {
             _body = GetComponentInChildren<AcceptanceItemBodyCtrl>();
             _shakingTrigger = GetComponentInChildren<AcceptanceShakingTrigger>();
