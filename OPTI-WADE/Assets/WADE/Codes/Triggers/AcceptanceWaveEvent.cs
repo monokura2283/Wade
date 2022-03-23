@@ -1,18 +1,26 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class AcceptanceWaveEvent : MonoBehaviour
+namespace WADE.Codes.Triggers
 {
-    // Start is called before the first frame update
-    void Start()
+    public class AcceptanceWaveEvent : WadeTriggerEvent
     {
-        
-    }
+        public override void WaveAction()
+        {
+            base.WaveAction();
+            EnterAcceptStage();
+            
+        }
 
-    // Update is called once per frame
-    void Update()
-    {
+        /// <summary>
+        ///  enter acceptance stage
+        /// </summary>
+        void EnterAcceptStage()
+        {
+            if ("Acceptance" != WADEGameMain.Instance.currentStage.StageName)
+            {
+                WADEGameMain.Instance.SwitchNext();
+            }
+        }
         
     }
 }

@@ -24,7 +24,6 @@ namespace WADE.Codes.Gameplay
             _gameMain = WADEGameMain.Instance;
             _player = _gameMain.WadeCharacterController;
             
-            Debug.Log("Enter Bargaining Stage");
             isLoaded = true;
         }
         public override void Update()

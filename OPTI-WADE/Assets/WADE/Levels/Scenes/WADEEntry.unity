@@ -625,6 +625,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+--- !u!4 &1593693245 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3937660575360986255, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
+  m_PrefabInstance: {fileID: 3869402004143090201}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &222789580537748184 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3937660575382663361, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
@@ -685,14 +690,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Debugger
       objectReference: {fileID: 0}
-    - target: {fileID: 3937660575382663361, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -30.55
-      objectReference: {fileID: 0}
-    - target: {fileID: 3937660575382663361, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.33
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
 --- !u!1001 &4111443254555794933
@@ -714,6 +711,10 @@ PrefabInstance:
       propertyPath: testSpawnPosition.Array.data[2]
       value: 
       objectReference: {fileID: 222789580537748184}
+    - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
+      propertyPath: testSpawnPosition.Array.data[3]
+      value: 
+      objectReference: {fileID: 1593693245}
     - target: {fileID: 4111443255015936808, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: m_Name
       value: WadeGameMain

@@ -12,10 +12,9 @@ namespace WADE.Codes.Gameplay
         private GameplaySetting _setting = null;
 
 
-        
         public virtual void InitializeStage()
         {
-            
+            Debug.Log($"Enter {_stageName}");
         }
 
         public virtual void OnEnableStage()

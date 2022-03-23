@@ -10,7 +10,7 @@ namespace WADE.Codes.Gameplay
         
         public AcceptanceGameStage()
         {
-            _stageName = "End Game Stage";
+            _stageName = "Acceptance";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
             InitializeStage();

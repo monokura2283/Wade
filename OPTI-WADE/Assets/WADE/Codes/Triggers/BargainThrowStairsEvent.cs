@@ -15,6 +15,7 @@ namespace WADE.Codes.Triggers
       public Animator throwStairsAnimator;
       public GameObject handsGroup;
 
+      /*建议业务逻辑单拆一个类 */
       public override void WaveAction()
       {
           //spawn
