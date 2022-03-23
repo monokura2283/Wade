@@ -34,6 +34,7 @@ public class ItemsOnCollisionSoundEvent : MonoBehaviour
         if (other.relativeVelocity.magnitude > speedLimit)
         {
             var soundVolume = Mathf.Min((other.relativeVelocity.magnitude - speedLimit) * 1f + 0.5f, 1f);
+            Debug.Log(soundVolume);
             SoundManager.PlayAudio(onCollisionSound,soundVolume, transform);
         }
     }
