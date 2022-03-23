@@ -71,8 +71,7 @@ namespace WADE.Codes.ItemsCtrl
             var shatterredObj = Instantiate(_shatterredPrefab, transform.position, transform.rotation);
             shatterredObj.transform.localScale = transform.localScale;
             //sfx
-            //todo: 需要在soundManager上播放，否则会被销毁。现在SoundManager.PlayAudio(_shatterredSound)会报空
-            SoundManager.PlayAudio(_shatterredSound, transform);
+            SoundManager.PlayAudio(_shatterredSound);
             
             CleanSelf();
             

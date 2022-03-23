@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 2351794430295090909}
   - component: {fileID: 2351794430295090906}
   - component: {fileID: 2351794430295090907}
+  - component: {fileID: 493745327495290297}
   m_Layer: 0
   m_Name: B2_FishBone
   m_TagString: Untagged
@@ -136,8 +137,8 @@ MonoBehaviour:
   _shatterredPrefab: {fileID: 5024039210308459995, guid: a4cb79ae74e4d814cb91160c8f2ac9db, type: 3}
   _crackeddMaterial: {fileID: 2100000, guid: 0a755b27622c02245988abd8bbf361c7, type: 2}
   _shatterredMaterial: {fileID: 2100000, guid: 83bc1cc8c1aa51443a6cb813e304f005, type: 2}
-  _crackedSound: {fileID: 0}
-  _shatterredSound: {fileID: 0}
+  _crackedSound: {fileID: 11400000, guid: 724ffe63ab88ed44781ff877e1dff53c, type: 2}
+  _shatterredSound: {fileID: 11400000, guid: 8b1c909050996dd45923e0a918f1004e, type: 2}
 --- !u!114 &2351794430295090909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,3 +185,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   collisionCount: 0
   _collisionType: 1
+--- !u!114 &493745327495290297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3198164053502860168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8fcfbc791215c4a9d3993bda6b3a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundPriority: -25
+  onCollisionSound: {fileID: 11400000, guid: bbb5271823b7f614b8089956a309c5e2, type: 2}
+  speedLimit: 0.1

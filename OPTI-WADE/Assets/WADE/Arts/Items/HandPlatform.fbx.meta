@@ -24,7 +24,12 @@ ModelImporter:
   - first:
       74: -1159459952800226374
     second: IDLE_1
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert11
+    second: {fileID: 2100000, guid: b9a53b402c08a0e4e84f89c4e60172e6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

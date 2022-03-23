@@ -199,4 +199,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: -30
   onCollisionSound: {fileID: 11400000, guid: 8752e97f9e1bb8c4ebf9272914a00718, type: 2}
-  speedLimit: 0
+  speedLimit: 0.1

@@ -40,7 +40,7 @@ namespace WADE.Codes.Triggers
           throwStairsAnimator.SetTrigger("Start");
 
 
-          handsGroup.transform.DOScale(handsGroup.transform.localScale, 6.5f).OnComplete(() =>
+          handsGroup.transform.DOScale(handsGroup.transform.localScale, 5.5f).OnComplete(() =>
           {
               handPlatform0Animator.SetTrigger("Start");
               handPlatform1Animator.SetTrigger("Start");

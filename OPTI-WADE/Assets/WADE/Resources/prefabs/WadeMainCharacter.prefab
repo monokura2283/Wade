@@ -191,6 +191,7 @@ GameObject:
   - component: {fileID: 2071364070}
   - component: {fileID: 4915101582713842328}
   - component: {fileID: 237614523445752103}
+  - component: {fileID: 3656597260466969919}
   m_Layer: 31
   m_Name: WadeMainCharacter
   m_TagString: Untagged
@@ -250,6 +251,7 @@ MonoBehaviour:
   _timeCounter: 0
   movePeriod: 1.2
   _walkingStatus: 0
+  walkingSoundAudioSource: {fileID: 3656597260466969919}
   validSwipe: 0
 --- !u!114 &2071364070
 MonoBehaviour:
@@ -293,6 +295,102 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!82 &3656597260466969919
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3514923852745450809}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -4024838087627066092, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 5e6d5893ce046394f95aacf642499639, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &4573621168643563847
 GameObject:
   m_ObjectHideFlags: 0
@@ -1150,6 +1248,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &2060848186070867859
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1290,6 +1389,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!95 &8766370624380367175
 Animator:
   serializedVersion: 3
@@ -1518,6 +1618,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &1829496505379182747
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1658,6 +1759,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &4144225433440746453
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1798,6 +1900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &1880166117986539349
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1938,6 +2041,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &5705163666329353379
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2078,6 +2182,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &8441034576705160642
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2122,6 +2227,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &2538406463019879080
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2262,6 +2368,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &6116617640183480350
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2402,6 +2509,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &6992547014566499641
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2542,6 +2650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1
 --- !u!54 &7647240673156339037
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2682,3 +2791,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: 100
   onCollisionSound: {fileID: 11400000, guid: 0235088f086040740aca4ea46862b029, type: 2}
+  speedLimit: 1

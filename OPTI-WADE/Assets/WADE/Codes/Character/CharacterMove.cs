@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Helpers;
 using WADE.Codes.InputMrg;
+using WADE.Codes.SoundSystem;
 
 namespace WADE.Codes.Character
 {
@@ -18,7 +19,8 @@ namespace WADE.Codes.Character
         [SerializeField] private float movePeriod = 1;
 
         [SerializeField] private WalkingStatus _walkingStatus = WalkingStatus.SWIPE_CONTROL;
-        
+
+        [SerializeField] private AudioSource walkingSoundAudioSource;
         
         /// <summary>
         ///  whether can move
@@ -55,6 +57,8 @@ namespace WADE.Codes.Character
             {
                 _animator.SetBool("Walk", true);
             }
+
+            walkingSoundAudioSource.volume = Mathf.Lerp(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
         }
 
         /// <summary>
