@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 using WADE.Codes.Helpers;
 using WADE.Codes.InputMrg;
 
@@ -11,11 +12,14 @@ namespace WADE.Codes.Character
         private WADECharacterController _wadeCharacterController;
         private SwipeMoveInput _swipeMoveInput;
         public Animator _animator;
-        [SerializeField] private bool isWalking = false;
+        [FormerlySerializedAs("isWalking")] [SerializeField] private bool _isWalking = false;
         private bool moveLeft = true;
-        [SerializeField] private float timeCounter = 0;
+        [FormerlySerializedAs("timeCounter")] [SerializeField] private float _timeCounter = 0;
         [SerializeField] private float movePeriod = 1;
 
+        [SerializeField] private WalkingStatus _walkingStatus = WalkingStatus.SWIPE_CONTROL;
+        
+        
         /// <summary>
         ///  whether can move
         /// </summary>
@@ -41,24 +45,34 @@ namespace WADE.Codes.Character
         private void Update()
         {
             CharacterMovement();
+            CharacterStatusAnimation();
             MoveSwipeValidate();
         }
-        
+
+        private void CharacterStatusAnimation()
+        {
+            if (_walkingStatus == WalkingStatus.FIXED_WALKING)
+            {
+                _animator.SetBool("Walk", true);
+            }
+        }
+
         /// <summary>
         ///  translate function for character movement
         /// </summary>
         private void CharacterMovement()
         {
-            _animator.SetBool("Walk", isWalking);
-            if (isWalking)
+            if (_walkingStatus != WalkingStatus.FIXED_WALKING)
             {
-                timeCounter += Time.deltaTime;
-                Vector3 move = moveLeft ? Vector3.right : Vector3.left;
-                transform.Translate(0,0,Time.deltaTime * speed);
-                if (timeCounter > movePeriod)
+                _animator.SetBool("Walk", _isWalking);
+                if (_isWalking)
                 {
-                    isWalking = false;
-                    timeCounter = 0;
+                    _timeCounter += Time.deltaTime;
+                    transform.Translate(0,0,Time.deltaTime * speed);
+                    if (_timeCounter > movePeriod )
+                    {
+                        UpdateWalingStatus(false, 0);
+                    }
                 }
             }
         }
@@ -92,10 +106,19 @@ namespace WADE.Codes.Character
             if(WADEGameMain.Instance.characterInteractable && validSwipe)
             {
                 transform.localEulerAngles = new Vector3(0, 270, -180);
-                timeCounter = 0;
-                isWalking = true;
+                UpdateWalingStatus(true, 0f);
                 moveLeft = false;
             }
+        }
+    
+        /// <summary>
+        ///   update waling status with time counter
+        /// </summary>
+        /// <param name="isWalking"></param>
+        private void UpdateWalingStatus(bool isWalking, float timeCounter = 0f)
+        {
+            _timeCounter = timeCounter;
+            _isWalking = isWalking;
         }
 
         /// <summary>
@@ -104,8 +127,7 @@ namespace WADE.Codes.Character
         /// <param name="backPosX"></param>
         public void PushBack(float backPosX)
         {
-            isWalking = false;
-            timeCounter = 0;
+            UpdateWalingStatus(false, 0);
             transform.DOMoveX(backPosX, 1f, false).SetEase(Ease.OutElastic);
         }
 
@@ -117,16 +139,21 @@ namespace WADE.Codes.Character
         /// <param name="moveSpeed"> -1 : default useless value</param>
         public void MoveToInX(Vector3 destination, float moveSpeed = -1)
         {
+            Debug.Log("Move To X");
             moveSpeed = moveSpeed > 0 ? moveSpeed : speed;
             var duration = Mathf.Abs(destination.x - transform.position.x) / moveSpeed;
             transform.DOMoveX(destination.x, duration).OnComplete(() =>
             {
                 _wadeCharacterController.CanManualMove = true;
-                isWalking = false;
+                _walkingStatus = WalkingStatus.SWIPE_CONTROL;
+                UpdateWalingStatus(false, 0);
+                
             }).OnStart(() =>
             {
                 _wadeCharacterController.CanManualMove = false;
-                isWalking = true;
+                UpdateWalingStatus(true, 0);
+                _walkingStatus = WalkingStatus.FIXED_WALKING;
+                Debug.Log($"is walking {_isWalking}");
             });
         }
 
@@ -138,8 +165,7 @@ namespace WADE.Codes.Character
             if(WADEGameMain.Instance.characterInteractable && validSwipe)
             {
                 transform.localEulerAngles = new Vector3(0, 90, -180);
-                isWalking = true;
-                moveLeft = true;
+                UpdateWalingStatus(true, 0);
             }
         }
         
@@ -153,5 +179,11 @@ namespace WADE.Codes.Character
             _animator.SetBool("Walk",false);
         }
         #endregion
+    }
+    
+    
+    public enum WalkingStatus
+    {
+        SWIPE_CONTROL,FIXED_WALKING
     }
 }
