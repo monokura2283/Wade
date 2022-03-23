@@ -27,9 +27,9 @@ namespace WADE.Codes.Wind
 
         private void FixedUpdate()
         {
-            if (characterRigidbody == null && WADEGameMain.Instance._wadeCharacterController != null)
+            if (characterRigidbody == null && WADEGameMain.Instance.WadeCharacterController != null)
             {
-                characterRigidbody = WADEGameMain.Instance._wadeCharacterController.GetComponent<Rigidbody>();
+                characterRigidbody = WADEGameMain.Instance.WadeCharacterController.GetComponent<Rigidbody>();
             }
             
             if(RigidbodiesInWindZoneList.Count > 0) {

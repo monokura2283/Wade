@@ -133,7 +133,7 @@ public class AcceptanceItemBaseCtrl : MonoBehaviour
             StartCoroutine(DelayToEnableCollision(0.4f));
             
             Debug.Log("push back");
-            WADEGameMain.Instance._wadeCharacterController.GetComponent<CharacterMove>().PushBack(pushBackPositionMark.position.x);
+            WADEGameMain.Instance.WadeCharacterController.GetComponent<CharacterMove>().PushBack(pushBackPositionMark.position.x);
         }
     }
 

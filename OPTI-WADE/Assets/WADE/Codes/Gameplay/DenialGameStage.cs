@@ -3,6 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using WADE.Codes.CameraMrg;
+using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.Helpers;
 using WADE.Codes.ItemsCtrl;
@@ -29,8 +30,6 @@ namespace WADE.Codes.Gameplay
 
         private Rigidbody selectedRigidbody;
         private bool isLoaded = false;
-        
-       
         
         public DenialGameStage()
         {
@@ -144,10 +143,10 @@ namespace WADE.Codes.Gameplay
 
         private void AfterSceneLoaded()
         {
-            _gameMain._wadeCharacterController = GameObject
+            _gameMain.WadeCharacterController = GameObject
                 .Instantiate(Resources.Load<GameObject>("prefabs/WadeMainCharacter"))
                 .GetComponent<WADECharacterController>();
-            _player = _gameMain._wadeCharacterController;
+            _player = _gameMain.WadeCharacterController;
           VirtualCamCtrl.Instance.BindFollowTarget(_player.transform);
           _gameMain.wadeCamera = DragRigidbodyHelper.Instance.GetComponent<Camera>();
           isLoaded = true;
