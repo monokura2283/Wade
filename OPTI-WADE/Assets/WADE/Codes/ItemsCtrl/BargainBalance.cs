@@ -11,20 +11,34 @@ namespace WADE.Codes.ItemsCtrl
         private BargainHand rightHand;
 
         private float maxHeight;
-
         private float minHeight;
+
+        private int leftMass;
+        private int rightMass;
+        private float timer = 0;
         
         private void Start()
         {
             minHeight = leftHand.transform.parent.localPosition.y;
             maxHeight = rightHand.transform.parent.localPosition.y;
-            
             leftHand.SetBalance(this);
             rightHand.SetBalance(this);
             UpdateBalance();
         }
 
-
+        
+        private void FixedUpdate()
+        {
+            timer += Time.fixedDeltaTime;
+            if ( timer > .5f)
+            {
+                if (leftMass != leftHand.GetHandWeight() || rightMass != rightHand.GetHandWeight())
+                {
+                    UpdateBalance();
+                }
+                timer = 0;
+            }
+        }
 
         public void UpdateBalance()
         {
@@ -49,9 +63,9 @@ namespace WADE.Codes.ItemsCtrl
                 leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
                 rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
             }
-            
-            
-            
+
+            leftMass = lWeight;
+            rightMass = rWeight;
         }
     }
 }

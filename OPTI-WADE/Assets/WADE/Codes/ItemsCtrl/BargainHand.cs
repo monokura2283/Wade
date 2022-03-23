@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
@@ -15,55 +16,48 @@ namespace WADE.Codes.ItemsCtrl
         [Header("初始重量")][SerializeField] private int originalMass = 3;
         
         [Header("物品重量")]
-        private float totalMass = 0;
+        private int totalMass = 0;
 
         private BargainBalance _balance;
         
         private void Start()
         {
             onHandPool = new List<BargainItemBaseCtrl>();
+            var parentRigidbody = transform.GetComponentInParent<Rigidbody>();
+            if (parentRigidbody == null)
+            {
+                parentRigidbody = transform.parent.gameObject.AddComponent<Rigidbody>();
+                parentRigidbody.useGravity = false;
+                parentRigidbody.isKinematic = true;
+            }
         }
 
         private void OnTriggerStay(Collider other)
         {
             var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
-            if (bargainItem != null && bargainItem.RunningState!=ItemGameState.C_Drag)
+            if (bargainItem != null && bargainItem.RunningState == ItemGameState.C_Falling)
             {
-                PushIntoPool(bargainItem);
+                 PushIntoPool(bargainItem);
             }
         } 
-        private void OnTriggerExit(Collider other)
+
+        void PushIntoPool(BargainItemBaseCtrl item)
         {
-            var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
-            if (bargainItem != null)
+            if (!onHandPool.Contains(item))
             {
-                RemovePool(bargainItem);
+                item.OnHandArea(this);
+                onHandPool.Add(item);
             }
-        }
-
-
-        public void PushIntoPool(BargainItemBaseCtrl item)
-        {
-            if (onHandPool.Contains(item))
-            {
-                return;
-            }
-            
-            item.OnHandArea();
-            item.transform.SetParent(this.transform);
-            onHandPool.Add(item);
-            _balance.UpdateBalance();
-
         }
          public void RemovePool(BargainItemBaseCtrl item)
         {
-            item.transform.SetParent(null);
-            onHandPool.Remove(item);
-            _balance.UpdateBalance();
-
+            if (onHandPool.Contains(item))
+            {
+                onHandPool.Remove(item);
+            }
         }
 
-         public float GetHandWeight()
+         public int GetHandWeight()
          {
              totalMass = 0;
              foreach (var itemBaseCtrl in onHandPool)
@@ -73,7 +67,7 @@ namespace WADE.Codes.ItemsCtrl
 
              return originalMass + totalMass;
          }
-
+        
 
          public void SetBalance(BargainBalance balance)
          {
@@ -88,7 +82,6 @@ namespace WADE.Codes.ItemsCtrl
              
              parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack);
              //parent.localPosition = pos;
-             
          }
          
         public enum HandType

@@ -13,7 +13,7 @@ namespace WADE.Codes.ItemsCtrl
         #region parameters
         [Header("运行时状态")]
         [SerializeField] private ItemGameState itemRunningState = ItemGameState.C_InWater;
-        [Header("Mass Value")] public float massValue = 7;
+        [Header("Mass Value")] public int massValue = 7;
         [Header("出水高度")] public float outWaterHeight = -1.26f;
         #endregion
 
@@ -21,6 +21,7 @@ namespace WADE.Codes.ItemsCtrl
         private Rigidbody _rigidbody;
         public Collider _collider;
         private Vector3 spawnPosition;
+        private Joint _fixedJoint;
         #endregion
 
         #region variables
@@ -28,6 +29,8 @@ namespace WADE.Codes.ItemsCtrl
         private bool isJumped = false;
         private float jumpCounter = 0;
         private float outWaterCounter = 0;
+        private bool onHandMark = false;
+        private BargainHand _hand;
         #endregion
        
         public ItemGameState RunningState => itemRunningState;
@@ -36,6 +39,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<CapsuleCollider>();
+            _fixedJoint = GetComponent<Joint>();
         }
 
         /// <summary>
@@ -53,6 +57,7 @@ namespace WADE.Codes.ItemsCtrl
 
         public void SetDragging()
         {
+            OutOfHand(null);
             fallingTime = 0;
             _collider.isTrigger = true;
             _rigidbody.velocity = Vector3.zero;
@@ -67,6 +72,7 @@ namespace WADE.Codes.ItemsCtrl
 
         void FallOff()
         {
+            RemoveJoint();
             _collider.isTrigger = false;
             _rigidbody.velocity = Vector3.zero;
             itemRunningState = ItemGameState.C_Falling;
@@ -80,6 +86,20 @@ namespace WADE.Codes.ItemsCtrl
             {
                 fallingTime += Time.fixedTime;
                 _rigidbody.AddForce(Physics.gravity*0.1f);
+                if (onHandMark)
+                {
+                    itemRunningState = ItemGameState.C_OnHand;
+                }
+            }
+
+            if (itemRunningState == ItemGameState.C_OnHand)
+            {
+                if (_fixedJoint == null && _hand != null)
+                {
+                    _fixedJoint = gameObject.AddComponent<FixedJoint>();
+                    _fixedJoint.enablePreprocessing = false;
+                    _fixedJoint.connectedBody = _hand.GetComponentInParent<Rigidbody>();
+                }
             }
 
             if (itemRunningState == ItemGameState.C_InWater )
@@ -112,9 +132,18 @@ namespace WADE.Codes.ItemsCtrl
             }
         }
 
-        public void OnHandArea()
+        public void OutOfHand(BargainHand hand)
         {
+            onHandMark = false;
+            _hand = null;
+            RemoveJoint();
+        }
+        
+        public void OnHandArea(BargainHand hand)
+        {
+            onHandMark = true;
             itemRunningState = ItemGameState.C_OnHand;
+            _hand = hand;
         }
 
         public void SetSpawnPosition(Vector3 spawnPos)
@@ -130,6 +159,14 @@ namespace WADE.Codes.ItemsCtrl
             transform.position = spawnPosition;
         }
 
+        private void RemoveJoint()
+        {
+            if (_fixedJoint != null)
+            {
+                Destroy(_fixedJoint);
+                _fixedJoint = null;
+            }
+        }
         #region useless codes
 
         private void RandomJump()
