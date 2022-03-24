@@ -58,8 +58,8 @@ namespace WADE.Codes.ItemsCtrl
                         item.Respawn();
                     }
                 }
-                
-                if (item.transform.position.y > 1.7f)
+
+                if (item.transform.position.y > 1.7f || item.transform.position.y < - 1) 
                 {
                     item.Respawn();
                 }

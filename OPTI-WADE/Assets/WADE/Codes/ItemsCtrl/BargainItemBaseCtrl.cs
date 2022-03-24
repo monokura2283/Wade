@@ -75,8 +75,24 @@ namespace WADE.Codes.ItemsCtrl
         {
             RemoveJoint();
             _collider.isTrigger = false;
+            var overlapped = Physics.OverlapBox( _collider.bounds.center, _collider.bounds.extents);
+            foreach (var collider1 in overlapped)
+            {
+                if (collider1 == _collider)
+                {
+                    break;
+                }
+
+                var itemCtrl = collider1.GetComponent<BargainItemBaseCtrl>();
+                if ( itemCtrl != null)
+                {
+                    _collider.isTrigger = true;
+                    OnHandArea(itemCtrl._hand);
+                    break;
+                }
+            }
+            itemRunningState = _collider.isTrigger?  ItemGameState.C_OnHand : ItemGameState.C_Falling;
             _rigidbody.velocity = Vector3.zero;
-            itemRunningState = ItemGameState.C_Falling;
             fallingTime = 0;
         }
 
@@ -157,6 +173,8 @@ namespace WADE.Codes.ItemsCtrl
             isJumped = false;
             itemRunningState = ItemGameState.C_InWater;
             _rigidbody.velocity = Vector3.zero;
+            _rigidbody.angularVelocity = Vector3.zero;
+            transform.localEulerAngles = new Vector3(0, 180, 90);
             transform.position = spawnPosition;
         }
 
@@ -187,6 +205,14 @@ namespace WADE.Codes.ItemsCtrl
             }
             Debug.Log($"fish height is {height}");
             return height;
+        }
+        
+        //Draw the Box Overlap as a gizmo to show where it currently is testing. Click the Gizmos button to see this
+        void OnDrawGizmos()
+        {
+            Gizmos.color = Color.red;
+         
+            Gizmos.DrawWireCube( _collider.bounds.center,  _collider.bounds.extents);
         }
 
         private void RemoveJoint()
