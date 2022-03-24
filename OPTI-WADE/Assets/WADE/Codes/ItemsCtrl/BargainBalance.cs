@@ -26,7 +26,6 @@ namespace WADE.Codes.ItemsCtrl
             UpdateBalance();
         }
 
-        
         private void FixedUpdate()
         {
             timer += Time.fixedDeltaTime;

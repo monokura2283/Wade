@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -19,7 +20,7 @@ namespace WADE.Codes.ItemsCtrl
 
         #region component
         private Rigidbody _rigidbody;
-        public Collider _collider;
+        public CapsuleCollider _collider;
         private Vector3 spawnPosition;
         private Joint _fixedJoint;
         #endregion
@@ -157,6 +158,35 @@ namespace WADE.Codes.ItemsCtrl
             itemRunningState = ItemGameState.C_InWater;
             _rigidbody.velocity = Vector3.zero;
             transform.position = spawnPosition;
+        }
+
+        public float GetColliderHeight()
+        {
+            var targetBoundsExtents = _collider.bounds.extents;
+            List<Vector3> vertex8List         = new List<Vector3>();                                           
+            float         x                   = targetBoundsExtents.x;                                         
+            float         y                   = targetBoundsExtents.y;
+            float         z                   = targetBoundsExtents.z;
+            vertex8List.Add(new Vector3(x,  y,  z));
+            vertex8List.Add(new Vector3(x,  -y, z));
+            vertex8List.Add(new Vector3(x,  y,  -z));
+            vertex8List.Add(new Vector3(x,  -y, -z));
+            vertex8List.Add(new Vector3(-x, y,  z));
+            vertex8List.Add(new Vector3(-x, -y, z));
+            vertex8List.Add(new Vector3(-x, y,  -z));
+            vertex8List.Add(new Vector3(-x, -y, -z));
+            float height =   (vertex8List[0] + transform.position).y;
+
+            foreach (var vector3 in vertex8List)
+            {
+                var worldPos = vector3 + transform.position;
+                if (worldPos.y < height)
+                {
+                    height = worldPos.y;
+                }
+            }
+            Debug.Log($"fish height is {height}");
+            return height;
         }
 
         private void RemoveJoint()

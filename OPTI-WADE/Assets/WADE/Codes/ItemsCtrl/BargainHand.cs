@@ -19,11 +19,14 @@ namespace WADE.Codes.ItemsCtrl
         private int totalMass = 0;
 
         private BargainBalance _balance;
+        private BoxCollider _collider;
+        public Transform _exitBox;
         
         private void Start()
         {
             onHandPool = new List<BargainItemBaseCtrl>();
             var parentRigidbody = transform.GetComponentInParent<Rigidbody>();
+            _collider = transform.GetComponentInParent<BoxCollider>();
             if (parentRigidbody == null)
             {
                 parentRigidbody = transform.parent.gameObject.AddComponent<Rigidbody>();
@@ -47,6 +50,7 @@ namespace WADE.Codes.ItemsCtrl
             {
                 item.OnHandArea(this);
                 onHandPool.Add(item);
+                UpdateBoxScale();
             }
         }
          public void RemovePool(BargainItemBaseCtrl item)
@@ -54,6 +58,7 @@ namespace WADE.Codes.ItemsCtrl
             if (onHandPool.Contains(item))
             {
                 onHandPool.Remove(item);
+                UpdateBoxScale();
             }
         }
 
@@ -82,6 +87,38 @@ namespace WADE.Codes.ItemsCtrl
              
              parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack);
              //parent.localPosition = pos;
+         }
+        
+         /// <summary>
+         ///  update the exit box position in y 
+         /// </summary>
+         private void UpdateBoxScale()
+         {
+             float topY = 1;
+             if (onHandPool.Count > 0)
+             {
+                  topY = onHandPool[0].GetColliderHeight();
+                 foreach (var fishItem in onHandPool)
+                 {
+                     var itemHeight =fishItem.GetColliderHeight();
+                     if (itemHeight < topY)
+                     {
+                         topY = itemHeight;
+                     }
+                 }
+             }
+          
+            // update enter box
+             var platformYMin = transform.position.y - _collider.center.y -0.1f / 2;
+             topY = topY < platformYMin ? topY : platformYMin;
+             var targetSize = (topY - transform.position.y) * 2;
+             var size = _collider.size;
+             size.y = targetSize;
+             _collider.size = size;
+             
+             // update exit box
+
+             _exitBox.GetComponent<BoxCollider>().size = _collider.size + Vector3.up * 0.11f;
          }
          
         public enum HandType
