@@ -8,7 +8,7 @@ namespace WADE.Codes.Helpers
         public float forceAmount = 500;
 
         Rigidbody selectedRigidbody;
-        Camera targetCamera;
+        public Camera targetCamera;
         Vector3 originalScreenTargetPosition;
         Vector3 originalRigidbodyPos;
         float selectionDistance;

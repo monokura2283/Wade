@@ -158,6 +158,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemRunningState: 11
+  bubbleExplosionParticle: {fileID: 3375801235569197438}
+  bubbleBody: {fileID: 3375801235691716470}
 --- !u!1001 &8547473677673170267
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -219,6 +221,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8040632fae689ba40ba125d64ff31c24, type: 3}
+--- !u!1 &3375801235569197438 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6361329334646162469, guid: 8040632fae689ba40ba125d64ff31c24, type: 3}
+  m_PrefabInstance: {fileID: 8547473677673170267}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3375801235569197439 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6361329334646162468, guid: 8040632fae689ba40ba125d64ff31c24, type: 3}
