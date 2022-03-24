@@ -20,6 +20,7 @@ namespace WADE.Codes.Character
 
         [SerializeField] private WalkingStatus _walkingStatus = WalkingStatus.SWIPE_CONTROL;
 
+        [SerializeField] private ParticleSystem characterWave;
         [SerializeField] private AudioSource walkingSoundAudioSource;
         
         /// <summary>
@@ -61,10 +62,20 @@ namespace WADE.Codes.Character
             if (_isWalking)
             {
                 walkingSoundAudioSource.volume = Mathf.Lerp(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
+                //vfx
+                if (!characterWave.isPlaying)
+                {
+                    characterWave.Play();
+                }
             }
             else
             {
                 walkingSoundAudioSource.volume = Mathf.SmoothStep(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
+                //vfx
+                if (characterWave.isPlaying)
+                {
+                    characterWave.Stop();
+                }
             }
             
         }

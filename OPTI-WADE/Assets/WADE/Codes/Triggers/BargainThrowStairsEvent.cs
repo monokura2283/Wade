@@ -19,6 +19,11 @@ namespace WADE.Codes.Triggers
 
       public SoundEventAsset outWaterAndThrowStairsSoundEvent;
       public SoundEventAsset outWaterSoundEvent;
+
+      public ParticleSystem waterSplashHandOutParticles;
+      public ParticleSystem waterSplashHandInParticles;
+      public ParticleSystem waterSplashHandLeftParticles;
+      public ParticleSystem waterSplashHandRightParticles;
       
       private GameObject hand0;
       private GameObject hand1;
@@ -48,6 +53,10 @@ namespace WADE.Codes.Triggers
           
           //sfx
           SoundManager.PlayAudio(outWaterAndThrowStairsSoundEvent);
+          
+          //vfx
+          waterSplashHandOutParticles.Play();
+          waterSplashHandInParticles.Play();
 
 
           handsGroup.transform.DOScale(handsGroup.transform.localScale, 5.5f).OnComplete(() =>
@@ -56,6 +65,9 @@ namespace WADE.Codes.Triggers
               handPlatform1Animator.SetTrigger("Start");
               //sfx
               SoundManager.PlayAudio(outWaterSoundEvent);
+              //vfx
+              waterSplashHandLeftParticles.Play();
+              waterSplashHandRightParticles.Play();
               
           });//only used to delay the animator
           handsGroup.transform.DOMoveY(-0.2f, 3f).SetEase(Ease.OutBack).SetDelay(5.5f).OnComplete(() =>
