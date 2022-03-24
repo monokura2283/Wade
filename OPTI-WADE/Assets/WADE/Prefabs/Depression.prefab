@@ -170,7 +170,12 @@ MonoBehaviour:
   - {fileID: 972236899}
   - {fileID: 870184165}
   - {fileID: 1368939827}
-  prefab: {fileID: -5786857442692575344, guid: 8ef0068a7f4bdc4468fb9d173f8215a7, type: 3}
+  prefab: {fileID: 7265811457963387243, guid: a681f38e1b45e8a4e90cdc7d0a0d5380, type: 3}
+  root: {fileID: 0}
+  container: []
+  targetRadius: []
+  maxPointDistance: 0
+  minPointDistance: 0
 --- !u!1001 &7387857300499508332
 PrefabInstance:
   m_ObjectHideFlags: 0
