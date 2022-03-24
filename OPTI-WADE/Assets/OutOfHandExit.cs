@@ -16,7 +16,7 @@ public class OutOfHandExit : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
-        if (bargainItem != null)
+        if (bargainItem != null && bargainItem.RunningState != ItemGameState.C_Animating)
         {
             _hand?.RemovePool(bargainItem);
         }

@@ -44,12 +44,12 @@ namespace WADE.Codes.ItemsCtrl
             }
         } 
 
-        void PushIntoPool(BargainItemBaseCtrl item)
+        public void PushIntoPool(BargainItemBaseCtrl item)
         {
+            item.OnHandArea(this);
             if (!onHandPool.Contains(item))
             {
                 onHandPool.Add(item);
-                item.OnHandArea(this);
                 UpdateBoxScale();
             }
         }
@@ -57,6 +57,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             if (onHandPool.Contains(item))
             {
+                BreakAllJoints();
                 onHandPool.Remove(item);
                 UpdateBoxScale();
             }
@@ -84,9 +85,16 @@ namespace WADE.Codes.ItemsCtrl
              var parent = transform.parent;
              var pos = parent.localPosition;
              pos.y = positionY;
-             
-             parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack);
-             //parent.localPosition = pos;
+
+             parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack).
+                 OnStart(() =>
+                 {
+                     onHandPool.ForEach(ctrl => ctrl.SwitchRunningState(ItemGameState.C_Animating));
+                 }).OnComplete(() =>
+                 {
+                   onHandPool.ForEach(ctrl => ctrl.SwitchRunningState(ItemGameState.C_OnHand));  
+                 });
+
          }
         
          /// <summary>
@@ -119,6 +127,36 @@ namespace WADE.Codes.ItemsCtrl
              // update exit box
 
              _exitBox.GetComponent<BoxCollider>().size = _collider.size + Vector3.up * 0.11f;
+         }
+         
+         public  bool AllInJoints()
+         {
+             foreach (var bargainItemBaseCtrl in onHandPool)
+             {
+                 if (!bargainItemBaseCtrl.GetComponent<FixedJoint>())
+                 {
+                     if (bargainItemBaseCtrl.isNotMoving)
+                     {
+                         bargainItemBaseCtrl.AddJoints();
+                         break;
+                     }
+                     return false;
+                 }
+             }
+             return true;
+         }
+
+
+         public void BreakAllJoints()
+         {
+             foreach (var bargainItemBaseCtrl in onHandPool)
+             {
+                 // var offsetY = Mathf.Abs(bargainItemBaseCtrl.transform.position.y - this.transform.position.y);
+                 // if (offsetY > 0.12f)
+                 {
+                     bargainItemBaseCtrl.RemoveJoint();
+                 }
+             }
          }
          
         public enum HandType

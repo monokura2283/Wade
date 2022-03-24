@@ -13,6 +13,7 @@ namespace WADE.Codes.ItemsCtrl
         C_Drag,
         C_OnHand,
         C_Falling,
+        C_Animating,
         C_Respawning,
         
         // Depression Item State

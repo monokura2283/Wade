@@ -16,6 +16,8 @@ namespace WADE.Codes.ItemsCtrl
         private int leftMass;
         private int rightMass;
         private float timer = 0;
+
+        private bool isNeedUpdateBalance = false;
         
         private void Start()
         {
@@ -31,16 +33,27 @@ namespace WADE.Codes.ItemsCtrl
             timer += Time.fixedDeltaTime;
             if ( timer > .5f)
             {
-                if (leftMass != leftHand.GetHandWeight() || rightMass != rightHand.GetHandWeight())
+                if (!isNeedUpdateBalance && (leftMass != leftHand.GetHandWeight() || rightMass != rightHand.GetHandWeight()))
                 {
-                    UpdateBalance();
+                    isNeedUpdateBalance = true;
                 }
                 timer = 0;
+                return;
+            }
+            
+            if (isNeedUpdateBalance)
+            {
+                UpdateBalance();
             }
         }
 
         public void UpdateBalance()
         {
+            if (!AllFeatherInJoints())
+            {
+                return;
+            }
+            
             var lWeight = leftHand.GetHandWeight();
             var rWeight = rightHand.GetHandWeight();
             //var absOffset = Mathf.Abs(lWeight - rWeight);
@@ -65,6 +78,19 @@ namespace WADE.Codes.ItemsCtrl
 
             leftMass = lWeight;
             rightMass = rWeight;
+
+            isNeedUpdateBalance = false;
+        }
+
+        private void BreaksAllJoints()
+        {
+            leftHand.BreakAllJoints();
+            rightHand.BreakAllJoints();
+        }
+        
+        private bool AllFeatherInJoints()
+        {
+            return leftHand.AllInJoints() && rightHand.AllInJoints();
         }
     }
 }
