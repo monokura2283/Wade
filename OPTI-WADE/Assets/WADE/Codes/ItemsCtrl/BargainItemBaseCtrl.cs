@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -75,7 +76,18 @@ namespace WADE.Codes.ItemsCtrl
         {
             RemoveJoint();
             _collider.isTrigger = false;
-            var overlapped = Physics.OverlapBox( _collider.bounds.center, _collider.bounds.extents);
+            var direction = new Vector3 {[_collider.direction] = 1};
+            var offset = _collider.height / 2 - _collider.radius;
+            var localPoint0 = _collider.center - direction * offset;
+            var localPoint1 = _collider.center + direction * offset;
+            var point0 = transform.TransformPoint(localPoint0);
+            var point1 = transform.TransformPoint(localPoint1);
+           
+            var r = transform.TransformVector(_collider.radius, _collider.radius, _collider.radius);
+            var radius = Enumerable.Range(0, 3).Select(xyz => xyz == _collider.direction ? 0 : r[xyz])
+                .Select(Mathf.Abs).Max();
+            
+            var overlapped = Physics.OverlapCapsule(point0,point1,radius);
             foreach (var collider1 in overlapped)
             {
                 if (collider1 == _collider)
@@ -84,6 +96,10 @@ namespace WADE.Codes.ItemsCtrl
                 }
 
                 var itemCtrl = collider1.GetComponent<BargainItemBaseCtrl>();
+                if (itemCtrl == null)
+                {
+                    collider1.GetComponentInChildren<BargainItemBaseCtrl>();
+                }
                 if ( itemCtrl != null)
                 {
                     _collider.isTrigger = true;
@@ -111,6 +127,8 @@ namespace WADE.Codes.ItemsCtrl
 
             if (itemRunningState == ItemGameState.C_OnHand)
             {
+                fallingTime += Time.fixedTime;
+                _rigidbody.AddForce(Physics.gravity*0.1f);
                 if (_fixedJoint == null && _hand != null)
                 {
                     _fixedJoint = gameObject.AddComponent<FixedJoint>();
@@ -211,8 +229,16 @@ namespace WADE.Codes.ItemsCtrl
         void OnDrawGizmos()
         {
             Gizmos.color = Color.red;
-         
-            Gizmos.DrawWireCube( _collider.bounds.center,  _collider.bounds.extents);
+            var direction = new Vector3 {[_collider.direction] = 1};
+            var offset = _collider.height / 2 - _collider.radius;
+            var localPoint0 = _collider.center - direction * offset;
+            var localPoint1 = _collider.center + direction * offset;
+            var point0 = transform.TransformPoint(localPoint0);
+            var point1 = transform.TransformPoint(localPoint1);
+           
+            var r = transform.TransformVector(_collider.radius, _collider.radius, _collider.radius);
+            var radius = Enumerable.Range(0, 3).Select(xyz => xyz == _collider.direction ? 0 : r[xyz]);
+            
         }
 
         private void RemoveJoint()

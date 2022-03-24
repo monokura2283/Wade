@@ -48,8 +48,8 @@ namespace WADE.Codes.ItemsCtrl
         {
             if (!onHandPool.Contains(item))
             {
-                item.OnHandArea(this);
                 onHandPool.Add(item);
+                item.OnHandArea(this);
                 UpdateBoxScale();
             }
         }
@@ -111,7 +111,7 @@ namespace WADE.Codes.ItemsCtrl
             // update enter box
              var platformYMin = transform.position.y - _collider.center.y -0.1f / 2;
              topY = topY < platformYMin ? topY : platformYMin;
-             var targetSize = (topY - transform.position.y) * 2;
+             var targetSize = Mathf.Abs(topY - transform.position.y) * 2;
              var size = _collider.size;
              size.y = targetSize;
              _collider.size = size;
