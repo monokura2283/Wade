@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Core;
+using Random = UnityEngine.Random;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -14,21 +16,99 @@ namespace WADE.Codes.ItemsCtrl
         [Header("Bubble预制体")]
         [SerializeField] private DepressionItemBaseCtrl prefab;
         [SerializeField] private GameObject root = null;
-        [SerializeField] private List<GameObject> container;
+        [SerializeField] private List<DepressionItemBaseCtrl> container;
+        [SerializeField] private List<float> targetRadius;
+
+        [SerializeField] private float maxPointDistance;
+        [SerializeField] private float minPointDistance;
+
+        public void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.W))
+            {
+                SpawnBubble();
+            }
+        }
+
+
         public void SpawnBubble()
         {
-            container = new List<GameObject>();
+            container = new List<DepressionItemBaseCtrl>();
+            targetRadius = new List<float>();
+
+            InitializeBoundBoxParas();
+            InitilizeRadius();
+            
             if (root == null)
             {
                 root = new GameObject("root_bubble");
             }
             for (int i = 0; i < _boundList.Count; i++)
             {
-              var bubble =   Instantiate(prefab.gameObject, _boundList[i].position, prefab.transform.rotation, root.transform);
+              var bubble =   Instantiate(prefab.gameObject, _boundList[i].position, prefab.transform.rotation, root.transform).GetComponent<DepressionItemBaseCtrl>();
               container.Add(bubble);
+              bubble.WakeUp(targetRadius[i] * 2);
             }
         }
-        
+
+
+        private void InitializeBoundBoxParas()
+        {
+            var segmentDistances = new List<float>(); 
+            for (int i = 0; i < _boundList.Count - 1; i++)
+            {
+                segmentDistances.Add(Vector2.Distance(_boundList[i].position, _boundList[i + 1].position));
+            }
+
+            minPointDistance = float.MaxValue;
+            maxPointDistance = float.MinValue;
+            for (int i = 0; i < segmentDistances.Count; i++)
+            {
+                var dist = segmentDistances[i];
+                minPointDistance = minPointDistance < dist ? minPointDistance : dist;
+                maxPointDistance = maxPointDistance > dist ?  maxPointDistance : dist;
+                
+            }
+        }
+
+        /// <summary>
+        ///  always pick half point 
+        /// </summary>
+        /// <param name="pointIndex"></param>
+        /// <returns></returns>
+        private void InitilizeRadius()
+        {
+            for (int pointIndex = 0; pointIndex < _boundList.Count; pointIndex++)
+            {
+                // only cares the 2nd point
+                if (pointIndex == 0)
+                {
+                    int round = 1;
+                    var fPoint =  _boundList[pointIndex];
+                    var sPoint =  _boundList[pointIndex +1];
+                    var dist = Vector2.Distance(fPoint.position, sPoint.position);
+                    var r = dist / 2 + Random.Range(-dist / 2f, dist / 2f);
+                    var remain = dist - r;
+                    var minR = minPointDistance / 2;
+                    var maxR = maxPointDistance / 2;
+                    while (r < minR|| r > maxR || remain < minR || remain > maxR)
+                    {
+                        r = dist / 2 + Random.Range(-dist / (2 + 2 * round), dist / (2 + 2 * round));
+                        remain = dist - r;
+                        round++;
+                    }
+                    targetRadius.Add(r);
+                }
+                else
+                {
+                    var fPoint =  _boundList[pointIndex - 1];
+                    var sPoint =  _boundList[pointIndex];
+                    var dist = Vector2.Distance(fPoint.position, sPoint.position);
+                    var r = dist - targetRadius[pointIndex - 1];
+                    targetRadius.Add(r);
+                }
+            }
+        }
         
         private void OnDrawGizmos()
         {
@@ -51,7 +131,7 @@ namespace WADE.Codes.ItemsCtrl
 
             var lr = lineRenderer.GetComponent<LineRenderer>();
             var positions = _boundList.ConvertAll(a => a.transform.position);
-            lr.startWidth = 0;
+            lr.startWidth = 0.014f;
             lr.endWidth = 0.014f;
             lr.positionCount = positions.Count;
             lr.SetPositions(positions.ToArray());
