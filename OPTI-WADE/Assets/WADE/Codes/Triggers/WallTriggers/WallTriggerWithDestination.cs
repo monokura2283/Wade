@@ -7,6 +7,7 @@ namespace WADE.Codes.Triggers.WallTriggers
     [RequireComponent(typeof(Collider))]
     public class WallTriggerWithDestination : MonoBehaviour
     {
+        [SerializeField] private bool moveInXY = false;
         [SerializeField] private Transform destination;
         [SerializeField] private float speed = -1;
         private void OnTriggerEnter(Collider other)
@@ -19,7 +20,15 @@ namespace WADE.Codes.Triggers.WallTriggers
             var character =  other.GetComponent<WADECharacterController>();
             if (character != null)
             {
-               character.Mover.MoveToInX(destination.position, speed);
+                if (!moveInXY)
+                {
+                    character.Mover.MoveToInX(destination.position, speed);
+                }
+                else
+                {
+                    character.Mover.MoveToInXY(destination.position, speed);
+                }
+               
             }
         }
     }

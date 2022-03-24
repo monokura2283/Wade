@@ -166,6 +166,24 @@ namespace WADE.Codes.Character
                     _walkingStatus = WalkingStatus.FIXED_WALKING;
                 });
         }
+        
+        public void MoveToInXY(Vector3 destination, float moveSpeed = -1)
+        {
+            moveSpeed = moveSpeed > 0 ? moveSpeed : speed;
+            var duration = Mathf.Abs((destination - transform.position).magnitude) / moveSpeed;
+            transform.DOMove(new Vector3(destination.x,destination.y,transform.position.z), duration).SetEase(Ease.Linear)
+                .OnComplete(() => 
+                {
+                    _wadeCharacterController.CanManualMove = true;
+                    _walkingStatus = WalkingStatus.SWIPE_CONTROL;
+                    UpdateWalingStatus(false, 0);
+                }).OnStart(() =>
+                {
+                    _wadeCharacterController.CanManualMove = false;
+                    UpdateWalingStatus(true, 0);
+                    _walkingStatus = WalkingStatus.FIXED_WALKING;
+                });
+        }
 
         #region moved
         
