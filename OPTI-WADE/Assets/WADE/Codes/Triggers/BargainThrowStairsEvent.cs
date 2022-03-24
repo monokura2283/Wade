@@ -5,6 +5,7 @@ using Cinemachine;
 using UnityEngine;
 using WADE.Codes.ItemsCtrl;
 using DG.Tweening;
+using WADE.Codes.SoundSystem;
 
 namespace WADE.Codes.Triggers
 {
@@ -15,10 +16,16 @@ namespace WADE.Codes.Triggers
       public CinemachineVirtualCamera bargainStageCamera;
       public Animator throwStairsAnimator;
       public GameObject handsGroup;
+
+      public SoundEventAsset outWaterAndThrowStairsSoundEvent;
+      public SoundEventAsset outWaterSoundEvent;
+      
       private GameObject hand0;
       private GameObject hand1;
       private Animator handPlatform0Animator;
       private Animator handPlatform1Animator;
+      
+      
 
       private void Start()
       {
@@ -38,12 +45,18 @@ namespace WADE.Codes.Triggers
           //todo: pause interaction
           //animation
           throwStairsAnimator.SetTrigger("Start");
+          
+          //sfx
+          SoundManager.PlayAudio(outWaterAndThrowStairsSoundEvent);
 
 
           handsGroup.transform.DOScale(handsGroup.transform.localScale, 5.5f).OnComplete(() =>
           {
               handPlatform0Animator.SetTrigger("Start");
               handPlatform1Animator.SetTrigger("Start");
+              //sfx
+              SoundManager.PlayAudio(outWaterSoundEvent);
+              
           });//only used to delay the animator
           handsGroup.transform.DOMoveY(-0.2f, 3f).SetEase(Ease.OutBack).SetDelay(5.5f).OnComplete(() =>
           {
