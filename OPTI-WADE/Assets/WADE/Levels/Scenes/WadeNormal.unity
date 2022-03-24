@@ -130,6 +130,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 580655929}
     m_Modifications:
+    - target: {fileID: 22278807, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
+      propertyPath: lineRenderer
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -183,11 +187,6 @@ PrefabInstance:
 --- !u!4 &22278804 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7387857298852457640, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
-  m_PrefabInstance: {fileID: 22278803}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &22278805 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7388497859544878920, guid: 741c3a943d248d845a1525de9cc3ab0c, type: 3}
   m_PrefabInstance: {fileID: 22278803}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &24129406
@@ -34080,7 +34079,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2142010992}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.019999996, y: 0.34999996, z: 0.49000096}
+  m_LocalPosition: {x: -0.019999996, y: 0.029999971, z: 0.49000096}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1412630568}
@@ -34351,10 +34350,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2362824921528147636, guid: 8040465f2248340418780d9e60eac40b, type: 3}
-      propertyPath: spawnEmitterPosition
-      value: 
-      objectReference: {fileID: 22278805}
     - target: {fileID: 3102508805350696808, guid: 8040465f2248340418780d9e60eac40b, type: 3}
       propertyPath: m_Name
       value: GameplaySetting
