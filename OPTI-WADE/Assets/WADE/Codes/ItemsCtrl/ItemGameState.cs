@@ -17,6 +17,7 @@ namespace WADE.Codes.ItemsCtrl
         C_Respawning,
         
         // Depression Item State
+        D_WAKEUP,
         D_Idle,
         D_FloatingUp,
        

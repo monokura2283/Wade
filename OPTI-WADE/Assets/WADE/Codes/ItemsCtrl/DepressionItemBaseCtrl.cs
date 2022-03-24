@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using DG.Tweening;
 using UnityEngine;
 
 namespace WADE.Codes.ItemsCtrl
@@ -15,27 +16,19 @@ namespace WADE.Codes.ItemsCtrl
 
         private void Start()
         {
-            itemRunningState = ItemGameState.D_Idle;
+            itemRunningState = ItemGameState.D_WAKEUP;
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<Collider>();
+            _collider.isTrigger = true;
         }
 
-
-        public void FloatUp()
+        public void WakeUp(float radius)
         {
-            StartCoroutine(ActivateColliderUntil(1));
-            itemRunningState = ItemGameState.D_FloatingUp;
-            
-        }
+            Debug.Log($"[depression item scale {radius}]");
+            gameObject.SetActive(true);
+            transform.DOScale(Vector3.one * radius, 1);
+        } 
 
-
-        private void FixedUpdate()
-        {
-            if (itemRunningState == ItemGameState.D_FloatingUp)
-            {
-                _rigidbody.AddForce(Physics.gravity*0.1f);
-            }
-        }
 
         IEnumerator ActivateColliderUntil(float second)
         {
