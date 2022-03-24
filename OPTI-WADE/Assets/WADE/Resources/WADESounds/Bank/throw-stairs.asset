@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daf4d6a66aa24500a82aaa7110c5f728, type: 3}
   m_Name: throw-stairs
   m_EditorClassIdentifier: 
-  fileName: impact-water-out-strong
+  fileName: throw-stairs
   clipList:
-  - {fileID: 8300000, guid: 56d3426b99687f748adc4164b2e057ae, type: 3}
+  - {fileID: 8300000, guid: e524a71114ae78a48ac0b3d6cac38426, type: 3}
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 1
   isRandomPitch: 1
@@ -25,14 +25,14 @@ MonoBehaviour:
     isRandomVolume: 1
     isRandomPitch: 1
     randomVolumeRange: {x: 1, y: 1}
-    randomPitchRange: {x: 0.8, y: 1.2}
+    randomPitchRange: {x: 1, y: 1}
     randomPlayType: 1
   _soundSource:
     audioID: 0
     loop: 0
     mute: 0
     priority: 128
-    pitch: 0.9816567
+    pitch: 1
     stereoPan: 0
     spatialBlend: 0
     reverbZoneMix: 1
@@ -42,11 +42,11 @@ MonoBehaviour:
     audioMixer: {fileID: 0}
     max3DDistance: 500
     min3DDistance: 1
-    targetVolume: 1
-    initTargetVolume: 1
+    targetVolume: -1
+    initTargetVolume: -1
     tempFadeSeconds: -1
     fadeInterpolater: 0
     onFadeStartVolume: 1
     sourceTransform: {fileID: 0}
-    clip: {fileID: 8300000, guid: 93a91f501c8a3a64190b1627d20b2562, type: 3}
+    clip: {fileID: 8300000, guid: e524a71114ae78a48ac0b3d6cac38426, type: 3}
     mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
