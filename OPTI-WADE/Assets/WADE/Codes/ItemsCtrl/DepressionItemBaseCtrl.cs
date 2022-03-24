@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using DG.Tweening;
 using UnityEngine;
+using WADE.Codes.Helpers;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -13,7 +14,11 @@ namespace WADE.Codes.ItemsCtrl
         public ItemGameState itemRunningState = ItemGameState.D_Idle;
         private Rigidbody _rigidbody;
         private Collider _collider;
+        [SerializeField] private GameObject bubbleExplosionParticle; 
+        [SerializeField] private GameObject bubbleBody; 
 
+        private float size = 1;
+        private Vector3 originalScale;
         private void Start()
         {
             itemRunningState = ItemGameState.D_WAKEUP;
@@ -22,13 +27,41 @@ namespace WADE.Codes.ItemsCtrl
             _collider.isTrigger = true;
         }
 
-        public void WakeUp(float radius)
+        public void WakeUp(float scaleSize)
         {
-            Debug.Log($"[depression item scale {radius}]");
+            Debug.Log($"[depression item scale {scaleSize}]");
+            originalScale = Vector3.one * scaleSize;
             gameObject.SetActive(true);
-            transform.DOScale(Vector3.one * radius, 1);
-        } 
+            transform.DOScale(originalScale, 1);
+        }
 
+        private void FixedUpdate()
+        {
+            
+        }
+
+        public void ToucheBubble()
+        {
+            if (size >= 1.4f)
+            {
+                size += 0.03f;
+                transform.DOScale(originalScale * size, 0.03f).OnComplete(() =>
+                {
+                    bubbleBody.SetActive(false);
+                });
+                var _ps = bubbleExplosionParticle.GetComponent<ParticleSystem>();
+                var _ps_shape = _ps.shape;
+                _ps_shape.radius = originalScale.x * size / 2f;
+                
+                bubbleExplosionParticle.gameObject.SetActive(true);
+            }
+            else
+            {
+                size += 0.2f;
+                bubbleBody.transform.DOScale(originalScale * size, 0.5f).SetEase(Ease.OutBack);
+            }
+        }
+      
 
         IEnumerator ActivateColliderUntil(float second)
         {
