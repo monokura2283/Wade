@@ -58,7 +58,15 @@ namespace WADE.Codes.Character
                 _animator.SetBool("Walk", true);
             }
 
-            walkingSoundAudioSource.volume = Mathf.Lerp(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
+            if (_isWalking)
+            {
+                walkingSoundAudioSource.volume = Mathf.Lerp(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
+            }
+            else
+            {
+                walkingSoundAudioSource.volume = Mathf.SmoothStep(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
+            }
+            
         }
 
         /// <summary>
