@@ -143,6 +143,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   joint: {fileID: 470297639985460618}
   ragdoll: {fileID: 4582784555501605056}
+  oriPos: {x: 0, y: 0, z: 0}
+  targetPos: {x: 0, y: 0, z: 0}
 --- !u!1 &3514923852633530445
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,6 +194,7 @@ GameObject:
   - component: {fileID: 4915101582713842328}
   - component: {fileID: 237614523445752103}
   - component: {fileID: 3656597260466969919}
+  - component: {fileID: 4030120967176170868}
   m_Layer: 31
   m_Name: WadeMainCharacter
   m_TagString: Untagged
@@ -280,7 +283,7 @@ CapsuleCollider:
   m_Radius: 0.17
   m_Height: 1.83
   m_Direction: 1
-  m_Center: {x: 0, y: 0.86, z: 0}
+  m_Center: {x: 0, y: 0.86, z: 0.035}
 --- !u!54 &237614523445752103
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -393,6 +396,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4030120967176170868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3514923852745450809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebd88054d5da0ea419788bb850b4af94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jointPinLeftLeg: {fileID: 4396959588506634737}
+  jointPinRightLeg: {fileID: 4441782468703189279}
+  jointPinNeck: {fileID: 470297639985460617}
 --- !u!1 &4573621168643563847
 GameObject:
   m_ObjectHideFlags: 0
@@ -536,6 +554,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   joint: {fileID: 6576096290969570421}
   ragdoll: {fileID: 4582784555501605056}
+  oriPos: {x: 0, y: 0, z: 0}
+  targetPos: {x: 0, y: 0, z: 0}
 --- !u!1 &8873391354250396219
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,6 +699,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   joint: {fileID: 4282497682606316296}
   ragdoll: {fileID: 4582784555501605056}
+  oriPos: {x: 0, y: 0, z: 0}
+  targetPos: {x: 0, y: 0, z: 0}
 --- !u!1001 &2639801554081559324
 PrefabInstance:
   m_ObjectHideFlags: 0

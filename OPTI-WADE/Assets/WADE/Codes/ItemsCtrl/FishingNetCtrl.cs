@@ -28,11 +28,11 @@ public class FishingNetCtrl : MonoBehaviour
         transform.position = new Vector3(WADECharacterController.Instance.Mover.transform.position.x, transform.position.y,transform.position.z);
         transform.Find("Net").GetComponent<Cloth>().enabled = true;
         //trap animation
-        transform.DOMoveY(0.5f, 2f).SetEase(Ease.InOutQuad).OnComplete(() =>
+        transform.DOMoveY(0.4f, 2f).SetEase(Ease.InOutQuad).OnComplete(() =>
         {
             yOffset = transform.position.y - WADECharacterController.Instance.Mover.transform.position.y;
             trackCharacterY = true;
-            transform.Find("Net").GetComponent<Cloth>().externalAcceleration = new Vector3(0,-4f,0);
+            //transform.Find("Net").GetComponent<Cloth>().externalAcceleration = new Vector3(0,-4f,0);
         });
     }
 
@@ -46,6 +46,12 @@ public class FishingNetCtrl : MonoBehaviour
         if (trackCharacterY)
         {
             transform.DOMoveY(yOffset + WADECharacterController.Instance.Mover.transform.position.y, 0.01f);
+        }
+        
+        //test
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            GameObject.Find("Model-Ragdoll-SkeletonOrigin").transform.Find("QuickRigCharacter_Hips").Find("QuickRigCharacter_Spine").GetComponent<Rigidbody>().AddForce(new Vector3(-10f,0,0));
         }
     }
 }
