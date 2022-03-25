@@ -113,7 +113,7 @@ Material:
     - _EnabletransparencybyCameraDistance: 1
     - _ExcludeFoamFromTransparency: 0
     - _FoamCameraDistance: 38.9
-    - _FoamDepth: 0.56
+    - _FoamDepth: 0.28
     - _FoamFalloff: 1
     - _FoamIntensity1: 0.18
     - _FoamIntensity2: 0.22

@@ -9,6 +9,12 @@ public class WaterTrigger : MonoBehaviour
     [SerializeField] private SoundEventAsset impactWaterSubtleSoundEvent;
     [SerializeField] private SoundEventAsset impactWaterMedianSoundEvent;
     [SerializeField] private SoundEventAsset impactWaterOutSoundEvent;
+
+    [SerializeField] private GameObject waterSplashPrefab_S;
+    [SerializeField] private GameObject waterSplashPrefab_M;
+    [SerializeField] private GameObject waterSplashPrefab_L;
+
+    private float waterSplashParticleY = -0.195f;
     
     private float speedSubtleLimit = -0.2f;
     private float speedMedianLimit = -1f;
@@ -34,10 +40,29 @@ public class WaterTrigger : MonoBehaviour
             if(_speedY <= speedSubtleLimit && _speedY > speedMedianLimit)
             {
                 SoundManager.PlayAudio(impactWaterSubtleSoundEvent, Mathf.Min(1, (speedSubtleLimit - _speedY)/(speedSubtleLimit - speedMedianLimit)));
+                //vfx
+                GameObject.Instantiate(waterSplashPrefab_S,
+                    new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                    Quaternion.identity);
             }
             else if (_speedY <= speedMedianLimit)
             {
                 SoundManager.PlayAudio(impactWaterMedianSoundEvent, Mathf.Min(1, (speedMedianLimit - _speedY) + 0.5f));
+                
+                if (speedMedianLimit - _speedY > 0.5f)
+                {
+                    //vfx
+                    GameObject.Instantiate(waterSplashPrefab_L,
+                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                        Quaternion.identity);
+                }
+                else
+                {
+                    //vfx
+                    GameObject.Instantiate(waterSplashPrefab_M,
+                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                        Quaternion.identity);
+                }
             }
         }
     }
@@ -51,6 +76,10 @@ public class WaterTrigger : MonoBehaviour
             if (_speedY >= speedOutLimit)
             {
                 SoundManager.PlayAudio(impactWaterOutSoundEvent, Mathf.Min(1, (_speedY - speedOutLimit) * 0.2f + 0.1f));
+                //vfx
+                GameObject.Instantiate(waterSplashPrefab_S,
+                    new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                    Quaternion.identity);
             }
         }
     }
