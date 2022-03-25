@@ -19,7 +19,7 @@ MonoBehaviour:
   isRandomVolume: 1
   isRandomPitch: 1
   randomVolumeRange: {x: 1, y: 1}
-  randomPitchRange: {x: 0.5, y: 1}
+  randomPitchRange: {x: 1, y: 1}
   randomPlayType: 1
   soundRandomProp:
     isRandomVolume: 1
