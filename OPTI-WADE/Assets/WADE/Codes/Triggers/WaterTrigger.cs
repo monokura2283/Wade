@@ -65,6 +65,39 @@ public class WaterTrigger : MonoBehaviour
                 }
             }
         }
+        else if (other.GetComponent<ItemFragments>() != null)
+        {
+            var _speedY = other.GetComponent<Rigidbody>().velocity.y;
+            //into water
+            if(_speedY <= speedSubtleLimit && _speedY > speedMedianLimit)
+            {
+                SoundManager.PlayAudio(impactWaterSubtleSoundEvent, Mathf.Min(1, (speedSubtleLimit - _speedY)/(speedSubtleLimit - speedMedianLimit)));
+                //vfx
+                GameObject.Instantiate(waterSplashPrefab_S,
+                    new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                    Quaternion.identity);
+            }
+            else if (_speedY <= speedMedianLimit)
+            {
+                SoundManager.PlayAudio(impactWaterMedianSoundEvent, Mathf.Min(1, (speedMedianLimit - _speedY) + 0.5f));
+                
+                if (speedMedianLimit - _speedY > 0.5f)
+                {
+                    //vfx
+                    GameObject.Instantiate(waterSplashPrefab_L,
+                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                        Quaternion.identity);
+                }
+                else
+                {
+                    //vfx
+                    GameObject.Instantiate(waterSplashPrefab_M,
+                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                        Quaternion.identity);
+                }
+            }
+        }
+        
     }
 
     private void OnTriggerExit(Collider other)

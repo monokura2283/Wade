@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3664578587784295133}
   - component: {fileID: 6019731796777227830}
   - component: {fileID: 400792425194124001}
+  - component: {fileID: 8913864844014940052}
   m_Layer: 0
   m_Name: shard5
   m_TagString: Untagged
@@ -113,6 +114,18 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5673084798034043110, guid: 8207883137a29584ab7c9e0b16e039d7, type: 3}
+--- !u!114 &8913864844014940052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576826997676904116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1507720489423600575
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,6 +139,7 @@ GameObject:
   - component: {fileID: 8320773693355632596}
   - component: {fileID: 2443984264426754293}
   - component: {fileID: 3802504458586980143}
+  - component: {fileID: 6950657106682917743}
   m_Layer: 0
   m_Name: shard2
   m_TagString: Untagged
@@ -226,6 +240,18 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 697903988925253736, guid: 8207883137a29584ab7c9e0b16e039d7, type: 3}
+--- !u!114 &6950657106682917743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1507720489423600575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3766737507672091183
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,6 +265,7 @@ GameObject:
   - component: {fileID: 4641812449114679479}
   - component: {fileID: 8520243305372343977}
   - component: {fileID: 8135204616387971404}
+  - component: {fileID: 2053938390067686561}
   m_Layer: 0
   m_Name: shard4
   m_TagString: Untagged
@@ -339,6 +366,18 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1160288528575290666, guid: 8207883137a29584ab7c9e0b16e039d7, type: 3}
+--- !u!114 &2053938390067686561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3766737507672091183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5483151687214233992
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,6 +391,7 @@ GameObject:
   - component: {fileID: 8400306777627904981}
   - component: {fileID: 104663917549411569}
   - component: {fileID: 3204881519524206771}
+  - component: {fileID: 6106152334345835507}
   m_Layer: 0
   m_Name: shard1
   m_TagString: Untagged
@@ -452,6 +492,18 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -4122916103799640655, guid: 8207883137a29584ab7c9e0b16e039d7, type: 3}
+--- !u!114 &6106152334345835507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5483151687214233992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6777555037558556561
 GameObject:
   m_ObjectHideFlags: 0
@@ -465,6 +517,7 @@ GameObject:
   - component: {fileID: 4175614364531789975}
   - component: {fileID: 7912317018370476019}
   - component: {fileID: 4976249593173247862}
+  - component: {fileID: 5236033011752318501}
   m_Layer: 0
   m_Name: shard3
   m_TagString: Untagged
@@ -565,6 +618,18 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6017172911788317743, guid: 8207883137a29584ab7c9e0b16e039d7, type: 3}
+--- !u!114 &5236033011752318501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6777555037558556561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8144967296097833943
 GameObject:
   m_ObjectHideFlags: 0

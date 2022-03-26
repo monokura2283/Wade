@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 using WADE.Codes.Character;
+using WADE.Codes.SoundSystem;
+using DG.Tweening;
 
 namespace WADE.Codes.ItemsCtrl.Accept
 {
@@ -16,6 +18,11 @@ namespace WADE.Codes.ItemsCtrl.Accept
         #region attached component
         [SerializeField] private Transform pushBackPositionMark;
         [SerializeField] private ParticleSystem absorbParticles;
+        #endregion
+        
+        #region sfx
+
+        [SerializeField] private SoundEventAsset holdingSoundEvent;
         #endregion
         
         [SerializeField]private float distortionOri = 0f;
@@ -59,6 +66,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 _meshRenderer.material.SetFloat("_Distortion", distortionOri);
                 _meshRenderer.material.SetFloat("_Dithering", 0f);
                 _meshRenderer.material.SetFloat("_FadeToWhite", 0f);
+                _meshRenderer.material.SetFloat("_HeartBeatDistortion", 0.01f);
             }
 
             if (isShaking)
@@ -70,14 +78,20 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 _meshRenderer.material.SetFloat("_Distortion", calculatedDistortion);
                 _meshRenderer.material.SetFloat("_Dithering", calculatedDithering);
                 _meshRenderer.material.SetFloat("_FadeToWhite", calculatedFadeToWhite);
+                _meshRenderer.material.SetFloat("_HeartBeatDistortion", 0.06f);
             }
         }
 
+        private bool absorbing_thisframe = false;
+        private bool absrobing_lastframe = false;
+        int _holdingSoundIndex;
         private void UpdateAbsorbStatus()
         {
             if (isShaking && isHolding)
             {
+                absorbing_thisframe = true;
                 timeCount += Time.deltaTime;
+                
 
                 //effect
                 var absorbParticlesEmissionModule = absorbParticles.emission;
@@ -91,6 +105,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
             }
             else
             {
+                absorbing_thisframe = false;
                 //effect
                 var absorbParticlesEmissionModule = absorbParticles.emission;
                 absorbParticlesEmissionModule.enabled = false;
@@ -101,8 +116,20 @@ namespace WADE.Codes.ItemsCtrl.Accept
                     timeCount = Mathf.Clamp(timeCount, 0, timeCount);
                 }
             }
+
+            if (!absrobing_lastframe && absorbing_thisframe)
+            {
+                _holdingSoundIndex = SoundManager.PlayAudio(holdingSoundEvent);
+            }
+            else if (absrobing_lastframe && !absorbing_thisframe)
+            {
+                SoundManager.GetSoundSource(holdingSoundEvent, _holdingSoundIndex).AudioSource.DOFade(0, 2f);
+            }
+            absrobing_lastframe = absorbing_thisframe;
         }
 
+
+        
         /// <summary>
         ///  call by base item ctrl 
         /// </summary>
@@ -137,6 +164,8 @@ namespace WADE.Codes.ItemsCtrl.Accept
             //effect
             var absorbParticlesEmissionModule = absorbParticles.emission;
             absorbParticlesEmissionModule.enabled = false;
+            //sfx
+            SoundManager.GetSoundSource(holdingSoundEvent, _holdingSoundIndex).AudioSource.DOFade(0, 2f);
         }
 
         // Update is called once per frame

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
 using WADE.Codes.SoundSystem;
@@ -30,9 +31,11 @@ public class TestSoundEvent : MonoBehaviour
         
         if (Input.GetKeyDown(KeyCode.P))
         {
-            {
-                SoundManager.GetSoundSource(asset, _audioId).Play(1);
-            }    
+            _audioId =  SoundManager.PlayAudio(asset,transform);  
+        }
+        if (Input.GetKeyUp(KeyCode.P))
+        {
+            SoundManager.GetSoundSource(asset, _audioId).AudioSource.DOFade(0, 2f);
         }
         
         

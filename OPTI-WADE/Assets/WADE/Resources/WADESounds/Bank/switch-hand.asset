@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daf4d6a66aa24500a82aaa7110c5f728, type: 3}
   m_Name: switch-hand
   m_EditorClassIdentifier: 
-  fileName: throw-stairs
+  fileName: switch-hand
   clipList:
-  - {fileID: 8300000, guid: e524a71114ae78a48ac0b3d6cac38426, type: 3}
+  - {fileID: 8300000, guid: 32f769fe9482fc54ca09059e5dba12a2, type: 3}
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 1
   isRandomPitch: 1

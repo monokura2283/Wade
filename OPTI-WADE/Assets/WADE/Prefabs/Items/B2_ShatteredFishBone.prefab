@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8420396793433646779}
   - component: {fileID: 5294422106956423526}
   - component: {fileID: 5294422106956423545}
+  - component: {fileID: 5590544089920550502}
   m_Layer: 0
   m_Name: shard4
   m_TagString: Untagged
@@ -113,6 +114,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5590544089920550502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69355404121564195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &590232773978314215
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,6 +139,7 @@ GameObject:
   - component: {fileID: 5357244114129748407}
   - component: {fileID: 5294422106956423546}
   - component: {fileID: 5294422106956423549}
+  - component: {fileID: 7215845109288809089}
   m_Layer: 0
   m_Name: shard6
   m_TagString: Untagged
@@ -226,6 +240,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &7215845109288809089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590232773978314215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1235880389609832081
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,6 +265,7 @@ GameObject:
   - component: {fileID: 1259053020216121945}
   - component: {fileID: 5294422106956423548}
   - component: {fileID: 5294422106956423551}
+  - component: {fileID: 952729725617103555}
   m_Layer: 0
   m_Name: shard7
   m_TagString: Untagged
@@ -339,6 +366,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &952729725617103555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235880389609832081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2331802878239307187
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,6 +391,7 @@ GameObject:
   - component: {fileID: 5172689869484632536}
   - component: {fileID: 5294422106956423522}
   - component: {fileID: 5294422106956423525}
+  - component: {fileID: 903915421951014424}
   m_Layer: 0
   m_Name: shard2
   m_TagString: Untagged
@@ -452,6 +492,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &903915421951014424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2331802878239307187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2373205166240890998
 GameObject:
   m_ObjectHideFlags: 0
@@ -465,6 +517,7 @@ GameObject:
   - component: {fileID: 2833930689328300690}
   - component: {fileID: 5294422106956423550}
   - component: {fileID: 5294422106956423537}
+  - component: {fileID: 4945688038088662334}
   m_Layer: 0
   m_Name: shard8
   m_TagString: Untagged
@@ -565,6 +618,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &4945688038088662334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2373205166240890998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4373286094006321336
 GameObject:
   m_ObjectHideFlags: 0
@@ -578,6 +643,7 @@ GameObject:
   - component: {fileID: 462594633745480913}
   - component: {fileID: 5294422106956423544}
   - component: {fileID: 5294422106956423547}
+  - component: {fileID: 5242484556011325989}
   m_Layer: 0
   m_Name: shard5
   m_TagString: Untagged
@@ -678,6 +744,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5242484556011325989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4373286094006321336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5024039210308459995
 GameObject:
   m_ObjectHideFlags: 0
@@ -745,6 +823,7 @@ GameObject:
   - component: {fileID: 955474183572922011}
   - component: {fileID: 5294422106956423524}
   - component: {fileID: 5294422106956423527}
+  - component: {fileID: 7237018199850140162}
   m_Layer: 0
   m_Name: shard3
   m_TagString: Untagged
@@ -845,6 +924,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &7237018199850140162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7691853446253791645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8694292511595231108
 GameObject:
   m_ObjectHideFlags: 0
@@ -858,6 +949,7 @@ GameObject:
   - component: {fileID: 4621721333797307865}
   - component: {fileID: 5294422106956423520}
   - component: {fileID: 5294422106956423523}
+  - component: {fileID: 8823628516852617587}
   m_Layer: 0
   m_Name: shard1
   m_TagString: Untagged
@@ -958,3 +1050,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8823628516852617587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8694292511595231108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779e20631bc5e324d9304498039e9e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
