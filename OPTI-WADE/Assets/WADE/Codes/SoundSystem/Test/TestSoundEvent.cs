@@ -10,6 +10,8 @@ public class TestSoundEvent : MonoBehaviour
     ///  asset 指定 audio files
     /// </summary>
     public SoundEventAsset asset;
+
+    private int _audioId;
     // Update is called once per frame
     void Update()
     {
@@ -23,14 +25,24 @@ public class TestSoundEvent : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.A))
         {
             //直接传入soundAsset，自定义transform
-            SoundManager.PlayAudio(asset,1f,transform);
+            _audioId =  SoundManager.PlayAudio(asset,transform);
         }  
+        
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            {
+                SoundManager.GetSoundSource(asset, _audioId).Play(1);
+            }    
+        }
+        
+        
         if (Input.GetKeyDown(KeyCode.W))
         {
             //直接传入soundAsset，自定义transform
             SoundManager.PlayAudio(asset,0.5f,transform);
         }
-        
+
+       
         
         //从sound bank 播放, 
         if (Input.GetKeyDown(KeyCode.S))

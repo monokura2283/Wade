@@ -377,7 +377,8 @@ namespace WADE.Codes.SoundSystem
             if (AudioSource == null)
             {
                 CreateAudioSource();
-            } 
+            }
+
             AudioSource.Play();
             IsPlaying = true;
             fadeInterpolater = 0f;
@@ -410,6 +411,57 @@ namespace WADE.Codes.SoundSystem
             AudioSource.minDistance = Min3DDistance;
             AudioSource.outputAudioMixerGroup = MixerGroup;
         }
+
         
+          public void Update()
+        {
+            if (AudioSource == null)
+            {
+                return;
+            }
+
+            Activated = true;
+
+            // // Increase/decrease volume to reach the current target
+            // if (Volume != targetVolume)
+            // {
+            //     float fadeValue;
+            //     fadeInterpolater += Time.unscaledDeltaTime;
+            //     if (Volume > targetVolume)
+            //     {
+            //         fadeValue = tempFadeSeconds != -1 ? tempFadeSeconds : FadeOutSeconds;
+            //     }
+            //     else
+            //     {
+            //         fadeValue = tempFadeSeconds != -1 ? tempFadeSeconds : FadeInSeconds;
+            //     }
+            //
+            //     Volume = Mathf.Lerp(onFadeStartVolume, targetVolume, fadeInterpolater / fadeValue);
+            // }
+            // else if (tempFadeSeconds != -1)
+            // {
+            //     tempFadeSeconds = -1;
+            // }
+
+            // todo volume set
+          
+
+            // Completely stop audio if it finished the process of stopping
+            if (Volume == 0f && Stopping)
+            {
+                AudioSource.Stop();
+                Stopping = false;
+                IsPlaying = false;
+                Paused = false;
+            }
+
+            // Update playing status
+            if (AudioSource.isPlaying != IsPlaying && Application.isFocused)
+            {
+                IsPlaying = AudioSource.isPlaying;
+            }
+        }
+        
+    
     }
 }

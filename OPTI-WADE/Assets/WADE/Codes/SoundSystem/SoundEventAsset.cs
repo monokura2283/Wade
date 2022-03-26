@@ -11,6 +11,7 @@ namespace WADE.Codes.SoundSystem
     [CreateAssetMenu(fileName = "SoundEvent", menuName = "ScriptableObjects/SoundAsset", order = 1)]
     public class SoundEventAsset:ScriptableObject
     {
+        public static int soundID;
         public string fileName;
         public  List<AudioClip> clipList;
         public AudioMixerGroup mixerGroup;
@@ -32,9 +33,13 @@ namespace WADE.Codes.SoundSystem
         [Header("自动初始值")]
         public SoundSource _soundSource;
 
+        private Dictionary<int, SoundSource> _soundSources = new Dictionary<int, SoundSource>();
+
         #region API
 
-        public void Play()
+        #region play
+
+          public void Play()
         {
             Play(null);
         }
@@ -154,11 +159,40 @@ namespace WADE.Codes.SoundSystem
             _soundSource.MixerGroup = mixerGroup;         
             _soundSource.Play();
         }
-  
+
+        #endregion
+
+        #region Create
+
+        public int CreateSoundSource(bool loop, bool persist, float volume, float fadeInValue,
+            float fadeOutValue, Transform sourceTransform)
+        {
+            _soundSource = new SoundSource(loop, persist, volume, fadeInValue, fadeOutValue, sourceTransform);
+            _soundSources[_soundSource.AudioID] = _soundSource;
+            return _soundSource.AudioID;
+        }
+        
+
+        #endregion
+
+        #region Get
+
+        public SoundSource GetSource(int audioID)
+        {
+            if (_soundSources.ContainsKey(audioID))
+            {
+                return _soundSources[audioID];
+            }
+
+            return null;
+        }
+
+        #endregion
         #endregion
 
         #region Helper
 
+        
         private void PrepSoundSource()
         {
             if (clipList == null || clipList.Count <= 0)
@@ -187,16 +221,12 @@ namespace WADE.Codes.SoundSystem
         }
         #endregion
           
- 
-
         #region Mono
         private void OnValidate()
         {
             fileName = name;
         }
-        #endregion          
-      
-
+        #endregion
     }
     
     

@@ -12,35 +12,42 @@ namespace WADE.Codes.SoundSystem
     {
         [Header("Resources下 soundbank文件夹")] [SerializeField]
         private static string soundBankResourceFolder = "WADESounds/Bank";
-        private Dictionary<string, SoundEventAsset> _soundEventAssetsDictionary = null;
+
+        public static Dictionary<int, SoundSource> _audioDict = new Dictionary<int, SoundSource>();
+        private static Dictionary<int, SoundSource> audioPool = new Dictionary<int, SoundSource>();
 
         #region Mono
-        private void Start()
+
+        private void Update()
         {
+            UpdateAllAudio(_audioDict);
         }
+
         #endregion
 
         #region Play Function
-        public static void PlayAudio(SoundEventAsset soundAsset, Transform sourceTransform = null)
+        public static int PlayAudio(SoundEventAsset soundAsset, Transform sourceTransform = null)
         { 
-            PlayAudio(soundAsset,-1f,sourceTransform);
+            return PlayAudio(soundAsset,-1f,sourceTransform);
         }
-        public static void PlayAudio(SoundEventAsset soundAsset, float volume, Transform sourceTransform = null)
+        public static int PlayAudio(SoundEventAsset soundAsset, float volume, Transform sourceTransform = null)
         {
-            PlayAudio(soundAsset,sourceTransform,volume, -1, false, false, 0f, 0f, -1f);
+            return PlayAudio(soundAsset,sourceTransform,volume, -1, false, false, 0f, 0f, -1f);
         }  
-        public static void PlayAudioWithFixedPitch(SoundEventAsset soundAsset, float fixedPitch, Transform sourceTransform = null)
+        public static int PlayAudioWithFixedPitch(SoundEventAsset soundAsset, float fixedPitch, Transform sourceTransform = null)
         {
-            PlayAudio(soundAsset,sourceTransform,-1,fixedPitch, false, false, 0f, 0f, -1f);
+            return  PlayAudio(soundAsset,sourceTransform,-1,fixedPitch, false, false, 0f, 0f, -1f);
         } 
-        public static void PlayAudio(SoundEventAsset soundAsset, float volume, float pitch, bool loop, Transform sourceTransform = null)
+        public static int PlayAudio(SoundEventAsset soundAsset, float volume, float pitch, bool loop, Transform sourceTransform = null)
         {
-            PlayAudio(soundAsset,sourceTransform,volume, pitch, loop, false, 0f, 0f, -1f);
+            return  PlayAudio(soundAsset,sourceTransform,volume, pitch, loop, false, 0f, 0f, -1f);
         } 
         
-        public static void PlayAudio(SoundEventAsset soundAsset,  Transform sourceTransform, float volume, float pitch, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
+        public static int PlayAudio(SoundEventAsset soundAsset,  Transform sourceTransform, float volume, float pitch, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
         {
-            PrepareSoundAudio(soundAsset,sourceTransform,volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds);
+            int audioID = PrepareSoundAudio(soundAsset,sourceTransform,volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds);
+         
+            
             if (volume >= 0 && pitch >= 0)
             {
                 soundAsset.Play(volume, pitch);
@@ -55,6 +62,10 @@ namespace WADE.Codes.SoundSystem
             {
                 soundAsset.Play();
             }
+
+            _audioDict[audioID] = soundAsset.GetSource(audioID);;
+            
+            return audioID;
         }
 
 
@@ -135,6 +146,9 @@ namespace WADE.Codes.SoundSystem
         //     }
         // }
         #endregion
+
+        #region SoundEvents
+
         public void AddSoundEvents(string soundEventName)
         {
            
@@ -145,17 +159,94 @@ namespace WADE.Codes.SoundSystem
             
         }
 
+        #endregion
+
+        #region GetAudio
+
+        public static SoundSource GetSoundSource(SoundEventAsset soundEventAsset,int audioId)
+        {
+            return soundEventAsset.GetSource(audioId);
+        }
+        
+        // private static SoundEventAsset GetAudio( bool usePool, int audioID)
+        // {
+        //     if (_audioDict.ContainsKey(audioID))
+        //     {
+        //         return _audioDict[audioID];
+        //     }
+        //
+        //     if (usePool && audioPool.ContainsKey(audioID))
+        //     {
+        //         return audioPool[audioID];
+        //     }
+        //
+        //     return null;
+        // }
+        //
+        
+        // private static SoundEventAsset GetAudio(bool usePool, SoundEventAsset soundEventAsset)
+        // {
+        //     var audioDict = _audioDict;
+        //     List<int> audioTypeKeys = new List<int>(audioDict.Keys);
+        //     List<int> poolKeys = new List<int>(audioPool.Keys);
+        //     List<int> keys = usePool ? audioTypeKeys.Concat(poolKeys).ToList() : audioTypeKeys;
+        //     foreach (int key in keys)
+        //     {
+        //         SoundEventAsset sAsset = null;
+        //         if (audioDict.ContainsKey(key))
+        //         {
+        //             sAsset = audioDict[key];
+        //         }
+        //         else if(audioPool.ContainsKey(key))
+        //         {
+        //             sAsset = audioPool[key];
+        //         }
+        //         if (sAsset == null)
+        //         {
+        //             return null;
+        //         }
+        //         
+        //         return sAsset;
+        //     }
+        //
+        //     return null;
+        // }
+        //
+        #endregion
+
         #region Prepare Sound Asset 
 
       
-        private static void PrepareSoundAudio(SoundEventAsset soundEventAsset,Transform sourceTransform, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
+        private static int PrepareSoundAudio(SoundEventAsset soundEventAsset,Transform sourceTransform, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
         {
-            {
-                soundEventAsset._soundSource = new SoundSource(loop, persist, volume, fadeInSeconds, fadeOutSeconds, sourceTransform);
-            }
+            return soundEventAsset.CreateSoundSource(loop, persist, volume, fadeInSeconds, fadeOutSeconds, sourceTransform);
         }
 
         #endregion
 
+        #region Update
+
+        private static void UpdateAllAudio(Dictionary<int, SoundSource> soundSources)
+        {
+            // Go through all audios and update them
+            List<int> keys = new List<int>(soundSources.Keys);
+            foreach (int key in keys)
+            {
+                var sAsset = soundSources[key];
+                sAsset.Update();
+
+                // Remove it if it is no longer active (playing)
+                if (!sAsset.IsPlaying && !sAsset.Paused)
+                {
+                    Destroy(sAsset.AudioSource);
+                    // // Add it to the audio pool in case it needs to be referenced in the future
+                    // audioPool.Add(key, sAsset);
+                    // sAsset.Pooled = true;
+                    // _audioDict.Remove(key);
+                }
+            }
+        }
+
+        #endregion
     }
 }
