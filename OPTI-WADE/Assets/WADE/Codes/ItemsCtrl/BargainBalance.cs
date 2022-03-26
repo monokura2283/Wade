@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using WADE.Codes.SoundSystem;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -9,6 +10,8 @@ namespace WADE.Codes.ItemsCtrl
         private BargainHand leftHand;
         [SerializeField]
         private BargainHand rightHand;
+
+        [SerializeField] private SoundEventAsset switchHandSoundEvent;
 
         private float maxHeight;
         private float minHeight;
