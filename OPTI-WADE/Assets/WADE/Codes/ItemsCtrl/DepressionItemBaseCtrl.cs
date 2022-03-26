@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Events;
+using WADE.Codes.Character;
 using WADE.Codes.Helpers;
 
 namespace WADE.Codes.ItemsCtrl
@@ -15,8 +17,10 @@ namespace WADE.Codes.ItemsCtrl
         private Rigidbody _rigidbody;
         private Collider _collider;
         [SerializeField] private GameObject bubbleExplosionParticle; 
-        [SerializeField] private GameObject bubbleBody; 
+        [SerializeField] private GameObject bubbleBody;
 
+        public UnityEvent<Vector3> OnScaleFinished = new UnityEvent<Vector3>();
+        
         private float size = 1;
         private Vector3 originalScale;
         private void Start()
@@ -25,6 +29,7 @@ namespace WADE.Codes.ItemsCtrl
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<Collider>();
             _collider.isTrigger = true;
+            _rigidbody.isKinematic = true;
         }
 
         public void WakeUp(float scaleSize)
@@ -32,14 +37,20 @@ namespace WADE.Codes.ItemsCtrl
             Debug.Log($"[depression item scale {scaleSize}]");
             originalScale = Vector3.one * scaleSize;
             gameObject.SetActive(true);
-            transform.DOScale(originalScale, 1);
+            transform.DOScale(originalScale, 1).OnComplete(IdleReady);
         }
 
         private void FixedUpdate()
         {
-            
+           
         }
 
+
+        private void IdleReady()
+        {
+            _collider.isTrigger = false;
+        }
+        
         public void ToucheBubble()
         {
             if (size >= 1.4f)
@@ -47,19 +58,24 @@ namespace WADE.Codes.ItemsCtrl
                 size += 0.03f;
                 transform.DOScale(originalScale * size, 0.03f).OnComplete(() =>
                 {
-                    bubbleBody.SetActive(false);
+                  Destroy(gameObject);
                 });
                 var _ps = bubbleExplosionParticle.GetComponent<ParticleSystem>();
                 var _ps_shape = _ps.shape;
                 _ps_shape.radius = originalScale.x * size / 2f;
-                
                 bubbleExplosionParticle.gameObject.SetActive(true);
             }
             else
             {
                 size += 0.2f;
-                bubbleBody.transform.DOScale(originalScale * size, 0.5f).SetEase(Ease.OutBack);
+                transform.DOScale(originalScale * size, 0.5f).SetEase(Ease.OutBack);
+                OnScaleFinished.Invoke(transform.position);
             }
+        }
+
+        public void AddForce(Vector3 pos)
+        {
+            _rigidbody.AddForce(pos);
         }
       
 

@@ -47,8 +47,11 @@ namespace WADE.Codes.Character
         {
              lastPosition = transform.position;
         }
-        
-      
+
+        public void MakeFixed()
+        {
+            GetComponent<Rigidbody>().isKinematic = true;
+        }
 
         public void RaiseUp()
         {
