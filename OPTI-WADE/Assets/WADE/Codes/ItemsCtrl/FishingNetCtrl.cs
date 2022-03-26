@@ -7,7 +7,7 @@ using WADE.Codes.Character;
 public class FishingNetCtrl : MonoBehaviour
 {
     private bool trackCharacterX = false;
-
+    public float offsetX = 0;
     private bool trackCharacterY = false;
 
     private float yOffset = 0f;
@@ -40,7 +40,7 @@ public class FishingNetCtrl : MonoBehaviour
     {
         if (trackCharacterX)
         {
-            transform.DOMoveX(WADECharacterController.Instance.Mover.transform.position.x, 0.2f);
+            transform.DOMoveX(WADECharacterController.Instance.Mover.transform.position.x + offsetX, 0.2f);
         }
 
         if (trackCharacterY)
@@ -48,10 +48,6 @@ public class FishingNetCtrl : MonoBehaviour
             transform.DOMoveY(yOffset + WADECharacterController.Instance.Mover.transform.position.y, 0.01f);
         }
         
-        //test
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            GameObject.Find("Model-Ragdoll-SkeletonOrigin").transform.Find("QuickRigCharacter_Hips").Find("QuickRigCharacter_Spine").GetComponent<Rigidbody>().AddForce(new Vector3(-10f,0,0));
-        }
+
     }
 }
