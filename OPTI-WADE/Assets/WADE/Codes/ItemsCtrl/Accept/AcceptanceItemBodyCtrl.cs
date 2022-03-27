@@ -3,6 +3,7 @@ using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using DG.Tweening;
+using WADE.Codes.Gameplay;
 
 namespace WADE.Codes.ItemsCtrl.Accept
 {
@@ -29,9 +30,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
         [SerializeField]private float distortionAfter = 0.01f;
         [SerializeField]private float distortionEnd = 0.2f;
     
-        
-        
-        private bool isShaking = true;
+
         //todo: apply hold interaction 
         public bool isHolding = false;
         
@@ -61,25 +60,14 @@ namespace WADE.Codes.ItemsCtrl.Accept
 
         void UpdateShakingMaterial()
         {
-            if (!isShaking)
-            {
-                _meshRenderer.material.SetFloat("_Distortion", distortionOri);
-                _meshRenderer.material.SetFloat("_Dithering", 0f);
-                _meshRenderer.material.SetFloat("_FadeToWhite", 0f);
-                _meshRenderer.material.SetFloat("_HeartBeatDistortion", 0.01f);
-            }
-
-            if (isShaking)
-            {
-                var calculatedDistortion =
-                    timeCount / holdingTimeLimit * (distortionEnd - distortionAfter) + distortionAfter;
-                var calculatedDithering = timeCount / holdingTimeLimit;
-                var calculatedFadeToWhite = timeCount / holdingTimeLimit;
-                _meshRenderer.material.SetFloat("_Distortion", calculatedDistortion);
-                _meshRenderer.material.SetFloat("_Dithering", calculatedDithering);
-                _meshRenderer.material.SetFloat("_FadeToWhite", calculatedFadeToWhite);
-                _meshRenderer.material.SetFloat("_HeartBeatDistortion", 0.04f);
-            }
+            var calculatedDistortion =
+                timeCount / holdingTimeLimit * (distortionEnd - distortionAfter) + distortionAfter;
+            var calculatedDithering = timeCount / holdingTimeLimit;
+            var calculatedFadeToWhite = timeCount / holdingTimeLimit;
+            _meshRenderer.material.SetFloat("_Distortion", calculatedDistortion);
+            _meshRenderer.material.SetFloat("_Dithering", calculatedDithering);
+            _meshRenderer.material.SetFloat("_FadeToWhite", calculatedFadeToWhite);
+            _meshRenderer.material.SetFloat("_HeartBeatDistortion", 0.04f);
         }
 
         private bool absorbing_thisframe = false;
@@ -87,7 +75,10 @@ namespace WADE.Codes.ItemsCtrl.Accept
         int _holdingSoundIndex;
         private void UpdateAbsorbStatus()
         {
-            if (isShaking && isHolding)
+            
+            
+            
+            if (isHolding)
             {
                 absorbing_thisframe = true;
                 timeCount += Time.deltaTime;
@@ -96,6 +87,8 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 //effect
                 var absorbParticlesEmissionModule = absorbParticles.emission;
                 absorbParticlesEmissionModule.enabled = true;
+                
+                
 
                 if (timeCount >= holdingTimeLimit)
                 {
@@ -179,6 +172,11 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 Debug.Log("push back");
                 WADECharacterController.Instance.Mover.PushBack(pushBackPositionMark.position.x);
             }
+        }
+
+        public float GetTimerForAbsorbing()
+        {
+            return timeCount / holdingTimeLimit;
         }
 
         IEnumerator DelayToEnableCollision(float delay)

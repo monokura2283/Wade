@@ -96,6 +96,9 @@ namespace WADE.Codes.Gameplay
                 {
                     pressStatus = 1;
                     baseItemCtrl.StartHolding();
+                    //pp
+                    WADEGameMain.Instance._setting.GetComponent<AcceptanceLogicState>()
+                        .TweenBlackWhiteProcessingBloomIntensity(2f, 3f);
                 }
             }else if (Input.GetMouseButtonUp(0))
             {
@@ -107,6 +110,10 @@ namespace WADE.Codes.Gameplay
                 selectedObject = null;
                 baseItemCtrl = null;
                 _player.CanManualMove = true;
+                
+                //pp
+                WADEGameMain.Instance._setting.GetComponent<AcceptanceLogicState>()
+                    .TweenBlackWhiteProcessingBloomIntensity(0f, 0.6f);
             }
         }
     }
