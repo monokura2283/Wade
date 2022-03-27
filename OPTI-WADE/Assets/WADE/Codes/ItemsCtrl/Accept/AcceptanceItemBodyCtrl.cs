@@ -22,7 +22,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
         #endregion
         
         #region sfx
-
+        [SerializeField] private SoundEventAsset pushBackSoundEvent;
         [SerializeField] private SoundEventAsset holdingSoundEvent;
         #endregion
         
@@ -171,6 +171,8 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 StartCoroutine(DelayToEnableCollision(0.4f));
                 Debug.Log("push back");
                 WADECharacterController.Instance.Mover.PushBack(pushBackPositionMark.position.x);
+                //sfx
+                SoundManager.PlayAudio(pushBackSoundEvent);
             }
         }
 
