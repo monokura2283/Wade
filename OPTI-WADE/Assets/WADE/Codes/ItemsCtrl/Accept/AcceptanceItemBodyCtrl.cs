@@ -11,7 +11,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
         #region component
         private Rigidbody _rigidbody;
         private Collider _collider;
-        private WADECharacterController _player;
+        //private WADECharacterController _player;
         private MeshRenderer _meshRenderer;
         #endregion
 
@@ -31,7 +31,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
     
         
         
-        public bool isShaking = false;
+        private bool isShaking = true;
         //todo: apply hold interaction 
         public bool isHolding = false;
         
@@ -78,7 +78,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 _meshRenderer.material.SetFloat("_Distortion", calculatedDistortion);
                 _meshRenderer.material.SetFloat("_Dithering", calculatedDithering);
                 _meshRenderer.material.SetFloat("_FadeToWhite", calculatedFadeToWhite);
-                _meshRenderer.material.SetFloat("_HeartBeatDistortion", 0.06f);
+                _meshRenderer.material.SetFloat("_HeartBeatDistortion", 0.04f);
             }
         }
 
@@ -119,11 +119,11 @@ namespace WADE.Codes.ItemsCtrl.Accept
 
             if (!absrobing_lastframe && absorbing_thisframe)
             {
-                _holdingSoundIndex = SoundManager.PlayAudio(holdingSoundEvent);
+                _holdingSoundIndex = SoundManager.PlayAudio(holdingSoundEvent);//holding
             }
             else if (absrobing_lastframe && !absorbing_thisframe)
             {
-                SoundManager.GetSoundSource(holdingSoundEvent, _holdingSoundIndex).AudioSource.DOFade(0, 2f);
+                SoundManager.GetSoundSource(holdingSoundEvent, _holdingSoundIndex).AudioSource.DOFade(0, 1.5f);//cancel holding
             }
             absrobing_lastframe = absorbing_thisframe;
         }
@@ -147,7 +147,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
         }
         
 
-        public void StartShaking()
+/*        public void StartShaking()
         {
             isShaking = true;
         }
@@ -155,7 +155,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
         public void StopShaking()
         {
             isShaking = false;
-        }
+        }*/
 
         void Disappear()
         {
@@ -165,7 +165,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
             var absorbParticlesEmissionModule = absorbParticles.emission;
             absorbParticlesEmissionModule.enabled = false;
             //sfx
-            SoundManager.GetSoundSource(holdingSoundEvent, _holdingSoundIndex).AudioSource.DOFade(0, 2f);
+            SoundManager.GetSoundSource(holdingSoundEvent, _holdingSoundIndex).AudioSource.DOFade(0, 1.5f);//holding complete
         }
 
         // Update is called once per frame
@@ -177,7 +177,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 disableCollision = true;
                 StartCoroutine(DelayToEnableCollision(0.4f));
                 Debug.Log("push back");
-                _player.Mover.PushBack(pushBackPositionMark.position.x);
+                WADECharacterController.Instance.Mover.PushBack(pushBackPositionMark.position.x);
             }
         }
 

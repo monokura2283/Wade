@@ -87,7 +87,7 @@ Material:
     - _GlossMapScale: 0.84
     - _Glossiness: 0.5
     - _GlossyReflections: 1
-    - _HeartBeatDistortion: 0.069
+    - _HeartBeatDistortion: 0.04
     - _Metallic: 0
     - _Mode: 0
     - _NoiseScale: 10

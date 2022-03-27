@@ -19,7 +19,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
             if (other.gameObject.layer == 28)
             {
                 Debug.Log("shaking");
-                _acceptanceItemBodyCtrl.StartShaking();
+                //_acceptanceItemBodyCtrl.StartShaking();
             }
         }
     
@@ -28,7 +28,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
             if (other.gameObject.layer == 28)   
             {
                 Debug.Log("stop shaking");
-                _acceptanceItemBodyCtrl.StopShaking();
+                //_acceptanceItemBodyCtrl.StopShaking();
             }
         }
     }
