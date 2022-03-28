@@ -3,7 +3,7 @@
 namespace WADE.Codes.Boids
 {
     [CreateAssetMenu]
-    public  class BoidSettings 
+    public  class BoidSettings : ScriptableObject
     {
         // Settings
         public float minSpeed = 2;
