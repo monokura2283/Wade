@@ -22,6 +22,7 @@ namespace WADE.Codes.Character
 
         [SerializeField] private ParticleSystem characterWave;
         [SerializeField] private AudioSource walkingSoundAudioSource;
+        private AttachedJointGroup attachedJointGroup;
         
         /// <summary>
         ///  whether can move
@@ -39,6 +40,8 @@ namespace WADE.Codes.Character
             _wadeCharacterController = WADECharacterController.Instance;
             _wadeCharacterController.Mover = this;
             _swipeMoveInput = GetComponent<SwipeMoveInput>();
+
+            attachedJointGroup = GetComponent<AttachedJointGroup>();
 
             // bind move event
             //_swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
@@ -132,6 +135,7 @@ namespace WADE.Codes.Character
                 UpdateWalingStatus(true, 0f);
                 moveLeft = false;
             }
+
         }
     
         /// <summary>
@@ -152,6 +156,23 @@ namespace WADE.Codes.Character
         {
             UpdateWalingStatus(false, 0);
             transform.DOMoveX(backPosX, 1f, false).SetEase(Ease.OutElastic);
+        }
+
+        public void StopMove()
+        {
+            //todo: 这个好像不对
+            UpdateWalingStatus(false, 0);
+            _wadeCharacterController.CanManualMove = false;
+            CanManualMove = false;
+            _walkingStatus = WalkingStatus.BLOCKED;
+        }
+
+        public void ResumeMove()
+        {
+            //todo: 这个好像不对
+            _wadeCharacterController.CanManualMove = true;
+            CanManualMove = true;
+            _walkingStatus = WalkingStatus.SWIPE_CONTROL;
         }
 
         
@@ -223,6 +244,8 @@ namespace WADE.Codes.Character
     
     public enum WalkingStatus
     {
-        SWIPE_CONTROL,FIXED_WALKING
+        SWIPE_CONTROL,
+        FIXED_WALKING,
+        BLOCKED,
     }
 }
