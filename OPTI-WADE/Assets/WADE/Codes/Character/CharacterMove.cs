@@ -27,6 +27,7 @@ namespace WADE.Codes.Character
         /// <summary>
         ///  whether can move
         /// </summary>
+        
         public bool CanManualMove
         {
             get;
@@ -44,7 +45,7 @@ namespace WADE.Codes.Character
             attachedJointGroup = GetComponent<AttachedJointGroup>();
 
             // bind move event
-            //_swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
+            _swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
             _swipeMoveInput.SwipeRightEvent.AddListener(MoveRight);
         }
 
@@ -53,6 +54,7 @@ namespace WADE.Codes.Character
             CharacterMovement();
             CharacterStatusAnimation();
             MoveSwipeValidate();
+            print(CanManualMove);
         }
 
         private void CharacterStatusAnimation()
@@ -160,17 +162,17 @@ namespace WADE.Codes.Character
 
         public void StopMove()
         {
-            //todo: 这个好像不对
+            //todo: 这个好像不对  CanManualMove在拖拽物体之后自动变回了true
             UpdateWalingStatus(false, 0);
-            _wadeCharacterController.CanManualMove = false;
+            //_wadeCharacterController.CanManualMove = false;
             CanManualMove = false;
             _walkingStatus = WalkingStatus.BLOCKED;
         }
 
         public void ResumeMove()
         {
-            //todo: 这个好像不对
-            _wadeCharacterController.CanManualMove = true;
+            //todo: 这个好像不对 CanManualMove在拖拽物体之后自动变回了true
+            //_wadeCharacterController.CanManualMove = true;
             CanManualMove = true;
             _walkingStatus = WalkingStatus.SWIPE_CONTROL;
         }
@@ -224,8 +226,10 @@ namespace WADE.Codes.Character
         {
             if(CanManualMove && validSwipe)
             {
-                transform.localEulerAngles = new Vector3(0, 90, -180);
-                UpdateWalingStatus(true, 0);
+                //transform.localEulerAngles = new Vector3(0, 90, -180);
+                //UpdateWalingStatus(true, 0);
+                attachedJointGroup.DoJointPinAnimation_MoveBackwardFailed();
+                UpdateWalingStatus(false, 0);
             }
         }
         
