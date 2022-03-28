@@ -901,11 +901,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3937660575382663361, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -28.61
+      value: -41.05
       objectReference: {fileID: 0}
     - target: {fileID: 3937660575382663361, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 0.38
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0d71a46bfa59c044be69ffa47cadf95, type: 3}
