@@ -18,7 +18,7 @@ namespace WADE.Codes.Character
         [FormerlySerializedAs("timeCounter")] [SerializeField] private float _timeCounter = 0;
         [SerializeField] private float movePeriod = 1;
 
-        [SerializeField] private WalkingStatus _walkingStatus = WalkingStatus.SWIPE_CONTROL;
+        [FormerlySerializedAs("_walkingStatus")] [SerializeField] private WalkingAnimationStatus walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
 
         [SerializeField] private ParticleSystem characterWave;
         [SerializeField] private AudioSource walkingSoundAudioSource;
@@ -34,18 +34,18 @@ namespace WADE.Codes.Character
             set;
         }
         
+        
         public bool validSwipe = false;
         private void Start()
         {
             // register 
             _wadeCharacterController = WADECharacterController.Instance;
             _wadeCharacterController.Mover = this;
-            _swipeMoveInput = GetComponent<SwipeMoveInput>();
-
+            _swipeMoveInput = WADEGameMain.Instance.GetComponent<SwipeMoveInput>();
             attachedJointGroup = GetComponent<AttachedJointGroup>();
 
             // bind move event
-            _swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
+            // _swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
             _swipeMoveInput.SwipeRightEvent.AddListener(MoveRight);
         }
 
@@ -54,12 +54,11 @@ namespace WADE.Codes.Character
             CharacterMovement();
             CharacterStatusAnimation();
             MoveSwipeValidate();
-            print(CanManualMove);
         }
 
         private void CharacterStatusAnimation()
         {
-            if (_walkingStatus == WalkingStatus.FIXED_WALKING)
+            if (walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING)
             {
                 _animator.SetBool("Walk", true);
             }
@@ -90,7 +89,7 @@ namespace WADE.Codes.Character
         /// </summary>
         private void CharacterMovement()
         {
-            if (_walkingStatus != WalkingStatus.FIXED_WALKING)
+            if (walkingAnimationStatus != WalkingAnimationStatus.FIXED_WALKING)
             {
                 _animator.SetBool("Walk", _isWalking);
                 if (_isWalking)
@@ -110,7 +109,6 @@ namespace WADE.Codes.Character
         /// </summary>
         private void MoveSwipeValidate()
         {
-            
             if (Input.GetMouseButtonDown(0))
             {
                 var selected =  DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
@@ -160,21 +158,14 @@ namespace WADE.Codes.Character
             transform.DOMoveX(backPosX, 1f, false).SetEase(Ease.OutElastic);
         }
 
-        public void StopMove()
+        public void DisableMovement()
         {
-            //todo: 这个好像不对  CanManualMove在拖拽物体之后自动变回了true
-            UpdateWalingStatus(false, 0);
-            //_wadeCharacterController.CanManualMove = false;
-            CanManualMove = false;
-            _walkingStatus = WalkingStatus.BLOCKED;
+            _swipeMoveInput.SwipeRightEvent.RemoveListener(MoveRight);
         }
 
-        public void ResumeMove()
+        public void EnableMovement()
         {
-            //todo: 这个好像不对 CanManualMove在拖拽物体之后自动变回了true
-            //_wadeCharacterController.CanManualMove = true;
-            CanManualMove = true;
-            _walkingStatus = WalkingStatus.SWIPE_CONTROL;
+            _swipeMoveInput.SwipeRightEvent.RemoveListener(MoveRight);
         }
 
         
@@ -191,13 +182,13 @@ namespace WADE.Codes.Character
                 .OnComplete(() => 
                 {
                     _wadeCharacterController.CanManualMove = true;
-                    _walkingStatus = WalkingStatus.SWIPE_CONTROL;
+                    walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                     UpdateWalingStatus(false, 0);
                 }).OnStart(() =>
                 {
                     _wadeCharacterController.CanManualMove = false;
                     UpdateWalingStatus(true, 0);
-                    _walkingStatus = WalkingStatus.FIXED_WALKING;
+                    walkingAnimationStatus = WalkingAnimationStatus.FIXED_WALKING;
                 });
         }
         
@@ -209,17 +200,17 @@ namespace WADE.Codes.Character
                 .OnComplete(() => 
                 {
                     _wadeCharacterController.CanManualMove = true;
-                    _walkingStatus = WalkingStatus.SWIPE_CONTROL;
+                    walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                     UpdateWalingStatus(false, 0);
                 }).OnStart(() =>
                 {
                     _wadeCharacterController.CanManualMove = false;
                     UpdateWalingStatus(true, 0);
-                    _walkingStatus = WalkingStatus.FIXED_WALKING;
+                    walkingAnimationStatus = WalkingAnimationStatus.FIXED_WALKING;
                 });
         }
 
-        #region moved
+        #region movement
         
         // left =  ( world.x < 0)
         void MoveLeft()
@@ -246,10 +237,9 @@ namespace WADE.Codes.Character
     }
     
     
-    public enum WalkingStatus
+    public enum WalkingAnimationStatus
     {
         SWIPE_CONTROL,
         FIXED_WALKING,
-        BLOCKED,
     }
 }

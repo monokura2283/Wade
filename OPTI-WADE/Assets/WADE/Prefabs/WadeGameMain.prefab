@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4111443255015936810}
   - component: {fileID: 321546202}
   - component: {fileID: 527296722173571735}
+  - component: {fileID: 4111443254555794935}
   m_Layer: 0
   m_Name: WadeGameMain
   m_TagString: Untagged
@@ -84,3 +85,22 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   index: 0
+--- !u!114 &4111443254555794935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4111443255015936808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf35d7b83d0732541bcd46a8141e5591, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadzoneRange: 125
+  SwipeLeftEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  SwipeRightEvent:
+    m_PersistentCalls:
+      m_Calls: []

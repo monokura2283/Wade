@@ -9,7 +9,7 @@ namespace WADE.Codes.ItemsCtrl
 {
     public class DepressionSpawner:MonoBehaviourSingleton<DepressionSpawner>
     {
-
+        [SerializeField]private bool drawGizmos { get; set; }
         [SerializeField]private GameObject lineRenderer;
         [Header("包围线 - 连接点生成小球")] [SerializeField] private List<Transform> _boundList = new List<Transform>();
 
@@ -112,30 +112,36 @@ namespace WADE.Codes.ItemsCtrl
         
         private void OnDrawGizmos()
         {
-            Gizmos.color = Color.red;
-            for (int i = 0; i < _boundList.Count - 1; i++)
+            if (drawGizmos)
             {
-                Gizmos.DrawLine(_boundList[i].position, _boundList[i + 1].position);
-            }
+                Gizmos.color = Color.red;
+                for (int i = 0; i < _boundList.Count - 1; i++)
+                {
+                    Gizmos.DrawLine(_boundList[i].position, _boundList[i + 1].position);
+                }
             
             
-            if (lineRenderer == null)
-            {
-                lineRenderer = new GameObject("line renderer");
-            }
+                if (lineRenderer == null)
+                {
+                    lineRenderer = new GameObject("line renderer");
+                }
 
-            if (lineRenderer.GetComponent<LineRenderer>() == null)
-            {
-                lineRenderer.AddComponent<LineRenderer>();
-            }
+                if (lineRenderer.GetComponent<LineRenderer>() == null)
+                {
+                    lineRenderer.AddComponent<LineRenderer>();
+                }
 
-            var lr = lineRenderer.GetComponent<LineRenderer>();
-            var positions = _boundList.ConvertAll(a => a.transform.position);
-            lr.startWidth = 0.014f;
-            lr.endWidth = 0.014f;
-            lr.positionCount = positions.Count;
-            lr.SetPositions(positions.ToArray());
+                var lr = lineRenderer.GetComponent<LineRenderer>();
+                var positions = _boundList.ConvertAll(a => a.transform.position);
+                lr.startWidth = 0.014f;
+                lr.endWidth = 0.014f;
+                lr.positionCount = positions.Count;
+                lr.SetPositions(positions.ToArray()); 
+            }
+           
         }
+
+       
 
 
         private void AddForce()

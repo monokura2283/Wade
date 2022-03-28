@@ -1,0 +1,110 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using WADE.Codes.Character;
+using WADE.Codes.InputMrg;
+using WADE.Codes.SoundSystem;
+
+namespace WADE.Codes.Triggers.WallTriggers
+{
+    [RequireComponent(typeof(Collider))]
+    public class FogStopTrigger : MonoBehaviour
+    {
+        [SerializeField]private ParticleSystem fogParticleSystem;
+        [SerializeField]private SoundEventAsset fogClearSoundEvent;
+
+        private SwipeMoveInput _swipe;
+        private WADECharacterController _player;
+        private bool notAdded = true;
+
+        private void Start()
+        {
+            //find the swipe controller
+            _swipe = WADEGameMain.Instance.GetComponent<SwipeMoveInput>();
+        }
+
+
+        private void Update()
+        {
+            //test
+            if (Input.GetKeyDown(KeyCode.O))
+            {
+                Disappear();
+            }
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            // first set not moving
+            if (_player == null)
+            {
+                _player = WADEGameMain.Instance.WadeCharacterController;
+            }
+            _player.Mover.DisableMovement();
+            AddEvents();
+        }
+
+        private void Disappear()
+        {
+            //sfx
+            SoundManager.PlayAudio(fogClearSoundEvent);
+            var emission = fogParticleSystem.emission;
+            emission.enabled = false;
+            GetComponent<Collider>().enabled = false;
+         
+            //resume player
+            _player.Mover.EnableMovement();
+            Destroy(gameObject,fogParticleSystem.main.duration);
+          
+        }
+
+        #region Events
+
+        private void OnSwipeREvent()
+        {
+            Debug.Log($"Swipe Right in {gameObject.name}. Lets do sth!");
+        } 
+        
+        private void OnSwipeLEvent()
+        {
+            Debug.Log($"Swipe Left in {gameObject.name}. Lets do sth!");
+        }
+
+
+        #endregion
+
+        #region Events
+
+        private void AddEvents()
+        {
+            if (notAdded)
+            {
+                _swipe.SwipeRightEvent.AddListener(OnSwipeREvent);
+                _swipe.SwipeLeftEvent.AddListener(OnSwipeLEvent);
+                notAdded = false;
+            }
+        }
+
+        #endregion
+      
+        #region Clean
+
+        private void OnDestroy()
+        {
+          CleanAllEvents();
+        }
+        private void OnDisable()
+        {
+            CleanAllEvents();
+        }
+
+        void CleanAllEvents()
+        {
+            _swipe.SwipeRightEvent.RemoveListener(OnSwipeREvent);
+            _swipe.SwipeRightEvent.RemoveListener(OnSwipeLEvent);
+        }
+
+        #endregion
+    }
+}

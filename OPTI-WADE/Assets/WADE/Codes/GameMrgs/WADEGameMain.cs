@@ -46,7 +46,7 @@ namespace WADE.Codes
         
         private void Start()
         {
-                InitializeScene();
+            InitializeScene();
         }
 
 
