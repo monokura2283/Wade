@@ -5,7 +5,8 @@ Shader "Custom/UnlitBackground"
 	Properties
 	{
 		_MainTex("MainTex", 2D) = "white" {}
-		_Tint("Tint", Color) = (1,1,1,0)
+		_DarkenColor("DarkenColor", Color) = (1,1,1,0)
+		_Darken("Darken", Float) = 0
 		[HideInInspector] _texcoord( "", 2D ) = "white" {}
 
 	}
@@ -67,7 +68,8 @@ Shader "Custom/UnlitBackground"
 				UNITY_VERTEX_OUTPUT_STEREO
 			};
 
-			uniform float4 _Tint;
+			uniform float4 _DarkenColor;
+			uniform float _Darken;
 			uniform sampler2D _MainTex;
 			uniform float4 _MainTex_ST;
 
@@ -112,7 +114,7 @@ Shader "Custom/UnlitBackground"
 				float2 uv_MainTex = i.ase_texcoord1.xy * _MainTex_ST.xy + _MainTex_ST.zw;
 				
 				
-				finalColor = ( _Tint * tex2D( _MainTex, uv_MainTex ) );
+				finalColor = ( ( _DarkenColor * _Darken ) + ( ( 1.0 - _Darken ) * tex2D( _MainTex, uv_MainTex ) ) );
 				return finalColor;
 			}
 			ENDCG
@@ -124,13 +126,22 @@ Shader "Custom/UnlitBackground"
 }
 /*ASEBEGIN
 Version=18935
-6.666667;18;1693.333;873;846.6669;430.5;1;True;True
-Node;AmplifyShaderEditor.SamplerNode;3;-349.6667,42.5;Inherit;True;Property;_MainTex;MainTex;0;0;Create;True;0;0;0;False;0;False;-1;None;b0f821cd26c5d8343bb6626552d312ce;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.ColorNode;2;-290.6667,-167.5;Inherit;False;Property;_Tint;Tint;1;0;Create;True;0;0;0;False;0;False;1,1,1,0;1,1,1,0;True;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.SimpleMultiplyOpNode;4;11.33331,-46.5;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.TemplateMultiPassMasterNode;1;182,-43;Float;False;True;-1;2;ASEMaterialInspector;100;1;Custom/UnlitBackground;0770190933193b94aaa3065e307002fa;True;Unlit;0;0;Unlit;2;False;True;0;1;False;-1;0;False;-1;0;1;False;-1;0;False;-1;True;0;False;-1;0;False;-1;False;False;False;False;False;False;False;False;False;True;0;False;-1;False;True;0;False;-1;False;True;True;True;True;True;0;False;-1;False;False;False;False;False;False;False;True;False;255;False;-1;255;False;-1;255;False;-1;7;False;-1;1;False;-1;1;False;-1;1;False;-1;7;False;-1;1;False;-1;1;False;-1;1;False;-1;False;True;1;False;-1;True;3;False;-1;True;True;0;False;-1;0;False;-1;True;1;RenderType=Opaque=RenderType;True;2;False;0;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;True;1;LightMode=ForwardBase;False;False;0;;0;0;Standard;1;Vertex Position,InvertActionOnDeselection;1;0;0;1;True;False;;False;0
-WireConnection;4;0;2;0
-WireConnection;4;1;3;0
-WireConnection;1;0;4;0
+6.666667;18;1693.333;873;846.6671;427.5;1;True;True
+Node;AmplifyShaderEditor.RangedFloatNode;6;-196.6671,-0.5;Inherit;False;Property;_Darken;Darken;2;0;Create;True;0;0;0;False;0;False;0;0;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.OneMinusNode;9;-44.66705,75.5;Inherit;False;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.SamplerNode;3;-350.6667,101.5;Inherit;True;Property;_MainTex;MainTex;0;0;Create;True;0;0;0;False;0;False;-1;None;b0f821cd26c5d8343bb6626552d312ce;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.ColorNode;2;-290.6667,-167.5;Inherit;False;Property;_DarkenColor;DarkenColor;1;0;Create;True;0;0;0;False;0;False;1,1,1,0;0.06603771,0.06603771,0.06603771,0;True;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.SimpleMultiplyOpNode;7;109.3329,149.5;Inherit;False;2;2;0;FLOAT;0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.SimpleMultiplyOpNode;8;-41.66705,-110.5;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;FLOAT;0;False;1;COLOR;0
+Node;AmplifyShaderEditor.SimpleAddOpNode;5;287.3329,-38.5;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.TemplateMultiPassMasterNode;1;425,-38;Float;False;True;-1;2;ASEMaterialInspector;100;1;Custom/UnlitBackground;0770190933193b94aaa3065e307002fa;True;Unlit;0;0;Unlit;2;False;True;0;1;False;-1;0;False;-1;0;1;False;-1;0;False;-1;True;0;False;-1;0;False;-1;False;False;False;False;False;False;False;False;False;True;0;False;-1;False;True;0;False;-1;False;True;True;True;True;True;0;False;-1;False;False;False;False;False;False;False;True;False;255;False;-1;255;False;-1;255;False;-1;7;False;-1;1;False;-1;1;False;-1;1;False;-1;7;False;-1;1;False;-1;1;False;-1;1;False;-1;False;True;1;False;-1;True;3;False;-1;True;True;0;False;-1;0;False;-1;True;1;RenderType=Opaque=RenderType;True;2;False;0;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;True;1;LightMode=ForwardBase;False;False;0;;0;0;Standard;1;Vertex Position,InvertActionOnDeselection;1;0;0;1;True;False;;False;0
+WireConnection;9;0;6;0
+WireConnection;7;0;9;0
+WireConnection;7;1;3;0
+WireConnection;8;0;2;0
+WireConnection;8;1;6;0
+WireConnection;5;0;8;0
+WireConnection;5;1;7;0
+WireConnection;1;0;5;0
 ASEEND*/
-//CHKSM=DAA8E7364932E96C300F605C805D72933F8E0BC5
+//CHKSM=5EA70A61E12882C6E077431E5D71324043A48382

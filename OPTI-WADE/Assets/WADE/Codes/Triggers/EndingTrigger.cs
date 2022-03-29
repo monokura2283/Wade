@@ -17,8 +17,7 @@ public class EndingTrigger : MonoBehaviour
         {
             isTriggered = true;
             endingVCam.SetActive(true);
-            Color tint = new Color(0,0,0,1);
-            spaceBg.GetComponent<MeshRenderer>().material.DOVector(tint,"_Tint", 2f);
+            spaceBg.GetComponent<MeshRenderer>().material.DOFloat(1,"_Darken", 3f);
         }
     }
 }
