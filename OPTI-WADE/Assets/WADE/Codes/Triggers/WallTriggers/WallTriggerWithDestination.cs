@@ -17,21 +17,24 @@ namespace WADE.Codes.Triggers.WallTriggers
             {
                 return;
             }
-            // check character and direction
+            // check character
             var character =  other.GetComponent<WADECharacterController>();
 
-            if (isBackTrigger && character.Mover.movementToward == MovementToward.Right)
-            {
-                return;
-            }
-            
-            if(!isBackTrigger && character.Mover.movementToward == MovementToward.Left)
-            {
-                return;
-            }
+
             
             if (character != null)
             {
+                //check direction
+                if (isBackTrigger && character.Mover.movementToward == MovementToward.Right)
+                {
+                    return;
+                }
+            
+                if(!isBackTrigger && character.Mover.movementToward == MovementToward.Left)
+                {
+                    return;
+                }
+                
                 if (!moveInXY)
                 {
                     character.Mover.MoveToInX(destination.position, speed);

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 
 public class ChangeColorEvent : MonoBehaviour
@@ -33,17 +34,25 @@ public class ChangeColorEvent : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        //change pp
-        ColorProcessingGlobal.SetActive(false);
-        BWProcessing.SetActive(true);
-        //change mat
-        Ocean_Plane.GetComponent<MeshRenderer>().material = Ocean_Plane_AfterMaterial;
-        Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_AfterMaterial;
-        //show space bg
-        SpaceBg.SetActive(true);
-        //sfx
-        SoundManager.PlayAudio(changeToSpaceSound, transform);
+        var character =  other.GetComponent<WADECharacterController>();
 
-        gameObject.GetComponent<Collider>().enabled = false;
+
+
+        if (character != null)
+        {
+            //change pp
+            ColorProcessingGlobal.SetActive(false);
+            BWProcessing.SetActive(true);
+            //change mat
+            Ocean_Plane.GetComponent<MeshRenderer>().material = Ocean_Plane_AfterMaterial;
+            Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_AfterMaterial;
+            //show space bg
+            SpaceBg.SetActive(true);
+            //sfx
+            SoundManager.PlayAudio(changeToSpaceSound, transform);
+
+            gameObject.GetComponent<Collider>().enabled = false;
+        }
+        
     }
 }
