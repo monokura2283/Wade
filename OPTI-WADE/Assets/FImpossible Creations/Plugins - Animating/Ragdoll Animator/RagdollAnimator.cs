@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using WADE.Codes.Character;
 
 namespace FIMSpace.FProceduralAnimation
 {
@@ -37,6 +38,8 @@ namespace FIMSpace.FProceduralAnimation
         {
             Processor.Initialize(this, ObjectWithAnimator, CustomRagdollAnimator, RootBone, TargetParentForRagdollDummy);
             if (AutoDestroy) { autoDestroy = Processor.RagdollDummyBase.gameObject.AddComponent<RagdollAutoDestroy>(); autoDestroy.Parent = Processor.Pelvis.gameObject; }
+
+            Processor.RagdollDummyBase.gameObject.transform.parent = WADECharacterController.Instance.transform;//bind under character
         }
 
         private void FixedUpdate()
