@@ -80,6 +80,7 @@ namespace WADE.Codes.Boids
             float speed = velocity.magnitude;
             Vector3 dir = velocity / speed;
             speed = Mathf.Clamp (speed, settings.minSpeed, settings.maxSpeed);
+            dir.z = 0;
             velocity = dir * speed;
 
             cachedTransform.position += velocity * Time.deltaTime;

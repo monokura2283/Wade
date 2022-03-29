@@ -18,7 +18,9 @@ namespace WADE.Codes.Boids
                 Vector3 pos = transform.position + Random.insideUnitSphere * spawnRadius;
                 Boid boid = Instantiate (prefab);
                 boid.transform.position = pos;
-                boid.transform.forward = Random.insideUnitSphere;
+                var size = Random.Range(1, 3f);
+                boid.transform.localScale = Vector3.one * size;
+                boid.transform.forward = Random.insideUnitCircle;
             }
         }
 

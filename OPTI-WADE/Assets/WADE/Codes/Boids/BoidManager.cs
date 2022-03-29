@@ -43,7 +43,7 @@ namespace WADE.Codes.Boids
                                 boidData[i].flockHeading += boidB.direction;
                                 boidData[i].flockCentre += boidB.position;
 
-                                if (sqrDst < avoidRadius * avoidRadius) {
+                                if (sqrDst < boids[i].transform.localScale.x * boids[indexB].transform.localScale.x) {
                                     boidData[i].avoidanceHeading -= offset / sqrDst;
                                 }
                             }
@@ -57,7 +57,6 @@ namespace WADE.Codes.Boids
                     boids[i].centreOfFlockmates = boidData[i].flockCentre;
                     boids[i].avgAvoidanceHeading = boidData[i].avoidanceHeading;
                     boids[i].numPerceivedFlockmates = boidData[i].numFlockmates;
-
                     boids[i].UpdateBoid ();
                 }
 

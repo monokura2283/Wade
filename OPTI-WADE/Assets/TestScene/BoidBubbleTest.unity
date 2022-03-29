@@ -469,7 +469,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefab: {fileID: 7596786788972313255}
   spawnRadius: 2.37
-  spawnCount: 350
+  spawnCount: 10
   colour: {r: 0.16135636, g: 0.873342, b: 0.9245283, a: 0}
   showSpawnRegion: 1
 --- !u!4 &1520102512
