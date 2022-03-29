@@ -169,7 +169,6 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 //prevent from colliding twice
                 disableCollision = true;
                 StartCoroutine(DelayToEnableCollision(0.4f));
-                Debug.Log("push back");
                 WADECharacterController.Instance.Mover.PushBack(pushBackPositionMark.position.x);
                 //sfx
                 SoundManager.PlayAudio(pushBackSoundEvent);

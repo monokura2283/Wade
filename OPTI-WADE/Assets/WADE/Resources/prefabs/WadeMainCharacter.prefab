@@ -234,9 +234,10 @@ MonoBehaviour:
   _isWalking: 0
   _timeCounter: 0
   movePeriod: 1.2
-  _walkingStatus: 0
+  movementToward: 1
   characterWave: {fileID: 4520746189111155164}
   walkingSoundAudioSource: {fileID: 3656597260466969919}
+  attachedJointGroup: {fileID: 0}
   validSwipe: 0
 --- !u!114 &2071364070
 MonoBehaviour:
@@ -1452,7 +1453,7 @@ MonoBehaviour:
     RForearmToHand: {x: 0, y: 0, z: 0}
     HeadToTip: {x: 0, y: 0, z: 0}
     FreeFallRagdoll: 1
-    RagdolledBlend: 0.5
+    RagdolledBlend: 0
     RotateToPoseForce: 0.796
     UnitySolverIterations: 16
     BlendOnCollision: 0

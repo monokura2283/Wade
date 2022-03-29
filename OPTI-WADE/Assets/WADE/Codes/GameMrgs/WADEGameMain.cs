@@ -92,5 +92,14 @@ namespace WADE.Codes
         {
             currentStage?.SwitchNext();
         }
+
+        #region Gameplay API
+
+        public void ChangeCharacterMovement(MovementToward toward)
+        {
+            _wadeCharacterController.Mover.ChangeMoveDirection(toward);
+        }
+
+        #endregion
     }
 }

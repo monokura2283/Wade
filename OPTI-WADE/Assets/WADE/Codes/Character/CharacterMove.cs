@@ -13,13 +13,13 @@ namespace WADE.Codes.Character
         private WADECharacterController _wadeCharacterController;
         private SwipeMoveInput _swipeMoveInput;
         public Animator _animator;
-        [FormerlySerializedAs("isWalking")] [SerializeField] private bool _isWalking = false;
-        private bool moveLeft = true;
-        [FormerlySerializedAs("timeCounter")] [SerializeField] private float _timeCounter = 0;
+        
+        [SerializeField] private bool _isWalking = false;
+        [SerializeField] private float _timeCounter = 0;
         [SerializeField] private float movePeriod = 1;
 
-        [FormerlySerializedAs("_walkingStatus")] [SerializeField] private WalkingAnimationStatus walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
-
+        private WalkingAnimationStatus walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
+        [SerializeField] private MovementToward movementToward = MovementToward.Right;
         [SerializeField] private ParticleSystem characterWave;
         [SerializeField] private AudioSource walkingSoundAudioSource;
         public AttachedJointGroup attachedJointGroup;
@@ -45,8 +45,8 @@ namespace WADE.Codes.Character
             attachedJointGroup = GetComponent<AttachedJointGroup>();
 
             // bind move event
-            _swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
-            _swipeMoveInput.SwipeRightEvent.AddListener(MoveRight);
+            _swipeMoveInput.SwipeLeftEvent.AddListener(OnMoveLeft);
+            _swipeMoveInput.SwipeRightEvent.AddListener(OnMoveRight);
         }
 
         private void Update()
@@ -94,8 +94,11 @@ namespace WADE.Codes.Character
                 _animator.SetBool("Walk", _isWalking);
                 if (_isWalking)
                 {
+                    var movement = movementToward == MovementToward.Right
+                        ? Time.deltaTime * speed
+                        : -Time.deltaTime * speed;
+                    transform.Translate(0,0,movement);
                     _timeCounter += Time.deltaTime;
-                    transform.Translate(0,0,Time.deltaTime * speed);
                     if (_timeCounter > movePeriod )
                     {
                         UpdateWalingStatus(false, 0);
@@ -123,52 +126,7 @@ namespace WADE.Codes.Character
                 validSwipe = false;
             }
         }
-        
-        /// <summary>
-        ///  move right event
-        /// </summary>
-        void MoveRight()
-        {
-            if(CanManualMove && validSwipe)
-            {
-                transform.localEulerAngles = new Vector3(0, 270, -180);
-                UpdateWalingStatus(true, 0f);
-                moveLeft = false;
-            }
-
-        }
     
-        /// <summary>
-        ///   update waling status with time counter
-        /// </summary>
-        /// <param name="isWalking"></param>
-        private void UpdateWalingStatus(bool isWalking, float timeCounter = 0f)
-        {
-            _timeCounter = timeCounter;
-            _isWalking = isWalking;
-        }
-
-        /// <summary>
-        ///  push back position
-        /// </summary>
-        /// <param name="backPosX"></param>
-        public void PushBack(float backPosX)
-        {
-            UpdateWalingStatus(false, 0);
-            transform.DOMoveX(backPosX, 1f, false).SetEase(Ease.OutElastic);
-        }
-
-        public void DisableMovement()
-        {
-            _swipeMoveInput.SwipeRightEvent.RemoveListener(MoveRight);
-            UpdateWalingStatus(false, 0);
-        }
-
-        public void EnableMovement()
-        {
-            _swipeMoveInput.SwipeRightEvent.AddListener(MoveRight);
-        }
-
         
         /// <summary>
         ///  move in x direction based on do tween - linear speed
@@ -212,30 +170,74 @@ namespace WADE.Codes.Character
         }
 
         #region movement
-        
-        // left =  ( world.x < 0)
-        void MoveLeft()
+      
+        public void DisableMovement()
         {
-            if(CanManualMove && validSwipe)
+            _swipeMoveInput.SwipeRightEvent.RemoveListener(OnMoveRight);
+            UpdateWalingStatus(false, 0);
+        }
+
+        public void EnableMovement()
+        {
+            _swipeMoveInput.SwipeRightEvent.AddListener(OnMoveRight);
+        }
+       
+            
+        /// <summary>
+        ///  move right event
+        /// </summary>
+        void OnMoveRight()
+        {
+            if(!CanManualMove || !validSwipe) return;
+            
+            if (movementToward == MovementToward.Right)
             {
-                //transform.localEulerAngles = new Vector3(0, 90, -180);
-                //UpdateWalingStatus(true, 0);
+               transform.localEulerAngles = new Vector3(0, 270, -180);
+               UpdateWalingStatus(true, 0f);
+            }
+            else if (movementToward == MovementToward.Left)
+            {
                 MoveBackwardFailed();
                 UpdateWalingStatus(false, 0);
             }
         }
         
-        bool FacingRight()
+        void OnMoveLeft()
         {
-            return Mathf.Abs(transform.localEulerAngles.y - 90) < 1f;
+          if(!CanManualMove || !validSwipe) return;
+            
+            if (movementToward == MovementToward.Right)
+            {
+               MoveBackwardFailed();
+               UpdateWalingStatus(false, 0);
+            }
+            else if(movementToward == MovementToward.Left)
+            {
+                transform.localEulerAngles = new Vector3(0, 90, -180);
+                UpdateWalingStatus(true, 0f);
+            }
+           
+        }
+    
+        /// <summary>
+        ///   update waling status with time counter
+        /// </summary>
+        /// <param name="isWalking"></param>
+        private void UpdateWalingStatus(bool isWalking, float timeCounter = 0f)
+        {
+            _timeCounter = timeCounter;
+            _isWalking = isWalking;
+        }
+
+
+        public void ChangeMoveDirection(MovementToward type)
+        {
+            movementToward = type;
         }
         
-        void ResetAnimation()
-        {
-            _animator.SetBool("Walk",false);
-        }
         #endregion
-        
+
+        #region Tween Animation
         public void MoveForwardFailed(){
             attachedJointGroup.DoJointPinAnimationMoveForwardFailed();
         }
@@ -251,6 +253,25 @@ namespace WADE.Codes.Character
         public void MoveBackwardTrapped(){
             attachedJointGroup.DoJointPinAnimationMoveBackwardTrapped();
         }
+        
+
+        #endregion
+
+        #region PositionHelper
+
+        /// <summary>
+        ///  push back position
+        /// </summary>
+        /// <param name="backPosX"></param>
+        public void PushBack(float backPosX)
+        {
+            UpdateWalingStatus(false, 0);
+            transform.DOMoveX(backPosX, 1f, false).SetEase(Ease.OutElastic);
+        }
+
+
+        #endregion
+        
     }
     
     
@@ -260,5 +281,11 @@ namespace WADE.Codes.Character
     {
         SWIPE_CONTROL,
         FIXED_WALKING,
+    }
+
+    public enum MovementToward
+    {
+        Left,
+        Right
     }
 }
