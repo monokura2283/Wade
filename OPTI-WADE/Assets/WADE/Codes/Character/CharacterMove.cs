@@ -22,7 +22,7 @@ namespace WADE.Codes.Character
 
         [SerializeField] private ParticleSystem characterWave;
         [SerializeField] private AudioSource walkingSoundAudioSource;
-        private AttachedJointGroup attachedJointGroup;
+        public AttachedJointGroup attachedJointGroup;
         
         /// <summary>
         ///  whether can move
@@ -45,7 +45,7 @@ namespace WADE.Codes.Character
             attachedJointGroup = GetComponent<AttachedJointGroup>();
 
             // bind move event
-            // _swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
+            _swipeMoveInput.SwipeLeftEvent.AddListener(MoveLeft);
             _swipeMoveInput.SwipeRightEvent.AddListener(MoveRight);
         }
 
@@ -161,6 +161,7 @@ namespace WADE.Codes.Character
         public void DisableMovement()
         {
             _swipeMoveInput.SwipeRightEvent.RemoveListener(MoveRight);
+            UpdateWalingStatus(false, 0);
         }
 
         public void EnableMovement()
@@ -219,7 +220,7 @@ namespace WADE.Codes.Character
             {
                 //transform.localEulerAngles = new Vector3(0, 90, -180);
                 //UpdateWalingStatus(true, 0);
-                attachedJointGroup.DoJointPinAnimation_MoveBackwardFailed();
+                MoveBackwardFailed();
                 UpdateWalingStatus(false, 0);
             }
         }
@@ -234,7 +235,25 @@ namespace WADE.Codes.Character
             _animator.SetBool("Walk",false);
         }
         #endregion
+        
+        public void MoveForwardFailed(){
+            attachedJointGroup.DoJointPinAnimation_MoveForwardFailed();
+        }
+        
+        public void MoveBackwardFailed(){
+            attachedJointGroup.DoJointPinAnimation_MoveBackwardFailed();
+        }
+        
+        public void MoveForwardTrapped(){
+            attachedJointGroup.DoJointPinAnimation_MoveForwardTrapped();
+        }
+        
+        public void MoveBackwardTrapped(){
+            attachedJointGroup.DoJointPinAnimation_MoveBackwardTrapped();
+        }
     }
+    
+    
     
     
     public enum WalkingAnimationStatus

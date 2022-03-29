@@ -63,12 +63,12 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         private void OnSwipeREvent()
         {
-            Debug.Log($"Swipe Right in {gameObject.name}. Lets do sth!");
+            WADECharacterController.Instance.Mover.MoveForwardFailed();
         } 
         
         private void OnSwipeLEvent()
         {
-            Debug.Log($"Swipe Left in {gameObject.name}. Lets do sth!");
+            WADECharacterController.Instance.Mover.MoveBackwardFailed();
         }
 
 
