@@ -47,8 +47,9 @@ namespace WADE.Codes.ItemsCtrl
             for (int i = 0; i < _boundList.Count; i++)
             {
               var bubble =   Instantiate(prefab.gameObject, _boundList[i].position, prefab.transform.rotation, root.transform).GetComponent<DepressionItemBaseCtrl>();
+              bubble.gameObject.name = $"{i} _ bubble";
               container.Add(bubble);
-              bubble.WakeUp(targetRadius[i] * 2);
+              bubble.WakeUp(targetRadius[i] * 2,centerTarget);
             }
         }
 
@@ -142,13 +143,11 @@ namespace WADE.Codes.ItemsCtrl
            
         }
 
-       
 
-
-        private void AddForce()
+        private void AddUpWindForce()
         {
-            
         }
+
         
     }
 }
