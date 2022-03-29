@@ -166,7 +166,7 @@ namespace WADE.Codes.Character
 
         public void EnableMovement()
         {
-            _swipeMoveInput.SwipeRightEvent.RemoveListener(MoveRight);
+            _swipeMoveInput.SwipeRightEvent.AddListener(MoveRight);
         }
 
         

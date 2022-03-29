@@ -17,16 +17,18 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         private SwipeMoveInput _swipe;
         private WADECharacterController _player;
-        private bool notAdded = true;
-
-        public GameStageType BindedGameStageType;
+        private WADEGameMain _gameMain;
         
+        private bool notAdded = true;
+        public GameStageType BindedGameStageType;
         public Predicate<BaseGameStage> IsStageClear;
 
         private void Start()
         {
             //find the swipe controller
             _swipe = WADEGameMain.Instance.GetComponent<SwipeMoveInput>();
+            _gameMain = WADEGameMain.Instance;
+            // bind events
             InitializeEvent();
         }
 
@@ -51,7 +53,7 @@ namespace WADE.Codes.Triggers.WallTriggers
             if (other.transform.GetComponent<CharacterMove>() != null)
             {
                 _player.Mover.DisableMovement();
-                AddEvents();
+                AddSwipeEvents();
             }
         }
 
@@ -73,12 +75,19 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         private void OnSwipeREvent()
         {
-            WADECharacterController.Instance.Mover.MoveForwardFailed();
+            if (IsStageClear(_gameMain.currentStage))
+            {
+                Disappear();                
+            }
+            else
+            {
+                _player.Mover.MoveForwardFailed();
+            }
         } 
         
         private void OnSwipeLEvent()
         {
-            WADECharacterController.Instance.Mover.MoveBackwardFailed();
+            _player.Mover.MoveBackwardFailed();
         }
 
 
@@ -86,7 +95,7 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         #region Handle Events
 
-        private void AddEvents()
+        private void AddSwipeEvents()
         {
             if (notAdded)
             {
@@ -105,7 +114,6 @@ namespace WADE.Codes.Triggers.WallTriggers
             if (BindedGameStageType != GameStageType.NONE)
             {
                 IsStageClear = stage => stage.IsStageCleared();
-
             }
         }
         
@@ -115,7 +123,7 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         private void OnDestroy()
         {
-          CleanAllEvents();
+            CleanAllEvents();
         }
         private void OnDisable()
         {

@@ -8,17 +8,24 @@ namespace WADE.Codes.ItemsCtrl
     public class DenialSpawn : MonoBehaviourSingleton<DenialSpawn>
     {
         //hashtable may be
-        private List<GameObject> _obstacles = new List<GameObject>();
+        [SerializeField] private List<DenialItemCtrl> _obstacles = new List<DenialItemCtrl>();
 
-        public void CollectItem(GameObject item)
+        public void CollectItem(DenialItemCtrl item)
         {
             _obstacles.Add(item);
         }
 
-        public void RemoveItem(GameObject item)
+        public void RemoveItem(DenialItemCtrl item)
         {
             _obstacles.Remove(item);
         }
 
+        public bool IsAllCleared()
+        {
+            if (_obstacles.Count == 0) return true;
+            var item = _obstacles.Find(a => a.waitToClean == false);
+            return item == null;
+        }
+        
     }
 }

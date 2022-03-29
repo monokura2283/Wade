@@ -9,14 +9,8 @@ namespace WADE.Codes.Triggers
         
         public List<GameObject> _prefabs = new List<GameObject>();
         public List<Transform> _pivots = new List<Transform>();
-        private int maxCount;
         private int count;
-
-        private void Start()
-        {
-            //  unable items
-            maxCount = _prefabs.Count;
-        }
+        private DenialSpawn _spawn;
         
         /// <summary>
         ///  spawn the next round
@@ -29,11 +23,17 @@ namespace WADE.Codes.Triggers
 
         private void SpawnItem()
         {
+            if (_spawn == null)
+            {
+                _spawn = DenialSpawn.Instance;
+            }
+            
             foreach (var prefab in _prefabs)
             {
                 var item = Instantiate(prefab,_pivots[count].position,prefab.transform.rotation);
                 item.name = prefab.name + "_" + count;
                 count++;
+                _spawn.CollectItem(item.GetComponent<DenialItemCtrl>());
             }
         }
     }

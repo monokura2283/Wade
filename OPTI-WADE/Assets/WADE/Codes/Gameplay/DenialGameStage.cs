@@ -18,15 +18,16 @@ namespace WADE.Codes.Gameplay
         // dragging cache
         private Rigidbody selectedRigidbody;
         private bool _mouseState;
+        
         // components
         private DenialGameLogicState danialState;
         private WADECharacterController _player;
         private SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
-        private List<DenialItemCtrl> _danialItemCtrls;
+        private DenialSpawn _denialSpawn;
+
         // states
         private bool isLoaded = false;
-       [SerializeField] private bool IsClearedStage = false; // just open for checking 
 
         public DenialGameStage()
         {
@@ -68,12 +69,8 @@ namespace WADE.Codes.Gameplay
 
         public override bool IsStageCleared()
         {
-            var item = _danialItemCtrls.Find(a => a.waitToClean == false);
-            if (item == null)
-            {
-                IsClearedStage = true;
-            }
-            return IsClearedStage;
+            if (_denialSpawn == null) _denialSpawn = DenialSpawn.Instance;
+            return _denialSpawn.IsAllCleared();
         }
 
         private void CheckCharacterMoveZone()
@@ -147,10 +144,6 @@ namespace WADE.Codes.Gameplay
             _gameMain.SwitchStage(angerGameStage);
         }
 
-        private void IsAllObjectCleared()
-        {
-           
-        }
 
         void CleanScene()
         {
