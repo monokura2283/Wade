@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44464496, g: 0.4941641, b: 0.5734148, a: 1}
+  m_IndirectSpecularColor: {r: 0.37311953, g: 0.38074014, b: 0.3587274, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -615,6 +615,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2375799866608520691, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: 0.4357767
+      objectReference: {fileID: 0}
+    - target: {fileID: 2375799866608520691, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -0.0000022905879
+      objectReference: {fileID: 0}
+    - target: {fileID: 2375799866608520691, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_ConnectedAnchor.z
+      value: -0.000000003608875
+      objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -625,7 +637,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.26
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -666,6 +678,14 @@ PrefabInstance:
     - target: {fileID: 3514923852745450809, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5605015753285608207, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.43577698
+      objectReference: {fileID: 0}
+    - target: {fileID: 5605015753285608207, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -0.0000045336783
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}

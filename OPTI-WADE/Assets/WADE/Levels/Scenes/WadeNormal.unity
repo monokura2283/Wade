@@ -95545,7 +95545,7 @@ GameObject:
   m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &458851499
 Transform:
   m_ObjectHideFlags: 0
@@ -155685,7 +155685,7 @@ GameObject:
   - component: {fileID: 783830109}
   - component: {fileID: 783830108}
   m_Layer: 2
-  m_Name: Test_ChangeColor
+  m_Name: E_ChangeColor
   m_TagString: Untagged
   m_Icon: {fileID: 2974397684917235467, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -254069,7 +254069,7 @@ GameObject:
   m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1562813779
 Transform:
   m_ObjectHideFlags: 0
@@ -272823,7 +272823,6 @@ GameObject:
   - component: {fileID: 1825158094}
   - component: {fileID: 1825158093}
   - component: {fileID: 1825158092}
-  - component: {fileID: 1825158091}
   m_Layer: 2
   m_Name: BackEndingTrigger
   m_TagString: Untagged
@@ -272845,20 +272844,6 @@ Transform:
   m_Father: {fileID: 1514921314}
   m_RootOrder: 24
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1825158091
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1825158089}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37d669b2c2a860642b9b902a9a0ff7bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  endingVCam: {fileID: 1660014181}
-  spaceBg: {fileID: 1412630567}
 --- !u!54 &1825158092
 Rigidbody:
   m_ObjectHideFlags: 0
