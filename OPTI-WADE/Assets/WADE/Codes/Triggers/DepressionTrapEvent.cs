@@ -15,20 +15,13 @@ namespace WADE.Codes.Triggers
     public class DepressionTrapEvent : WadeTriggerEvent
     {
         public GameObject fishingNet;
-
-
         public override void WaveAction()
         {
-            
-
-            
+            base.WaveAction();
              //change camera
             VirtualCamCtrl.Instance.ChangeToCenterCamera();
-
             //fishing net
             fishingNet.GetComponent<FishingNetCtrl>().TrackCharacter();
         }
-
-
     }
 }

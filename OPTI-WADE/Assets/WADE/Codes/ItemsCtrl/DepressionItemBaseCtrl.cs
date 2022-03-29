@@ -28,8 +28,6 @@ namespace WADE.Codes.ItemsCtrl
             itemRunningState = ItemGameState.D_WAKEUP;
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<Collider>();
-            _collider.isTrigger = true;
-            _rigidbody.isKinematic = true;
         }
 
         public void WakeUp(float scaleSize)
@@ -42,9 +40,10 @@ namespace WADE.Codes.ItemsCtrl
 
         private void FixedUpdate()
         {
-           
+            var speed = _rigidbody.velocity.magnitude;
+            speed = Mathf.Clamp(speed, 0, 2);
+            _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
         }
-
 
         private void IdleReady()
         {

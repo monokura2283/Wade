@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3375801237583081302}
   - component: {fileID: 3375801235691716467}
   - component: {fileID: 3375801235691716466}
-  m_Layer: 0
+  m_Layer: 27
   m_Name: BubbleBody
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93,7 +93,7 @@ GameObject:
   - component: {fileID: 1821478507943686104}
   - component: {fileID: 8036359765204064213}
   - component: {fileID: 7265811457963387243}
-  m_Layer: 0
+  m_Layer: 27
   m_Name: Bubble
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,6 +160,9 @@ MonoBehaviour:
   itemRunningState: 11
   bubbleExplosionParticle: {fileID: 3375801235569197438}
   bubbleBody: {fileID: 3375801235691716470}
+  OnScaleFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &8547473677673170267
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -214,6 +217,10 @@ PrefabInstance:
     - target: {fileID: 6361329334646162469, guid: 8040632fae689ba40ba125d64ff31c24, type: 3}
       propertyPath: m_Name
       value: BubbleExplosionParticle
+      objectReference: {fileID: 0}
+    - target: {fileID: 6361329334646162469, guid: 8040632fae689ba40ba125d64ff31c24, type: 3}
+      propertyPath: m_Layer
+      value: 27
       objectReference: {fileID: 0}
     - target: {fileID: 6361329334646162469, guid: 8040632fae689ba40ba125d64ff31c24, type: 3}
       propertyPath: m_IsActive
