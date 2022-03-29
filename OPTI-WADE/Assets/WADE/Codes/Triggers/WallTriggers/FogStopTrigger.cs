@@ -36,13 +36,19 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         private void OnTriggerEnter(Collider other)
         {
+            
             // first set not moving
             if (_player == null)
             {
                 _player = WADEGameMain.Instance.WadeCharacterController;
             }
-            _player.Mover.DisableMovement();
-            AddEvents();
+
+            if (other.transform.GetComponent<CharacterMove>() != null)
+            {
+                _player.Mover.DisableMovement();
+                AddEvents();
+            }
+            
         }
 
         private void Disappear()
