@@ -1,40 +1,40 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes.SoundSystem;
 
-public class ItemsOnCollisionSoundEvent : MonoBehaviour
+namespace WADE.Codes.SoundCtrl
 {
-    public int soundPriority = 0;
-    [SerializeField]private SoundEventAsset onCollisionSound;
-    public float speedLimit = 1f;
-    private void OnCollisionEnter(Collision other)
+    public class ItemsOnCollisionSoundEvent : MonoBehaviour
     {
-        
-        if (other.gameObject.layer == 29)//hit the invisible floor
+        public int soundPriority = 0;
+        [SerializeField]private SoundEventAsset onCollisionSound;
+        public float speedLimit = 1f;
+        private void OnCollisionEnter(Collision other)
         {
-            return;
-        }
+        
+            if (other.gameObject.layer == 29)//hit the invisible floor
+            {
+                return;
+            }
 
-        var _otherItemsOnCollisionSoundEvent = other.gameObject.GetComponent<ItemsOnCollisionSoundEvent>();
-        if (_otherItemsOnCollisionSoundEvent!= null)
-        {
-            if(_otherItemsOnCollisionSoundEvent.soundPriority > soundPriority) //do not play collision sound if it has a low priority
+            var _otherItemsOnCollisionSoundEvent = other.gameObject.GetComponent<ItemsOnCollisionSoundEvent>();
+            if (_otherItemsOnCollisionSoundEvent!= null)
             {
-                return;
+                if(_otherItemsOnCollisionSoundEvent.soundPriority > soundPriority) //do not play collision sound if it has a low priority
+                {
+                    return;
+                }
+                else if (_otherItemsOnCollisionSoundEvent.soundPriority == soundPriority && other.gameObject.GetInstanceID() > GetInstanceID())//if same priority (same type of sound), only play one of it
+                {
+                    return;
+                }
             }
-            else if (_otherItemsOnCollisionSoundEvent.soundPriority == soundPriority && other.gameObject.GetInstanceID() > GetInstanceID())//if same priority (same type of sound), only play one of it
-            {
-                return;
-            }
-        }
         
         
-        if (other.relativeVelocity.magnitude > speedLimit)
-        {
-            var soundVolume = Mathf.Min((other.relativeVelocity.magnitude - speedLimit) * 1f + 0.2f, 1f);
-            SoundManager.PlayAudio(onCollisionSound,soundVolume, transform);
+            if (other.relativeVelocity.magnitude > speedLimit)
+            {
+                var soundVolume = Mathf.Min((other.relativeVelocity.magnitude - speedLimit) * 1f + 0.2f, 1f);
+                SoundManager.PlayAudio(onCollisionSound,soundVolume, transform);
+            }
         }
     }
 }

@@ -1,46 +1,47 @@
-﻿using System;
+﻿using System.Collections;
 using FIMSpace.FProceduralAnimation;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class Ragd_PostAttach : MonoBehaviour
+namespace WADE.Codes.Character
 {
-    public Joint joint;
-    public RagdollAnimator ragdoll;
-    private Transform tr;
-    public Vector3 oriPos;
-    public Vector3 targetPos;
-
-    void Awake()
+    public class Ragd_PostAttach : MonoBehaviour
     {
-        targetPos = oriPos = transform.localPosition;
-        if (joint == null) joint = GetComponentInChildren<Joint>();
+        public Joint joint;
+        public RagdollAnimator ragdoll;
+        private Transform tr;
+        public Vector3 oriPos;
+        public Vector3 targetPos;
 
-        if (joint.connectedBody != null)
-            tr = joint.connectedBody.transform;
-    }
-
-    void Start()
-    {
-        StartCoroutine(DelayedStart());
-    }
-
-    private void FixedUpdate()
-    {
-        transform.localPosition = targetPos;
-    }
-
-    IEnumerator DelayedStart()
-    {
-        yield return null;
-        if (ragdoll != null)
+        void Awake()
         {
-            Transform bone = ragdoll.Parameters.GetRagdollDummyBoneByAnimatorBone(tr);
-            if (bone != null)
+            targetPos = oriPos = transform.localPosition;
+            if (joint == null) joint = GetComponentInChildren<Joint>();
+
+            if (joint.connectedBody != null)
+                tr = joint.connectedBody.transform;
+        }
+
+        void Start()
+        {
+            StartCoroutine(DelayedStart());
+        }
+
+        private void FixedUpdate()
+        {
+            transform.localPosition = targetPos;
+        }
+
+        IEnumerator DelayedStart()
+        {
+            yield return null;
+            if (ragdoll != null)
             {
-                Rigidbody rigidBody = bone.GetComponent<Rigidbody>();
-                joint.connectedBody = rigidBody;
+                Transform bone = ragdoll.Parameters.GetRagdollDummyBoneByAnimatorBone(tr);
+                if (bone != null)
+                {
+                    Rigidbody rigidBody = bone.GetComponent<Rigidbody>();
+                    joint.connectedBody = rigidBody;
+                }
             }
         }
     }

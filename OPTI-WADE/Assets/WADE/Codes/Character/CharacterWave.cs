@@ -1,18 +1,14 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterWave : MonoBehaviour
+namespace WADE.Codes.Character
 {
-    // Start is called before the first frame update
-    void Start()
+    public class CharacterWave : MonoBehaviour
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        transform.position = new Vector3(transform.position.x, -0.19f, transform.position.z);
+      
+        // Update is called once per frame
+        void Update()
+        {
+            transform.position = new Vector3(transform.position.x, -0.19f, transform.position.z);
+        }
     }
 }
