@@ -43,10 +43,7 @@ namespace WADE.Codes.ItemsCtrl
             _floater = GetComponent<Floater.Floater>();
         }
 
-        void CleanSelf()
-        {
-            Destroy(gameObject);
-        }
+       
 
         public void CrackItem(int collisionCount)
         {
@@ -72,9 +69,7 @@ namespace WADE.Codes.ItemsCtrl
             shatterredObj.transform.localScale = transform.localScale;
             //sfx
             SoundManager.PlayAudio(_shatterredSound);
-            
             CleanSelf();
-            
         }
         
         /// <summary>
@@ -150,13 +145,23 @@ namespace WADE.Codes.ItemsCtrl
         #region Status
         public bool IsDead()
         {
-            return itemRunningState == ItemGameState.Dead;
+            return itemRunningState == ItemGameState.B_Dead;
         }
 
         public void SetSpawnPosition(Vector3 pos)
         {
             spawnPosition = pos;
         }
+        #endregion
+
+        #region Clean
+
+        void CleanSelf()
+        {
+            itemRunningState = ItemGameState.B_Dead;
+            Destroy(gameObject);
+        }
+
         #endregion
     }
     

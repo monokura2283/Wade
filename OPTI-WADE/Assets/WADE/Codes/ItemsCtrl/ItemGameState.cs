@@ -8,6 +8,9 @@ namespace WADE.Codes.ItemsCtrl
         Dead,
         Crushing,
       
+        // Anger Item State
+        B_Dead,
+        
         // Bargain Item State
         C_InWater,
         C_Drag,

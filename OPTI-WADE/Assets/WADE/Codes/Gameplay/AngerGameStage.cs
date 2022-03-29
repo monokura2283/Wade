@@ -8,14 +8,10 @@ namespace WADE.Codes.Gameplay
 {
     public class AngerGameStage:BaseGameStage
     {
-        
-        // hub
+        private AngerSpawn _spawn;
         private readonly SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
         private WADECharacterController _player;
-        //game flow
-        [SerializeField]
-        private int killedCount = 0;
         
         // dragging
         private Rigidbody selectedRigidbody;
@@ -29,12 +25,38 @@ namespace WADE.Codes.Gameplay
             _player = _gameMain.WadeCharacterController;
             InitializeStage();
         }
+
+        #region overrides
         public override void Update()
         {
             base.Update();
             DetectDraggingObject();
         }
+      
+        public override void SwitchNext()
+        {
+            base.SwitchNext();
+            CleanUp();
+            EnterNextStage();
+        }
+
+        public override void InitializeStage()
+        {
+            base.InitializeStage();
+            isLoaded = true;
+        }
+
+        private void EnterNextStage()
+        {
+            BargainingGameStage bargainingGameStage = new BargainingGameStage();
+            _gameMain.SwitchStage(bargainingGameStage);
+        }
         
+
+        #endregion
+
+        #region dragging logic
+
         void DetectDraggingObject()
         {
             if (!isLoaded)
@@ -78,34 +100,23 @@ namespace WADE.Codes.Gameplay
             }
         }
 
-      
-        public override void SwitchNext()
+
+        #endregion
+
+        public override bool IsStageCleared()
         {
-            base.SwitchNext();
-            CleanUp();
-            EnterNextStage();
+            if (_spawn == null)
+            {
+                _spawn = AngerSpawn.Instance;
+            }
+
+            return _spawn.IsAllCleared();
         }
 
-        public override void InitializeStage()
-        {
-            base.InitializeStage();
-            isLoaded = true;
-        }
 
-        private void EnterNextStage()
-        {
-            BargainingGameStage bargainingGameStage = new BargainingGameStage();
-            _gameMain.SwitchStage(bargainingGameStage);
-        }
-
-        public void CollectItem()
-        {
-           
-        }
-      
         private void CleanUp()
         {
-            
+            //todo clean assets unload resources
         }
     }
 }

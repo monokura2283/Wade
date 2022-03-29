@@ -9,17 +9,11 @@ namespace WADE.Codes.Triggers
         [Header("Groups")]
         public List<GameObject> _prefabs = new List<GameObject>();
         public  List<Transform> _pivots = new List<Transform>();
-       
-        private int maxCount;
         private int count;
-      
+
+        private AngerSpawn _spawn;
         
-        private void Start()
-        {
-            //  unable items
-            maxCount = _prefabs.Count;
-        }
-      
+     
         public override void WaveAction()
         {
             base.WaveAction();
@@ -27,13 +21,17 @@ namespace WADE.Codes.Triggers
         }
         private void SpawnItem()
         {
+            if (_spawn == null) _spawn = AngerSpawn.Instance;
+            
             foreach (var prefab in _prefabs)
             {
                 var spawnPos = _pivots[count].position;
                 var item = Instantiate(prefab,spawnPos,Quaternion.identity);
-                item.GetComponent<AngerItemBaseCtrl>().SetSpawnPosition(spawnPos);
+                var ctrl = item.GetComponent<AngerItemBaseCtrl>();
+                ctrl.SetSpawnPosition(spawnPos);
                 item.name = prefab.name + "_" + count;
                 count++;
+                _spawn.CollectItem(ctrl);
             }
         }
     }
