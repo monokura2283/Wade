@@ -21,7 +21,8 @@ namespace WADE.Codes.ItemsCtrl
 
         private float maxSpeed = 5;
         private float maxSteerForce = 8;
-        
+        private float floatingHeight = 0.56f;
+
         //cache
         private Vector3 velocity;
         private Transform target;
@@ -30,25 +31,32 @@ namespace WADE.Codes.ItemsCtrl
         
         private float size = 1;
         private Vector3 originalScale;
+
+        public Vector2 xRangeVector2 = new Vector2(-23.48f,-26.225f);
+        public Vector2 YRangeVector2 = new Vector2(0,1.62f);
         private void Start()
         {
             itemRunningState = ItemGameState.D_WAKEUP;
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<Collider>();
+            _rigidbody.isKinematic = true;
+            xRangeVector2 = new Vector2(-23.48f,-26.225f);
+            YRangeVector2 = new Vector2(0,1.62f);
+            
         }
 
-        public void WakeUp(float scaleSize)
+        public void WakeUp(float scaleSize, Transform center)
         {
             Debug.Log($"[depression item scale {scaleSize}]");
             originalScale = Vector3.one * scaleSize;
+            target = center;
             gameObject.SetActive(true);
             transform.DOScale(originalScale, 1).OnComplete(IdleReady);
         }
 
         private void FixedUpdate()
         {
-          
-          
+            UpdateMovement();
         }
 
         private void IdleReady()
@@ -92,21 +100,61 @@ namespace WADE.Codes.ItemsCtrl
 
         private void UpdateMovement()
         {
+            var up = YRangeVector2.x;
+            var down = YRangeVector2.y;
+            var left = xRangeVector2.x;
+            var right = xRangeVector2.y;
+            
+           
+            _rigidbody.AddForce(Vector3.left,ForceMode.VelocityChange);
+            _rigidbody.AddForce(Vector3.right,ForceMode.VelocityChange);
+            
             Vector3 acceleration = Vector3.zero;
 
-            // target 
-            if (target != null)
-            {
-                Vector3 offsetToTarget = (target.position - transform.position);
-                 acceleration = SteerTowards(offsetToTarget);
-            }
-            acceleration.z = 0;
-            _rigidbody.velocity += acceleration * Time.fixedDeltaTime;
+            // // target 
+            // if (target != null)
+            // {
+            //     Vector3 offsetToTarget = (target.position - transform.position);
+            //      acceleration = SteerTowards(offsetToTarget);
+            // }
+            // acceleration.z = 0;
+            // _rigidbody.velocity += acceleration * Time.fixedDeltaTime;
+            //
             
+       
+            if ( transform.position.y > up && transform.position.y < down)
+            {
+                var dist = Mathf.Abs(transform.position.y - up);
+
+                _rigidbody.MovePosition(transform.position + Vector3.down * (dist * dist) * Time.fixedDeltaTime);
+                //   _rigidbody.AddForce(Vector3.down * weight,ForceMode.VelocityChange);
+            }
+            
+            if (transform.position.y < up)
+            {
+                var vel = _rigidbody.velocity;
+                vel.y = 0;
+                _rigidbody.velocity = vel;
+            }
+            if (transform.position.x < left)
+            {
+                var vel = _rigidbody.velocity;
+                vel.x = 0;
+                _rigidbody.velocity = vel;
+            } 
+            if (transform.position.x > right)
+            {
+                var vel = _rigidbody.velocity;
+                vel.x = 0;
+                _rigidbody.velocity = vel;
+            }
+           
+
             // clamp velocity
             var speed = _rigidbody.velocity.magnitude;
             speed = Mathf.Clamp(speed, 0, 2);
             _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
+            
         }
 
         Vector3 SteerTowards (Vector3 vector) {
