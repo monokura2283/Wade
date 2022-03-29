@@ -1155,7 +1155,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0.057918914, y: 0.9980888, z: 0.021565616}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.07387661, y: -0.019552648, z: -0.19825052}
+  m_ConnectedAnchor: {x: -0.073876135, y: -0.019552678, z: -0.1982505}
   serializedVersion: 2
   m_SecondaryAxis: {x: -1, y: 0.0000004180387, z: 0.00000026127418}
   m_XMotion: 0
@@ -1491,7 +1491,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3181567537563263290}
   serializedVersion: 2
-  m_Mass: 0.3
+  m_Mass: 0.5
   m_Drag: 1.25
   m_AngularDrag: 0.5
   m_UseGravity: 0
@@ -1632,7 +1632,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4197919361043730125}
   serializedVersion: 2
-  m_Mass: 0.5
+  m_Mass: 0.6
   m_Drag: 1.25
   m_AngularDrag: 0.5
   m_UseGravity: 0
@@ -2241,7 +2241,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8550791339825240248}
   serializedVersion: 2
-  m_Mass: 0.3
+  m_Mass: 0.5
   m_Drag: 1.25
   m_AngularDrag: 0.5
   m_UseGravity: 0
@@ -2382,7 +2382,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9000493154463676905}
   serializedVersion: 2
-  m_Mass: 0.0000001
+  m_Mass: 0.6
   m_Drag: 1.25
   m_AngularDrag: 0.5
   m_UseGravity: 0
@@ -2557,7 +2557,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -0.17579691, y: -0.9842603, z: -0.018093705}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.06656173, y: -0.020008976, z: 0.19574523}
+  m_ConnectedAnchor: {x: -0.06656128, y: -0.02000901, z: 0.19574524}
   serializedVersion: 2
   m_SecondaryAxis: {x: 1, y: 0.0000005225486, z: -0.0000002612743}
   m_XMotion: 0

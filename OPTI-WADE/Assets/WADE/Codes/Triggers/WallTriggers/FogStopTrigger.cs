@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.Gameplay;
@@ -61,9 +62,13 @@ namespace WADE.Codes.Triggers.WallTriggers
         {
             //sfx
             SoundManager.PlayAudio(fogClearSoundEvent);
-            var emission = fogParticleSystem.emission;
-            emission.enabled = false;
+            //var emission = fogParticleSystem.emission;
+            //emission.enabled = false;
+            var rd = fogParticleSystem.GetComponent<Renderer>();
+            rd.material.DOFade(0, 2f);
             GetComponent<Collider>().enabled = false;
+
+            
          
             //resume player
             _player.Mover.EnableMovement();

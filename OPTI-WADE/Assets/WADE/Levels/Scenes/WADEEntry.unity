@@ -663,6 +663,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WadeMainCharacter
       objectReference: {fileID: 0}
+    - target: {fileID: 3514923852745450809, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
 --- !u!4 &1276216406 stripped

@@ -18,6 +18,8 @@ namespace WADE.Codes.Floater
         [SerializeField]
         private float floatingHeight = 0;
         
+        private Vector3 customG = new Vector3(0,9.81f,0);
+        
         private void Start()
         {
             rigidbody = GetComponent<Rigidbody>();
@@ -34,13 +36,13 @@ namespace WADE.Codes.Floater
                 return;
             }
             
-            rigidbody.AddForceAtPosition(-Physics.gravity / floaterCount ,transform.position,ForceMode.Acceleration);
+            rigidbody.AddForceAtPosition(-customG / floaterCount ,transform.position,ForceMode.Acceleration);
             
             if (transform.position.y < floatingHeight)
             {
                 float displacementMultiplier =
                     Mathf.Clamp01(-(transform.position.y - floatingHeight) / depthBeforeSubmerged) * displacementAmount ;
-                rigidbody.AddForceAtPosition(new Vector3(0f, Mathf.Abs(-Physics.gravity.y) * displacementMultiplier, 0), transform.position,ForceMode.Acceleration);
+                rigidbody.AddForceAtPosition(new Vector3(0f, Mathf.Abs(customG.y) * displacementMultiplier, 0), transform.position,ForceMode.Acceleration);
                 
                 rigidbody.AddForce(displacementMultiplier * -rigidbody.velocity * waterDrag * Time.fixedDeltaTime, ForceMode.VelocityChange);
                 // rigidbody.AddForce(displacementMultiplier * -rigidbody.angularVelocity * waterAngularDrag * Time.fixedDeltaTime, ForceMode.VelocityChange);
