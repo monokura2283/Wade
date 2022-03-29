@@ -237,19 +237,19 @@ namespace WADE.Codes.Character
         #endregion
         
         public void MoveForwardFailed(){
-            attachedJointGroup.DoJointPinAnimation_MoveForwardFailed();
+            attachedJointGroup.DoJointPinAnimationMoveForwardFailed();
         }
         
         public void MoveBackwardFailed(){
-            attachedJointGroup.DoJointPinAnimation_MoveBackwardFailed();
+            attachedJointGroup.DoJointPinAnimationMoveBackwardFailed();
         }
         
         public void MoveForwardTrapped(){
-            attachedJointGroup.DoJointPinAnimation_MoveForwardTrapped();
+            attachedJointGroup.DoJointPinAnimationMoveForwardTrapped();
         }
         
         public void MoveBackwardTrapped(){
-            attachedJointGroup.DoJointPinAnimation_MoveBackwardTrapped();
+            attachedJointGroup.DoJointPinAnimationMoveBackwardTrapped();
         }
     }
     
