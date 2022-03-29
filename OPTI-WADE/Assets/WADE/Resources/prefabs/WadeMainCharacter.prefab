@@ -1453,7 +1453,7 @@ MonoBehaviour:
     RForearmToHand: {x: 0, y: 0, z: 0}
     HeadToTip: {x: 0, y: 0, z: 0}
     FreeFallRagdoll: 1
-    RagdolledBlend: 0
+    RagdolledBlend: 0.5028791
     RotateToPoseForce: 0.796
     UnitySolverIterations: 16
     BlendOnCollision: 0

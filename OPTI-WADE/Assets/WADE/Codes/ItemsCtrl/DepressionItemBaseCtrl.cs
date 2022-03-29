@@ -19,6 +19,13 @@ namespace WADE.Codes.ItemsCtrl
         [SerializeField] private GameObject bubbleExplosionParticle; 
         [SerializeField] private GameObject bubbleBody;
 
+        private float maxSpeed = 5;
+        private float maxSteerForce = 8;
+        
+        //cache
+        private Vector3 velocity;
+        private Transform target;
+        
         public UnityEvent<Vector3> OnScaleFinished = new UnityEvent<Vector3>();
         
         private float size = 1;
@@ -40,9 +47,8 @@ namespace WADE.Codes.ItemsCtrl
 
         private void FixedUpdate()
         {
-            var speed = _rigidbody.velocity.magnitude;
-            speed = Mathf.Clamp(speed, 0, 2);
-            _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
+          
+          
         }
 
         private void IdleReady()
@@ -84,6 +90,28 @@ namespace WADE.Codes.ItemsCtrl
             _collider.enabled = true;
         }
 
+        private void UpdateMovement()
+        {
+            Vector3 acceleration = Vector3.zero;
 
+            // target 
+            if (target != null)
+            {
+                Vector3 offsetToTarget = (target.position - transform.position);
+                 acceleration = SteerTowards(offsetToTarget);
+            }
+            acceleration.z = 0;
+            _rigidbody.velocity += acceleration * Time.fixedDeltaTime;
+            
+            // clamp velocity
+            var speed = _rigidbody.velocity.magnitude;
+            speed = Mathf.Clamp(speed, 0, 2);
+            _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
+        }
+
+        Vector3 SteerTowards (Vector3 vector) {
+            Vector3 v = vector.normalized * maxSpeed - velocity;
+            return Vector3.ClampMagnitude (v,maxSteerForce);
+        }
     }
 }

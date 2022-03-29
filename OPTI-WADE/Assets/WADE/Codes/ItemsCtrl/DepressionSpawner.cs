@@ -9,7 +9,7 @@ namespace WADE.Codes.ItemsCtrl
 {
     public class DepressionSpawner:MonoBehaviourSingleton<DepressionSpawner>
     {
-        [SerializeField]private bool drawGizmos { get; set; }
+        [SerializeField] private bool drawGizmos = false;
         [SerializeField]private GameObject lineRenderer;
         [Header("包围线 - 连接点生成小球")] [SerializeField] private List<Transform> _boundList = new List<Transform>();
 
@@ -18,10 +18,11 @@ namespace WADE.Codes.ItemsCtrl
         [SerializeField] private GameObject root = null;
         [SerializeField] private List<DepressionItemBaseCtrl> container;
         [SerializeField] private List<float> targetRadius;
-
         [SerializeField] private float maxPointDistance;
         [SerializeField] private float minPointDistance;
 
+        [Header("角色中心点")] [SerializeField] private Transform centerTarget;
+        
         public void Update()
         {
             if (Input.GetKeyDown(KeyCode.W))
