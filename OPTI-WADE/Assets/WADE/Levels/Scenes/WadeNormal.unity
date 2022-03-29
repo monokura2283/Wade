@@ -189764,7 +189764,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9631e44172fc2a49ab7918a010124ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  position: 0
 --- !u!1 &991907522
 GameObject:
   m_ObjectHideFlags: 0
@@ -200342,7 +200341,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9631e44172fc2a49ab7918a010124ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  position: 0
 --- !u!1 &1116548914
 GameObject:
   m_ObjectHideFlags: 0
@@ -226042,7 +226040,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9631e44172fc2a49ab7918a010124ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  position: 0
 --- !u!1 &1296406992
 GameObject:
   m_ObjectHideFlags: 0
@@ -251452,7 +251449,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9631e44172fc2a49ab7918a010124ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  position: 0
 --- !u!1 &1501690544
 GameObject:
   m_ObjectHideFlags: 0
@@ -265320,6 +265316,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fogParticleSystem: {fileID: 2099501718}
   fogClearSoundEvent: {fileID: 11400000, guid: 302120b4c6b70304db89bb1f16497431, type: 2}
+  BindedGameStageType: 0
 --- !u!1 &1706568803
 GameObject:
   m_ObjectHideFlags: 3
@@ -290226,6 +290223,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fogParticleSystem: {fileID: 586599139}
   fogClearSoundEvent: {fileID: 11400000, guid: 302120b4c6b70304db89bb1f16497431, type: 2}
+  BindedGameStageType: 1
 --- !u!65 &1916626726
 BoxCollider:
   m_ObjectHideFlags: 0
