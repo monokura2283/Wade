@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
 using WADE.Codes.Core;
 
@@ -12,7 +13,8 @@ namespace WADE.Codes.InputMrg
     public class KeyboardInput:MonoBehaviourSingleton<KeyboardInput>
     {
         public List<Transform> testSpawnPosition = new List<Transform>();
-
+        private bool isRight = true;
+        
         public int index = 0;
         private void Update()
         {
@@ -20,6 +22,23 @@ namespace WADE.Codes.InputMrg
             {
                 WADECharacterController.Instance.transform.position = testSpawnPosition[index++].position;
                 WADEGameMain.Instance.SwitchNext();
+            }
+            
+            if (Input.GetKeyDown(KeyCode.B))
+            {
+                if (isRight)
+                {
+                    WADECharacterController.Instance.Mover.ChangeMoveDirection(MovementToward.Left);
+                    VirtualCamCtrl.Instance.ChangeToLeftOffsetCamera();
+                    isRight = false;
+                }
+                else
+                {
+                    WADECharacterController.Instance.Mover.ChangeMoveDirection(MovementToward.Right);
+                    VirtualCamCtrl.Instance.ChangeToRightOffsetCamera();
+                    isRight = true;
+                }
+                
             }
         }
     }

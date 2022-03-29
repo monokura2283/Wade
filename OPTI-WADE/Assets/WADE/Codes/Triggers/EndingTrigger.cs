@@ -13,6 +13,10 @@ public class EndingTrigger : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
+        if (isTriggered)
+        {
+            return;
+        }
         if (other.transform.GetComponent<CharacterMove>() != null)
         {
             isTriggered = true;

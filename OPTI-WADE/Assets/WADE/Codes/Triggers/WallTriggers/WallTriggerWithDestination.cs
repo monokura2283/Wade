@@ -10,14 +10,26 @@ namespace WADE.Codes.Triggers.WallTriggers
         [SerializeField] private bool moveInXY = false;
         [SerializeField] private Transform destination;
         [SerializeField] private float speed = -1;
+        [SerializeField] private bool isBackTrigger = false;
         private void OnTriggerEnter(Collider other)
         {
             if (destination == null)
             {
                 return;
             }
-            // check character
+            // check character and direction
             var character =  other.GetComponent<WADECharacterController>();
+
+            if (isBackTrigger && character.Mover.movementToward == MovementToward.Right)
+            {
+                return;
+            }
+            
+            if(!isBackTrigger && character.Mover.movementToward == MovementToward.Left)
+            {
+                return;
+            }
+            
             if (character != null)
             {
                 if (!moveInXY)

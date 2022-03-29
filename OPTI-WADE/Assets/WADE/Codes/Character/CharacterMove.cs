@@ -19,7 +19,7 @@ namespace WADE.Codes.Character
         [SerializeField] private float movePeriod = 1;
 
         private WalkingAnimationStatus walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
-        [SerializeField] private MovementToward movementToward = MovementToward.Right;
+        [SerializeField] public MovementToward movementToward = MovementToward.Right;
         [SerializeField] private ParticleSystem characterWave;
         [SerializeField] private AudioSource walkingSoundAudioSource;
         public AttachedJointGroup attachedJointGroup;
@@ -94,10 +94,7 @@ namespace WADE.Codes.Character
                 _animator.SetBool("Walk", _isWalking);
                 if (_isWalking)
                 {
-                    var movement = movementToward == MovementToward.Right
-                        ? Time.deltaTime * speed
-                        : -Time.deltaTime * speed;
-                    transform.Translate(0,0,movement);
+                    transform.Translate(0,0,Time.deltaTime * speed);
                     _timeCounter += Time.deltaTime;
                     if (_timeCounter > movePeriod )
                     {
@@ -233,6 +230,36 @@ namespace WADE.Codes.Character
         public void ChangeMoveDirection(MovementToward type)
         {
             movementToward = type;
+            if (movementToward == MovementToward.Left)
+            {
+                transform.DOLocalRotate(new Vector3(0, -180f, 0), 3f, RotateMode.LocalAxisAdd).SetEase(Ease.Linear)
+                    .OnComplete(() => 
+                    {
+                        _wadeCharacterController.CanManualMove = true;
+                        walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
+                        UpdateWalingStatus(false, 0);
+                    }).OnStart(() =>
+                    {
+                        _wadeCharacterController.CanManualMove = false;
+                        UpdateWalingStatus(true, 0);
+                        walkingAnimationStatus = WalkingAnimationStatus.FIXED_WALKING;
+                    });
+            }
+            else
+            {
+                transform.DOLocalRotate(new Vector3(0, 180f, 0), 3f, RotateMode.LocalAxisAdd).SetEase(Ease.Linear)
+                    .OnComplete(() => 
+                    {
+                        _wadeCharacterController.CanManualMove = true;
+                        walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
+                        UpdateWalingStatus(false, 0);
+                    }).OnStart(() =>
+                    {
+                        _wadeCharacterController.CanManualMove = false;
+                        UpdateWalingStatus(true, 0);
+                        walkingAnimationStatus = WalkingAnimationStatus.FIXED_WALKING;
+                    });
+            }
         }
         
         #endregion

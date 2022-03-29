@@ -169,7 +169,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3514923852633530445}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.1, z: 0}
+  m_LocalPosition: {x: 0, y: 0.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 470297639985460615}
@@ -1124,7 +1124,7 @@ Rigidbody:
   m_Mass: 0.3
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -1155,7 +1155,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0.057918914, y: 0.9980888, z: 0.021565616}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.073876135, y: -0.019552678, z: -0.1982505}
+  m_ConnectedAnchor: {x: -0.07387661, y: -0.019552648, z: -0.19825052}
   serializedVersion: 2
   m_SecondaryAxis: {x: -1, y: 0.0000004180387, z: 0.00000026127418}
   m_XMotion: 0
@@ -1265,7 +1265,7 @@ Rigidbody:
   m_Mass: 0.5
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -1482,7 +1482,7 @@ MonoBehaviour:
   RootBone: {fileID: 0}
   CustomRagdollAnimator: {fileID: 0}
   AutoDestroy: 1
-  TargetParentForRagdollDummy: {fileID: 0}
+  TargetParentForRagdollDummy: {fileID: 3514923852745450808}
 --- !u!54 &3207302843602237961
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1494,7 +1494,7 @@ Rigidbody:
   m_Mass: 0.5
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -1509,7 +1509,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 0.08575614
+  m_Radius: 0.0676535
   m_Height: 0.43062064
   m_Direction: 0
   m_Center: {x: -0.20505753, y: 0.000000044703484, z: -0.015158295}
@@ -1635,7 +1635,7 @@ Rigidbody:
   m_Mass: 0.6
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -1650,7 +1650,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 0.1
+  m_Radius: 0.09366623
   m_Height: 0.4009152
   m_Direction: 0
   m_Center: {x: -0.2178887, y: -0.0000022798777, z: 0.000000077619916}
@@ -1776,7 +1776,7 @@ Rigidbody:
   m_Mass: 0.2
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -1917,7 +1917,7 @@ Rigidbody:
   m_Mass: 0.2
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -2058,7 +2058,7 @@ Rigidbody:
   m_Mass: 0.9
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -2199,7 +2199,7 @@ Rigidbody:
   m_Mass: 1.6
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -2244,7 +2244,7 @@ Rigidbody:
   m_Mass: 0.5
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -2259,7 +2259,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 0.07596655
+  m_Radius: 0.05661636
   m_Height: 0.4306208
   m_Direction: 0
   m_Center: {x: 0.20505725, y: 0.000000026077032, z: 0.02208259}
@@ -2385,7 +2385,7 @@ Rigidbody:
   m_Mass: 0.6
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -2400,7 +2400,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 0.1
+  m_Radius: 0.08413886
   m_Height: 0.400915
   m_Direction: 0
   m_Center: {x: 0.2178886, y: -0.0000012423843, z: -0.00000002940942}
@@ -2526,7 +2526,7 @@ Rigidbody:
   m_Mass: 0.3
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
@@ -2557,7 +2557,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -0.17579691, y: -0.9842603, z: -0.018093705}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.06656128, y: -0.02000901, z: 0.19574524}
+  m_ConnectedAnchor: {x: -0.06656173, y: -0.020008976, z: 0.19574523}
   serializedVersion: 2
   m_SecondaryAxis: {x: 1, y: 0.0000005225486, z: -0.0000002612743}
   m_XMotion: 0
@@ -2667,7 +2667,7 @@ Rigidbody:
   m_Mass: 0.4
   m_Drag: 1.25
   m_AngularDrag: 0.5
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0

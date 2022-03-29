@@ -41,7 +41,7 @@ namespace WADE.Codes.Character
         public void DoJointPinAnimationMoveForwardFailed()
         {
          DOTween.Sequence().Append(DOTween.
-                 To(() => jointPinRightLeg.targetPos, x => jointPinRightLeg.targetPos = x, jointPinRightLeg.oriPos + new Vector3(0,0.3f,0.1f), 0.5f).SetEase(Ease.OutQuad))
+                 To(() => jointPinRightLeg.targetPos, x => jointPinRightLeg.targetPos = x, jointPinRightLeg.oriPos + new Vector3(0,0.1f,0.2f), 0.5f).SetEase(Ease.OutQuad))
              .Append(DOTween.To(() => jointPinRightLeg.targetPos, x => jointPinRightLeg.targetPos = x, jointPinRightLeg.oriPos, 0.5f).SetEase(Ease.InOutQuad))
              .OnComplete(() => { jointPinRightLeg.targetPos = jointPinRightLeg.oriPos; })
              .Play();
@@ -53,7 +53,7 @@ namespace WADE.Codes.Character
             sequence_LeftLeg.Play();
 
             Sequence sequence_jointPinNeck = DOTween.Sequence();
-            sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos + new Vector3(0,0,0.2f), 0.5f).SetEase(Ease.OutQuad));
+            sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos + new Vector3(0,0,0.1f), 0.5f).SetEase(Ease.OutQuad));
             sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos, 0.5f).SetEase(Ease.InOutQuad));
             sequence_jointPinNeck.OnComplete(() => { jointPinNeck.targetPos = jointPinNeck.oriPos; });
             sequence_jointPinNeck.Play();
@@ -64,7 +64,7 @@ namespace WADE.Codes.Character
         {
 
             Sequence sequence_RightLeg = DOTween.Sequence();
-            sequence_RightLeg.Append(DOTween.To(() => jointPinRightLeg.targetPos, x => jointPinRightLeg.targetPos = x, jointPinRightLeg.oriPos + new Vector3(0,0.3f,-0.2f), 0.5f).SetEase(Ease.OutQuad));
+            sequence_RightLeg.Append(DOTween.To(() => jointPinRightLeg.targetPos, x => jointPinRightLeg.targetPos = x, jointPinRightLeg.oriPos + new Vector3(0,0f,-0.2f), 0.5f).SetEase(Ease.OutQuad));
             sequence_RightLeg.Append(DOTween.To(() => jointPinRightLeg.targetPos, x => jointPinRightLeg.targetPos = x, jointPinRightLeg.oriPos, 0.5f).SetEase(Ease.InOutQuad));
             sequence_RightLeg.OnComplete(() => { jointPinRightLeg.targetPos = jointPinRightLeg.oriPos; });
             sequence_RightLeg.Play();
@@ -79,7 +79,7 @@ namespace WADE.Codes.Character
         public void DoJointPinAnimationMoveForwardTrapped()
         {
             Sequence sequence_jointPinNeck = DOTween.Sequence();
-            sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos + new Vector3(0,0,0.5f), 0.5f).SetEase(Ease.OutQuad));
+            sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos + new Vector3(0,0,0.8f), 0.5f).SetEase(Ease.OutQuad));
             sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos, 0.5f).SetEase(Ease.InOutQuad));
             sequence_jointPinNeck.OnComplete(() => { jointPinNeck.targetPos = jointPinNeck.oriPos; });
             sequence_jointPinNeck.Play();
@@ -94,7 +94,7 @@ namespace WADE.Codes.Character
         public void DoJointPinAnimationMoveBackwardTrapped()
         {
             Sequence sequence_jointPinNeck = DOTween.Sequence();
-            sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos + new Vector3(0,0,-0.5f), 0.5f).SetEase(Ease.OutQuad));
+            sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos + new Vector3(0,0,-0.8f), 0.5f).SetEase(Ease.OutQuad));
             sequence_jointPinNeck.Append(DOTween.To(() => jointPinNeck.targetPos, x => jointPinNeck.targetPos = x, jointPinNeck.oriPos, 0.5f).SetEase(Ease.InOutQuad));
             sequence_jointPinNeck.OnComplete(() => { jointPinNeck.targetPos = jointPinNeck.oriPos; });
             sequence_jointPinNeck.Play();
