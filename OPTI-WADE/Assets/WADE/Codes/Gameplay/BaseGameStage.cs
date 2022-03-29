@@ -11,10 +11,11 @@ namespace WADE.Codes.Gameplay
         public string StageName => _stageName;
         private GameplaySetting _setting = null;
 
+        public GameStageType _stageType;
 
         public virtual void InitializeStage()
         {
-            Debug.Log($"Enter {_stageName}");
+            Debug.Log($"Enter {_stageType.ToString()}");
         }
 
         public virtual void OnEnableStage()
@@ -39,6 +40,11 @@ namespace WADE.Codes.Gameplay
 
         public virtual void SwitchNext()
         {
+        }
+
+        public virtual bool IsStageCleared()
+        {
+            return true;
         }
     }
 }

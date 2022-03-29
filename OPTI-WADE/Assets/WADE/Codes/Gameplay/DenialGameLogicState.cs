@@ -3,21 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.ItemsCtrl;
+using WADE.Codes.Triggers.WallTriggers;
 
 namespace WADE.Codes.Gameplay
 {
+    /// <summary>
+    ///  in level collection 
+    /// </summary>
     public class DenialGameLogicState:BaseLogicState
     {
-        [Header(" limits before clearing stage")]
-        public float maxMoveInX = 0;
-
-        [Header("back zone")] public Transform resetPivot;
-
-        public Vector3 GetBackPosition()
-        {
-            return resetPivot.position;
-        }
-
-      
+        [SerializeField] private FogStopTrigger clearFogStopTrigger;
     }
 }

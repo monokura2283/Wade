@@ -37,9 +37,6 @@ namespace WADE.Codes.ItemsCtrl
            CheckDeadZone();
         }
         
-
-      
-        
         public void ThrowBack(Vector3 backPosition)
         {
             itemGameState = ItemGameState.Return;
@@ -113,11 +110,6 @@ namespace WADE.Codes.ItemsCtrl
             }
         }
 
-        void RevertNormalState()
-        {
-            
-        }
-
         /// <summary>
         ///  count if the object goes into a dead zone. reset the timer once it goes out of the water plane 
         /// </summary>
@@ -137,7 +129,5 @@ namespace WADE.Codes.ItemsCtrl
         {
             Destroy(gameObject);
         }
-
-        
     }
 }

@@ -15,22 +15,19 @@ namespace WADE.Codes.Gameplay
     /// </summary>
     public class DenialGameStage:BaseGameStage
     {
-
+        // dragging cache
+        private Rigidbody selectedRigidbody;
         private bool _mouseState;
-        public Vector3 screenSpace;
-        public Vector3 offset;
-
-        private bool clearStage = false;
-
+        // components
         private DenialGameLogicState danialState;
         private WADECharacterController _player;
         private SceneMrg _sceneMrg;
         private WADEGameMain _gameMain;
         private List<DenialItemCtrl> _danialItemCtrls;
-
-        private Rigidbody selectedRigidbody;
+        // states
         private bool isLoaded = false;
-        
+       [SerializeField] private bool IsClearedStage = false; // just open for checking 
+
         public DenialGameStage()
         {
             _sceneName = "WadeNormal";
@@ -49,7 +46,6 @@ namespace WADE.Codes.Gameplay
         {
             base.Update();
             DetectDraggingObject();
-            CheckCleared();
         }
 
         public override void FixedUpdate()
@@ -70,30 +66,21 @@ namespace WADE.Codes.Gameplay
             EnterNextStage();
         }
 
-
-        private void CheckCleared()
+        public override bool IsStageCleared()
         {
-            if(clearStage || _danialItemCtrls == null) return;
-             var item = _danialItemCtrls.Find(a => a.waitToClean == false);
-             if (item == null)
-             {
-                 clearStage = true;
-             }
+            var item = _danialItemCtrls.Find(a => a.waitToClean == false);
+            if (item == null)
+            {
+                IsClearedStage = true;
+            }
+            return IsClearedStage;
         }
-        
+
         private void CheckCharacterMoveZone()
         {
             var state = WADEGameMain.Instance._setting;
             if(state == null || _player == null ) return;
-            // if (!clearStage && _player.transform.position.x 
-            //     < state.GetComponent<DenialGameLogicState>().maxMoveInX)
-            // {
-            //     _player.UpdateLastPosition();//_player.ResetLastPosition();
-            // }
-            // else
-            {
-                _player.UpdateLastPosition();
-            }
+            _player.UpdateLastPosition();
         }
 
         
@@ -141,8 +128,6 @@ namespace WADE.Codes.Gameplay
             }
         }
 
-       
-
         private void AfterSceneLoaded()
         {
             _gameMain.WadeCharacterController = GameObject
@@ -162,6 +147,10 @@ namespace WADE.Codes.Gameplay
             _gameMain.SwitchStage(angerGameStage);
         }
 
+        private void IsAllObjectCleared()
+        {
+           
+        }
 
         void CleanScene()
         {

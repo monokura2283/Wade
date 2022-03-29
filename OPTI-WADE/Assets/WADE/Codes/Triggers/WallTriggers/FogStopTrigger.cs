@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes.Character;
+using WADE.Codes.Gameplay;
 using WADE.Codes.InputMrg;
 using WADE.Codes.SoundSystem;
 
@@ -18,10 +19,15 @@ namespace WADE.Codes.Triggers.WallTriggers
         private WADECharacterController _player;
         private bool notAdded = true;
 
+        public GameStageType BindedGameStageType;
+        
+        public Predicate<BaseGameStage> IsStageClear;
+
         private void Start()
         {
             //find the swipe controller
             _swipe = WADEGameMain.Instance.GetComponent<SwipeMoveInput>();
+            InitializeEvent();
         }
 
 
@@ -36,7 +42,6 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         private void OnTriggerEnter(Collider other)
         {
-            
             // first set not moving
             if (_player == null)
             {
@@ -48,7 +53,6 @@ namespace WADE.Codes.Triggers.WallTriggers
                 _player.Mover.DisableMovement();
                 AddEvents();
             }
-            
         }
 
         private void Disappear()
@@ -80,7 +84,7 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         #endregion
 
-        #region Events
+        #region Handle Events
 
         private void AddEvents()
         {
@@ -92,6 +96,19 @@ namespace WADE.Codes.Triggers.WallTriggers
             }
         }
 
+
+        /// <summary>
+        ///  check clear if the stage is cleared
+        /// </summary>
+        private void InitializeEvent()
+        {
+            if (BindedGameStageType != GameStageType.NONE)
+            {
+                IsStageClear = stage => stage.IsStageCleared();
+
+            }
+        }
+        
         #endregion
       
         #region Clean
