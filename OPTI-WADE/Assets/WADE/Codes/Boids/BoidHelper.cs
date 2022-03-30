@@ -5,7 +5,7 @@ namespace WADE.Codes.Boids
  
     public static class BoidHelper
     {
-        const int numViewDirections = 300;
+        const int numViewDirections = 20;
         public static readonly Vector3[] directions;
         
         static BoidHelper () {
@@ -21,7 +21,7 @@ namespace WADE.Codes.Boids
 
                 float x = Mathf.Sin (inclination) * Mathf.Cos (azimuth);
                 float y = Mathf.Sin (inclination) * Mathf.Sin (azimuth);
-                float z = Mathf.Cos (inclination);
+                float z = 0;
                 directions[i] = new Vector3 (x, y, z);
             }
         }

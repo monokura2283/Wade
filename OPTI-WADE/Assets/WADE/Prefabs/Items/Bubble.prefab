@@ -157,14 +157,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a590325b84f6154439b62b453e991c14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 134217728
   itemRunningState: 11
   bubbleExplosionParticle: {fileID: 3375801235569197438}
   bubbleBody: {fileID: 3375801235691716470}
+  velocity: {x: 0, y: 0, z: 0}
+  position: {x: 0, y: 0, z: 0}
+  xRangeVector2: {x: 0, y: 0}
+  YRangeVector2: {x: 0, y: 0}
   OnScaleFinished:
     m_PersistentCalls:
       m_Calls: []
-  xRangeVector2: {x: 0, y: 0}
-  YRangeVector2: {x: 0, y: 0}
 --- !u!1001 &8547473677673170267
 PrefabInstance:
   m_ObjectHideFlags: 0
