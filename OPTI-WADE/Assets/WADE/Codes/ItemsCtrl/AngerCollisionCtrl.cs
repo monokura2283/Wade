@@ -27,7 +27,6 @@ namespace WADE.Codes.ItemsCtrl
             {
                 collisionCount ++;
                 HandleAngerCollision(collisionCount);  
-                Debug.Log($"{gameObject.name} , {collisionCount}");
             }
         }
 

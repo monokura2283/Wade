@@ -69,8 +69,6 @@ namespace WADE.Codes.Triggers.WallTriggers
             
             if (character != null)
             {
-                print(transform.name);
-                print(character);
                 //check direction
                 if (isBackTrigger && character.Mover.movementToward == MovementToward.Right)
                 {

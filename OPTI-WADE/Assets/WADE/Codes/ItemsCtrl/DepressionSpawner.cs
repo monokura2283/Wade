@@ -149,7 +149,7 @@ namespace WADE.Codes.ItemsCtrl
                 var bubble =   Instantiate(prefab.gameObject,respawnPosition, prefab.transform.rotation, root.transform).GetComponent<DepressionItemBaseCtrl>();
                 bubble.gameObject.name = $"{container.Count} _ bubble";
                 container.Add(bubble);
-                bubble.WakeUp(Random.Range(0.7f, 1f),centerTarget,xRangeVector2,YRangeVector2,null);
+                bubble.WakeUp(Random.Range(0.7f, 1.5f),centerTarget,xRangeVector2,YRangeVector2,null);
             }
         }
 

@@ -120,6 +120,7 @@ namespace WADE.Codes.ItemsCtrl
 
             #region vertically
 
+            // in center
             if ( position.y > up && position.y < down)
             {
                 var dist = Mathf.Abs(position.y - up);
@@ -127,7 +128,11 @@ namespace WADE.Codes.ItemsCtrl
                 acceleration += downForce;
             }
             
-            // inbound checking
+            if ( position.x > left && position.x < right)
+            {
+            }
+            
+            // out bound 
             if (position.y < up )
             {
                 var dist = Mathf.Abs(position.y - up);
@@ -144,7 +149,15 @@ namespace WADE.Codes.ItemsCtrl
 
             #endregion
             
-       
+            if (position.x < left)
+            {
+                velocity.x = 0;
+            }
+
+            if (position.x > right)
+            {
+                velocity.x = 0;
+            }
             
             // handle collision
             if (IsHeadingForCollision())
@@ -156,16 +169,7 @@ namespace WADE.Codes.ItemsCtrl
 
             velocity += acceleration * Time.fixedDeltaTime;
 
-            if (position.x < left)
-            {
-                velocity.x = 0;
-            }
-
-            if (position.x > right)
-            {
-                velocity.x = 0;
-            }
-            
+           
             float speed = velocity.magnitude;
             speed = Mathf.Clamp (speed, 0, 5);
             velocity = velocity.normalized * speed;

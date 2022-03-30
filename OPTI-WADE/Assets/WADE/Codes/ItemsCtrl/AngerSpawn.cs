@@ -7,7 +7,7 @@ namespace WADE.Codes.ItemsCtrl
 {
     public class AngerSpawn : MonoBehaviourSingleton<AngerSpawn>
     {
-        [SerializeField] private List<AngerItemBaseCtrl> _obstacles = new List<AngerItemBaseCtrl>();
+       private List<AngerItemBaseCtrl> _obstacles = new List<AngerItemBaseCtrl>();
      
         public void CollectItem(AngerItemBaseCtrl item)
         {

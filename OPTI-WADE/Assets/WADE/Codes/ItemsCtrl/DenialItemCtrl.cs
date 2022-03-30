@@ -129,5 +129,11 @@ namespace WADE.Codes.ItemsCtrl
         {
             Destroy(gameObject);
         }
+
+        private void OnDestroy()
+        {
+            var spawn = DenialSpawn.Instance;
+            spawn.RemoveItem(this);
+        }
     }
 }

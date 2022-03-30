@@ -162,6 +162,16 @@ namespace WADE.Codes.ItemsCtrl
             Destroy(gameObject);
         }
 
+
+        private void OnDestroy()
+        {
+            var spawn = AngerSpawn.Instance;
+            spawn?.RemoveItem(this);
+
+            _crackedSound = null;
+            _shatterredSound = null;
+        }
+
         #endregion
     }
     
