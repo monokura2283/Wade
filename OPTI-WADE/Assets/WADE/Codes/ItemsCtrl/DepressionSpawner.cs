@@ -178,12 +178,7 @@ namespace WADE.Codes.ItemsCtrl
                 var vel = currentBubble.velocity;
                 var isCollided = false;
                 // field force
-                if ( currentBubble.position.y > up && currentBubble.position.y < down)
-                {
-                    var dist = Mathf.Abs(currentBubble.position.y - up);
-                    // _rigidbody.MovePosition(transform.position + Vector3.down * (dist * dist) * Time.fixedDeltaTime);
-                    vel = Vector3.down * dist * dist;
-                }
+              
 
                 // // // collision 
                 // for (int indexB = 0; indexB < numBoids; indexB++)

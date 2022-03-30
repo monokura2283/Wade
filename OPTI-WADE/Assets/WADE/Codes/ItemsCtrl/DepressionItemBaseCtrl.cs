@@ -50,7 +50,6 @@ namespace WADE.Codes.ItemsCtrl
             cachedTransform = transform;
             forward = cachedTransform.forward;
             avoidDir = forward;
-
             itemRunningState = ItemGameState.D_WAKEUP;
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<Collider>();
@@ -118,23 +117,64 @@ namespace WADE.Codes.ItemsCtrl
 
             Vector3 acceleration = Vector3.zero;
 
-            if (IsHeadingForCollision())
+            
+            if ( position.y > up && position.y < down)
             {
-
-                Vector3 collisionAvoidDir = ObstacleRays();
-                // Vector3 collisionAvoidForce = SteerTowards (collisionAvoidDir) * settings.avoidCollisionWeight;
-                // acceleration += collisionAvoidForce;
+                var dist = Mathf.Abs(position.y - up);
+                Vector3 downForce =  SteerTowards(Vector3.down) * dist * dist * .2f;
+                acceleration += downForce;
             }
 
+            if (position.y > down)
+            {
+                var dist = Mathf.Abs(position.y - down);
+                Vector3 downForce =  SteerTowards(Vector3.down) * dist * dist * 5f;
+                acceleration += downForce;
+            }
+            
+            if (IsHeadingForCollision())
+            {
+                Vector3 collisionAvoidDir = ObstacleRays();
+                Vector3 collisionAvoidForce = SteerTowards (collisionAvoidDir) * .5f;
+                acceleration += collisionAvoidForce;
+                 // velocity = collisionAvoidDir.normalized * 3;
+            }
 
-            cachedTransform.position += velocity * Time.deltaTime;
+            
+            
+            
+            velocity += acceleration * Time.fixedDeltaTime;
+            Debug.Log(velocity + "vel");
+            
+            // inbound checking
+            if (position.y < up )
+            {
+                velocity.y = 0;
+            }
+
+            if (position.x < left)
+            {
+                velocity.x = 0;
+            }
+
+            if (position.x > right)
+            {
+                velocity.x = 0;
+            }
+            
+        
+            
+            
+            float speed = velocity.magnitude;
+            speed = Mathf.Clamp (speed, 0, 5);
+            velocity = velocity.normalized * speed;
+            cachedTransform.position += velocity * Time.fixedDeltaTime;
             position = cachedTransform.position;
         }
 
         bool IsHeadingForCollision()
         {
             RaycastHit hit;
-
             var colliders =
                 Physics.OverlapSphere(_collider.bounds.center, _collider.bounds.size.x / 2f, obstacleMask.value);
             for (int i = 0; i < colliders.Length; i++)
@@ -152,18 +192,17 @@ namespace WADE.Codes.ItemsCtrl
         {
             Vector3[] rayDirections = BoidHelper.directions;
 
-            for (int i = 0; i < rayDirections.Length; i++)
+            for (int i = 1; i < rayDirections.Length; i++)
             {
                 Vector3 dir = cachedTransform.TransformDirection(rayDirections[i]);
-                Ray ray = new Ray(position, dir);
-              
-                if (!Physics.SphereCast (ray, _collider.bounds.size.x / 2, collisionAvoidDst, obstacleMask))
+                var colliders = Physics.OverlapSphere(position + dir.normalized * (_collider.bounds.size.x / 2), 0.2f,
+                    obstacleMask);
+                if (colliders.Length <= 1)
                 {
                     avoidDir = dir;
                     return dir;
                 }
             }
-
             return Vector3.zero;
         }
 
@@ -185,18 +224,20 @@ namespace WADE.Codes.ItemsCtrl
 
         private void OnDrawGizmos()
         {
-            Gizmos.color = IsHeadingForCollision() ? Color.grey : Color.green;
+            Gizmos.color = IsHeadingForCollision() ? Color.grey : Color.blue;
             Gizmos.DrawWireSphere(_collider.bounds.center, _collider.bounds.size.x / 2f);
-           
             Vector3[] rayDirections = BoidHelper.directions;
             for (int i = 0; i < rayDirections.Length; i++)
             {
                 Vector3 dir = cachedTransform.TransformDirection(rayDirections[i]);
-                Ray ray = new Ray(position,  dir.normalized * (_collider.bounds.size.x / 2));
                 Gizmos.color = Color.yellow;
                 RaycastHit hit;
                 Gizmos.DrawLine(position, position +dir.normalized * (_collider.bounds.size.x / 2) );
-                if (!Physics.SphereCast(position,boundsRadius,dir, out hit, (_collider.bounds.size.x / 2) ))
+                // if (!Physics.SphereCast(position,0.1f,dir, out hit, (_collider.bounds.size.x / 2),obstacleMask))
+                int maxColliders = 10;
+                var collider = Physics.OverlapSphere(position + dir.normalized * (_collider.bounds.size.x / 2), 0.2f,
+                    obstacleMask);
+                if ( collider.Length > 1)
                 {
                     Gizmos.color = Color.red;
                 }
@@ -206,7 +247,7 @@ namespace WADE.Codes.ItemsCtrl
                 }
                 
                 
-                Gizmos.DrawWireSphere(position + dir, boundsRadius);
+                Gizmos.DrawWireSphere(position + dir.normalized * (_collider.bounds.size.x / 2) , 0.1f);
             }
             
             Gizmos.color = Color.black;

@@ -285,7 +285,6 @@ namespace WADE.Codes.Character
                         _wadeCharacterController.CanManualMove = true;
                         walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                         UpdateWalingStatus(false, 0);
-                        Debug.Log("pop - 1");
                         RoatationCallBack?.Invoke(_wadeCharacterController);
                     }).OnStart(() =>
                     {
@@ -317,18 +316,6 @@ namespace WADE.Codes.Character
         
 
         #endregion
-
-
-        private void OnTriggerEnter(Collider other)
-        {
-         
-        }
-
-        private void OnTriggerExit(Collider other)
-        {
-          
-        }
-
 
         #region PositionHelper
 
