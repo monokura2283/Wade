@@ -124,6 +124,14 @@ namespace WADE.Codes.ItemsCtrl
                 Vector3 downForce =  SteerTowards(Vector3.down) * dist * dist * .2f;
                 acceleration += downForce;
             }
+            
+            // inbound checking
+            if (position.y < up )
+            {
+                var dist = Mathf.Abs(position.y - up);
+                Vector3 downForce =  SteerTowards(Vector3.up) * dist * dist * 5f;
+                acceleration += downForce;
+            }
 
             if (position.y > down)
             {
@@ -146,11 +154,7 @@ namespace WADE.Codes.ItemsCtrl
             velocity += acceleration * Time.fixedDeltaTime;
             Debug.Log(velocity + "vel");
             
-            // inbound checking
-            if (position.y < up )
-            {
-                velocity.y = 0;
-            }
+          
 
             if (position.x < left)
             {
