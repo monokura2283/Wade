@@ -44,7 +44,8 @@ namespace WADE.Codes.ItemsCtrl
 
         private float boundsRadius = .27f;
         private float collisionAvoidDst = 5;
-
+        private bool isReady = false;
+        
         private void Start()
         {
             cachedTransform = transform;
@@ -57,23 +58,26 @@ namespace WADE.Codes.ItemsCtrl
 
         }
 
-        public void WakeUp(float scaleSize, Transform center, Vector2 xRange, Vector2 yRange)
+        public void WakeUp(float scaleSize, Transform center, Vector2 xRange, Vector2 yRange, Action<float> callback)
         {
             Debug.Log($"[depression item scale {scaleSize}]");
             originalScale = Vector3.one * scaleSize;
             target = center;
             xRangeVector2 = xRange;
             YRangeVector2 = yRange;
-
-            gameObject.SetActive(true);
-            transform.DOScale(originalScale, 1).OnComplete(IdleReady);
+            transform.DOScale(originalScale, 1).OnComplete(() =>
+            {
+                IdleReady(callback);
+            });
         }
 
 
 
-        private void IdleReady()
+        private void IdleReady( Action<float> callback)
         {
             _collider.isTrigger = false;
+            isReady = true;
+            callback?.Invoke(GetColliderArea());
         }
 
         public void ToucheBubble()
@@ -81,7 +85,9 @@ namespace WADE.Codes.ItemsCtrl
             if (size >= 1.4f)
             {
                 size += 0.03f;
-                transform.DOScale(originalScale * size, 0.03f).OnComplete(() => { Destroy(gameObject); });
+                transform.
+                    DOScale(originalScale * size, 0.03f)
+                    .OnComplete(Kill);
                 var _ps = bubbleExplosionParticle.GetComponent<ParticleSystem>();
                 var _ps_shape = _ps.shape;
                 _ps_shape.radius = originalScale.x * size / 2f;
@@ -95,18 +101,13 @@ namespace WADE.Codes.ItemsCtrl
             }
         }
 
-        public void AddForce(Vector3 pos)
+        private void Kill()
         {
-            _rigidbody.AddForce(pos);
+            var spawn = DepressionSpawner.Instance;
+            spawn.RemoveItem(this);            
+            Destroy(gameObject); 
         }
-
-
-        IEnumerator ActivateColliderUntil(float second)
-        {
-            yield return new WaitForSeconds(second);
-            _collider.enabled = true;
-        }
-
+  
         public void UpdateMovement()
         {
 
@@ -117,7 +118,8 @@ namespace WADE.Codes.ItemsCtrl
 
             Vector3 acceleration = Vector3.zero;
 
-            
+            #region vertically
+
             if ( position.y > up && position.y < down)
             {
                 var dist = Mathf.Abs(position.y - up);
@@ -139,22 +141,20 @@ namespace WADE.Codes.ItemsCtrl
                 Vector3 downForce =  SteerTowards(Vector3.down) * dist * dist * 5f;
                 acceleration += downForce;
             }
+
+            #endregion
             
+       
+            
+            // handle collision
             if (IsHeadingForCollision())
             {
                 Vector3 collisionAvoidDir = ObstacleRays();
                 Vector3 collisionAvoidForce = SteerTowards (collisionAvoidDir) * .5f;
                 acceleration += collisionAvoidForce;
-                 // velocity = collisionAvoidDir.normalized * 3;
             }
 
-            
-            
-            
             velocity += acceleration * Time.fixedDeltaTime;
-            Debug.Log(velocity + "vel");
-            
-          
 
             if (position.x < left)
             {
@@ -165,9 +165,6 @@ namespace WADE.Codes.ItemsCtrl
             {
                 velocity.x = 0;
             }
-            
-        
-            
             
             float speed = velocity.magnitude;
             speed = Mathf.Clamp (speed, 0, 5);
@@ -210,15 +207,6 @@ namespace WADE.Codes.ItemsCtrl
             return Vector3.zero;
         }
 
-
-        public void UpdateBoid()
-        {
-            // clamp velocity
-            var speed = _rigidbody.velocity.magnitude;
-            speed = Mathf.Clamp(speed, 0, 2);
-            _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
-        }
-
         Vector3 SteerTowards(Vector3 vector)
         {
             Vector3 v = vector.normalized * maxSpeed - velocity;
@@ -228,6 +216,7 @@ namespace WADE.Codes.ItemsCtrl
 
         private void OnDrawGizmos()
         {
+            return;
             Gizmos.color = IsHeadingForCollision() ? Color.grey : Color.blue;
             Gizmos.DrawWireSphere(_collider.bounds.center, _collider.bounds.size.x / 2f);
             Vector3[] rayDirections = BoidHelper.directions;
@@ -256,6 +245,12 @@ namespace WADE.Codes.ItemsCtrl
             
             Gizmos.color = Color.black;
             Gizmos.DrawLine(position, position + avoidDir.normalized);
+        }
+
+        public float GetColliderArea()
+        {
+            var r = _collider.bounds.size.x / 2;
+            return r * r * 3.14f;
         }
     }
 }

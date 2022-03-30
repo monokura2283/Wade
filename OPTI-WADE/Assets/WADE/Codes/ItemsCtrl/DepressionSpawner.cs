@@ -28,7 +28,10 @@ namespace WADE.Codes.ItemsCtrl
         public Vector2 YRangeVector2 = new Vector2(0,1.62f);
         
         private bool isLoaded = false;
+        private Action onRemoveItem;
+        private Vector3 respawnPosition;
 
+        [SerializeField] private float totalArea;
         private void Start()
         {
             xRangeVector2 = new Vector2(-23.48f,-26.225f);
@@ -42,8 +45,6 @@ namespace WADE.Codes.ItemsCtrl
                 SpawnBubble();
             }
         }
-
-
         public void SpawnBubble()
         {
             container = new List<DepressionItemBaseCtrl>();
@@ -61,13 +62,15 @@ namespace WADE.Codes.ItemsCtrl
               var bubble =   Instantiate(prefab.gameObject, _boundList[i].position, prefab.transform.rotation, root.transform).GetComponent<DepressionItemBaseCtrl>();
               bubble.gameObject.name = $"{i} _ bubble";
               container.Add(bubble);
-              bubble.WakeUp(targetRadius[i] * 2,centerTarget,xRangeVector2,YRangeVector2);
+              bubble.WakeUp(targetRadius[i] * 2,centerTarget,xRangeVector2,YRangeVector2,SumUpArea);
             }
-
             isLoaded = true;
         }
 
-
+        void SumUpArea(float area)
+        {
+            totalArea += area;
+        }
         private void InitializeBoundBoxParas()
         {
             var segmentDistances = new List<float>(); 
@@ -125,86 +128,45 @@ namespace WADE.Codes.ItemsCtrl
             }
         }
         
-        private void OnDrawGizmos()
-        {
-            if (drawGizmos)
-            {
-                Gizmos.color = Color.red;
-                for (int i = 0; i < _boundList.Count - 1; i++)
-                {
-                    Gizmos.DrawLine(_boundList[i].position, _boundList[i + 1].position);
-                }
-            }
-            
-            Gizmos.color = Color.yellow;
-            var directions = new Vector3[300];
-
-            // float goldenRatio = (1 + Mathf.Sqrt (5)) / 2;
-            // float angleIncrement = Mathf.PI * 2 * goldenRatio;
-            //
-            // for (int i = 0; i < 600; i++) {
-            //     float t = (float) i / 600;
-            //     float inclination = Mathf.Acos (1 - 2 * t);
-            //     float azimuth = angleIncrement * i;
-            //
-            //     float x = Mathf.Sin (inclination) * Mathf.Cos (azimuth);
-            //     float y = Mathf.Sin (inclination) * Mathf.Sin (azimuth);
-            //     float z = 0;
-            //     directions[i] = new Vector3 (x, y, z);
-            //     Gizmos.DrawLine(Vector3.zero, directions[i]);
-            // }
-            //
-       
-           
-        }
-
 
         private void FixedUpdate()
         {
             if(!isLoaded) return;
-            
-            var up = YRangeVector2.x;
-            var down = YRangeVector2.y;
-            var left = xRangeVector2.x;
-            var right = xRangeVector2.y;
-            int numBoids = container.Count;
-            
-            
-            
-           
+        
             for (int i = 0; i < container.Count; i++)
             {
-                var currentBubble = container[i];
-                var vel = currentBubble.velocity;
-                var isCollided = false;
-                // field force
-              
-
-                // // // collision 
-                // for (int indexB = 0; indexB < numBoids; indexB++)
-                // {
-                //     if (i != indexB)
-                //     {
-                //         var boidB = container[indexB];
-                //         Vector3 offset = boidB.position - currentBubble.position;
-                //         float sqrDst = offset.x * offset.x + offset.y * offset.y; // only cares about xy plane
-                //         var nonInter = (boidB.BodySize / 2 + currentBubble.BodySize / 2);
-                //         if (offset.magnitude < nonInter )
-                //         {
-                //             isCollided = true;
-                //             break;
-                //         }
-                //     }
-                // }
-                container[i].velocity = vel; 
                 container[i].UpdateMovement(); 
             }
-            
-            
-            
-            for (int i = 0; i < container.Count; i++) {
-             
+        }
+
+        public void RemoveItem(DepressionItemBaseCtrl depressionItemBaseCtrl)
+        {
+            container.Remove(depressionItemBaseCtrl);
+            respawnPosition = depressionItemBaseCtrl.position;
+            respawnPosition.y = 2;
+            if (CurrentBubbleArea() < totalArea)
+            {
+                var bubble =   Instantiate(prefab.gameObject,respawnPosition, prefab.transform.rotation, root.transform).GetComponent<DepressionItemBaseCtrl>();
+                bubble.gameObject.name = $"{container.Count} _ bubble";
+                container.Add(bubble);
+                bubble.WakeUp(Random.Range(0.7f, 1f),centerTarget,xRangeVector2,YRangeVector2,null);
             }
+        }
+
+
+        private float CurrentBubbleArea()
+        {
+            var total = 0f;
+            foreach (var itemBaseCtrl in container)
+            {
+                total += itemBaseCtrl.GetColliderArea();
+            }
+
+            return total;
+        }
+        
+        private void ReSpawnNewBubble()
+        {
             
         }
     }
