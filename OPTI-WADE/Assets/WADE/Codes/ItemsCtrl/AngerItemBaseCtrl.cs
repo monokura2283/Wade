@@ -3,6 +3,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Gameplay;
+using WADE.Codes.Helpers;
 using WADE.Codes.SoundSystem;
 
 namespace WADE.Codes.ItemsCtrl
@@ -18,7 +19,7 @@ namespace WADE.Codes.ItemsCtrl
         [Header("运行时状态")]
         [SerializeField] private ItemGameState itemRunningState;
 
-        [Header("丢失拖拽高度")] private float loseDragHeight = 0;
+        [Header("丢失拖拽高度")] private float loseDragHeight = -0.5f;
         [Header("破碎预制体")]
         [SerializeField] private GameObject _shatterredPrefab;
         [Header("破碎材质")]
@@ -84,15 +85,25 @@ namespace WADE.Codes.ItemsCtrl
 
         private void FixedUpdate()
         {
-            if (itemRunningState == ItemGameState.Dragging)
+            if (transform.position.y < loseDragHeight)
             {
-                if (transform.position.y < loseDragHeight)
-                {
-                    GetComponent<Collider>().enabled = false;
-                    ThrowBack();
-                }
+                LoseDragging();
+                _collider.enabled = false;
+                _rigidbody.velocity += Vector3.up * Time.fixedDeltaTime *0.2f;
             }
-            
+
+            if (transform.position.y >= spawnPosition.y)
+            {
+                _collider.enabled = true;
+            }
+
+            if (itemRunningState != ItemGameState.Dragging)
+            {
+                var speed = _rigidbody.velocity.magnitude;
+                speed = Mathf.Clamp(speed, 0, 2);
+                _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
+            }
+          
             UpdateBackMoving(); 
         }
 
@@ -104,6 +115,12 @@ namespace WADE.Codes.ItemsCtrl
                 itemRunningState = ItemGameState.Normal;
             }
             _rigidbody.drag = idleDrag;
+
+            if (DragRigidbodyHelper.Instance.selectedRigidbody == _rigidbody)
+            {
+                DragRigidbodyHelper.Instance.SetMove(false);
+            }
+            
         }
 
         #region MovingBack

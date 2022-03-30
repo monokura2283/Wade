@@ -7,7 +7,7 @@ namespace WADE.Codes.Helpers
     {
         public float forceAmount = 500;
 
-        Rigidbody selectedRigidbody;
+        public Rigidbody selectedRigidbody;
         public Camera targetCamera;
         Vector3 originalScreenTargetPosition;
         Vector3 originalRigidbodyPos;
@@ -42,15 +42,21 @@ namespace WADE.Codes.Helpers
         {
             if (selectedRigidbody && canMove)
             {
-                Vector3 mousePositionOffset = targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance)) - originalScreenTargetPosition;
-                Vector3 dragVector = originalRigidbodyPos + mousePositionOffset - selectedRigidbody.transform.position;
-                float maxDragVectorMagnitude = 1f;
-                if (dragVector.magnitude > maxDragVectorMagnitude)
-                {
-                    dragVector = dragVector.normalized * maxDragVectorMagnitude;
-                }
-                selectedRigidbody.velocity = dragVector * forceAmount * Time.fixedDeltaTime;
+               DragAlongMouse(selectedRigidbody);
             }
+        }
+
+        void DragAlongMouse(Rigidbody dragbody)
+        {
+            Vector3 mousePositionOffset = 
+                targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance)) - originalScreenTargetPosition;
+            Vector3 dragVector = originalRigidbodyPos + mousePositionOffset - dragbody.transform.position;
+            float maxDragVectorMagnitude = 1f;
+            if (dragVector.magnitude > maxDragVectorMagnitude)
+            {
+                dragVector = dragVector.normalized * maxDragVectorMagnitude;
+            }
+            dragbody.velocity = dragVector * forceAmount * Time.fixedDeltaTime;
         }
 
         /// <summary>
