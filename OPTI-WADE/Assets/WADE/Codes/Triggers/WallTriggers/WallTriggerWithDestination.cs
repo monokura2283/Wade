@@ -12,9 +12,42 @@ namespace WADE.Codes.Triggers.WallTriggers
         [SerializeField] private float speed = -1;
         [SerializeField] private bool isBackTrigger = false;
         public bool canTriggerAfterTurningAround = true;
+
+        public bool isAddedOnce = false;
+        private WADECharacterController _player;
+        
         private void OnTriggerEnter(Collider other)
         {
+            if (null == other.GetComponent<WADECharacterController>())
+            {
+                return;
+            }
+            
+            if(_player == null) _player =other.GetComponent<WADECharacterController>();
+            // bind event if need
+            if (canTriggerAfterTurningAround)
+            {
+                _player.Mover.RoatationCallBack.AddListener(MoveToDestination);
+                isAddedOnce = true;
+            }
+            
+            
             TriggeredEvent(other);
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            if (null == other.GetComponent<WADECharacterController>())
+            {
+                return;
+            }
+            if(_player == null) _player =other.GetComponent<WADECharacterController>();
+            
+            if (canTriggerAfterTurningAround)
+            {
+                isAddedOnce = false;
+                _player.Mover.RoatationCallBack.RemoveListener(MoveToDestination);
+            }
         }
 
         public void TriggeredEvent(Collider other)
@@ -23,10 +56,16 @@ namespace WADE.Codes.Triggers.WallTriggers
             {
                 return;
             }
-            // check character
-            var character =  other.GetComponent<WADECharacterController>();
-
             
+            MoveToDestination(_player);
+        }
+
+        private void MoveToDestination(WADECharacterController character)
+        {
+            if (character == null)
+            {
+                character = _player;
+            }
             
             if (character != null)
             {
@@ -37,11 +76,12 @@ namespace WADE.Codes.Triggers.WallTriggers
                 {
                     return;
                 }
-            
-                if(!isBackTrigger && character.Mover.movementToward == MovementToward.Left)
+
+                if (!isBackTrigger && character.Mover.movementToward == MovementToward.Left)
                 {
                     return;
                 }
+
                 if (!moveInXY)
                 {
                     character.Mover.MoveToInX(destination.position, speed);
@@ -50,10 +90,14 @@ namespace WADE.Codes.Triggers.WallTriggers
                 {
                     character.Mover.MoveToInXY(destination.position, speed);
                 }
-               
             }
         }
-        
 
+
+        private void OnTriggerStay(Collider other)
+        {
+            var character =  other.GetComponent<WADECharacterController>();
+            
+        }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 using WADE.Codes.CameraMrg;
 using WADE.Codes.Helpers;
@@ -45,9 +46,9 @@ namespace WADE.Codes.Character
         
         
         public bool validSwipe = false;
-        
-        delegate void AfterTurningCallback(Collider other);
-        AfterTurningCallback afterTurningCallback;
+
+        public UnityEvent<WADECharacterController> RoatationCallBack 
+            = new UnityEvent<WADECharacterController>();
         
         private void Start()
         {
@@ -267,7 +268,8 @@ namespace WADE.Codes.Character
                         _wadeCharacterController.CanManualMove = true;
                         walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                         UpdateWalingStatus(false, 0);
-                        afterTurningCallback(GetComponent<Collider>());
+                        Debug.Log("pop - 1");
+                        RoatationCallBack?.Invoke(_wadeCharacterController);
                     }).OnStart(() =>
                     {
                         _wadeCharacterController.CanManualMove = false;
@@ -283,7 +285,8 @@ namespace WADE.Codes.Character
                         _wadeCharacterController.CanManualMove = true;
                         walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                         UpdateWalingStatus(false, 0);
-                        afterTurningCallback(GetComponent<Collider>());
+                        Debug.Log("pop - 1");
+                        RoatationCallBack?.Invoke(_wadeCharacterController);
                     }).OnStart(() =>
                     {
                         _wadeCharacterController.CanManualMove = false;
@@ -318,20 +321,12 @@ namespace WADE.Codes.Character
 
         private void OnTriggerEnter(Collider other)
         {
-            var wallTrigger = other.GetComponent<WallTriggerWithDestination>();
-            if (wallTrigger != null && wallTrigger.canTriggerAfterTurningAround)
-            {
-                afterTurningCallback = wallTrigger.TriggeredEvent;
-            }
+         
         }
 
         private void OnTriggerExit(Collider other)
         {
-            var wallTrigger = other.GetComponent<WallTriggerWithDestination>();
-            if (wallTrigger != null && wallTrigger.canTriggerAfterTurningAround)
-            {
-                afterTurningCallback = null;
-            }
+          
         }
 
 
