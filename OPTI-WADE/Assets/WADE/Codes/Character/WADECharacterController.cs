@@ -32,7 +32,11 @@ namespace WADE.Codes.Character
             get => Mover.CanManualMove;
             set => Mover.CanManualMove = value;
         } 
-       
+        public bool CanManualTurn
+        {
+            get => Mover.CanManualTurn;
+            set => Mover.CanManualTurn = value;
+        } 
         
         private void Awake()
         {

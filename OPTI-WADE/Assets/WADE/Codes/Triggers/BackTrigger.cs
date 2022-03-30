@@ -38,7 +38,8 @@ public class BackTrigger : MonoBehaviour
             HandsAndStairAnimation.Play("IDLE",0,0);
             upperTrigger2.SetActive(true);
             lowerTrigger2.SetActive(true);
-            
+
+            WADECharacterController.Instance.CanManualTurn = true;
             print("can go back now");
             
         }

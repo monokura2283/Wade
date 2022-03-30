@@ -1,9 +1,12 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Serialization;
+using WADE.Codes.CameraMrg;
 using WADE.Codes.Helpers;
 using WADE.Codes.InputMrg;
 using WADE.Codes.SoundSystem;
+using WADE.Codes.Triggers.WallTriggers;
 
 namespace WADE.Codes.Character
 {
@@ -34,8 +37,18 @@ namespace WADE.Codes.Character
             set;
         }
         
+        public bool CanManualTurn
+        {
+            get;
+            set;
+        }
+        
         
         public bool validSwipe = false;
+        
+        delegate void AfterTurningCallback(Collider other);
+        AfterTurningCallback afterTurningCallback;
+        
         private void Start()
         {
             // register 
@@ -185,7 +198,7 @@ namespace WADE.Codes.Character
         /// </summary>
         void OnMoveRight()
         {
-            if(!CanManualMove || !validSwipe) return;
+            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)
             {
@@ -194,19 +207,35 @@ namespace WADE.Codes.Character
             }
             else if (movementToward == MovementToward.Left)
             {
-                MoveBackwardFailed();
-                UpdateWalingStatus(false, 0);
+                if (CanManualTurn)
+                {
+                    ChangeMoveDirection(MovementToward.Right);
+                    VirtualCamCtrl.Instance.ChangeToRightOffsetCamera();
+                }
+                else
+                {
+                    MoveBackwardFailed();
+                    UpdateWalingStatus(false, 0);
+                }
             }
         }
         
         void OnMoveLeft()
         {
-          if(!CanManualMove || !validSwipe) return;
+          if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)
             {
-               MoveBackwardFailed();
-               UpdateWalingStatus(false, 0);
+                if (CanManualTurn)
+                {
+                    ChangeMoveDirection(MovementToward.Left);
+                    VirtualCamCtrl.Instance.ChangeToLeftOffsetCamera();
+                }
+                else
+                {
+                    MoveBackwardFailed();
+                    UpdateWalingStatus(false, 0);
+                }
             }
             else if(movementToward == MovementToward.Left)
             {
@@ -232,12 +261,13 @@ namespace WADE.Codes.Character
             movementToward = type;
             if (movementToward == MovementToward.Left)
             {
-                transform.DOLocalRotate(new Vector3(0, -180f, 0), 3f, RotateMode.LocalAxisAdd).SetEase(Ease.Linear)
+                transform.DOLocalRotate(new Vector3(0, 90f, -180f), 0.6f).SetEase(Ease.Linear)
                     .OnComplete(() => 
                     {
                         _wadeCharacterController.CanManualMove = true;
                         walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                         UpdateWalingStatus(false, 0);
+                        afterTurningCallback(GetComponent<Collider>());
                     }).OnStart(() =>
                     {
                         _wadeCharacterController.CanManualMove = false;
@@ -247,12 +277,13 @@ namespace WADE.Codes.Character
             }
             else
             {
-                transform.DOLocalRotate(new Vector3(0, 180f, 0), 3f, RotateMode.LocalAxisAdd).SetEase(Ease.Linear)
+                transform.DOLocalRotate(new Vector3(0, -90f, -180f), 0.6f).SetEase(Ease.Linear)
                     .OnComplete(() => 
                     {
                         _wadeCharacterController.CanManualMove = true;
                         walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                         UpdateWalingStatus(false, 0);
+                        afterTurningCallback(GetComponent<Collider>());
                     }).OnStart(() =>
                     {
                         _wadeCharacterController.CanManualMove = false;
@@ -284,6 +315,26 @@ namespace WADE.Codes.Character
 
         #endregion
 
+
+        private void OnTriggerEnter(Collider other)
+        {
+            var wallTrigger = other.GetComponent<WallTriggerWithDestination>();
+            if (wallTrigger != null && wallTrigger.canTriggerAfterTurningAround)
+            {
+                afterTurningCallback = wallTrigger.TriggeredEvent;
+            }
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            var wallTrigger = other.GetComponent<WallTriggerWithDestination>();
+            if (wallTrigger != null && wallTrigger.canTriggerAfterTurningAround)
+            {
+                afterTurningCallback = null;
+            }
+        }
+
+
         #region PositionHelper
 
         /// <summary>
@@ -300,6 +351,8 @@ namespace WADE.Codes.Character
         #endregion
         
     }
+    
+    
     
     
     

@@ -11,7 +11,13 @@ namespace WADE.Codes.Triggers.WallTriggers
         [SerializeField] private Transform destination;
         [SerializeField] private float speed = -1;
         [SerializeField] private bool isBackTrigger = false;
+        public bool canTriggerAfterTurningAround = true;
         private void OnTriggerEnter(Collider other)
+        {
+            TriggeredEvent(other);
+        }
+
+        public void TriggeredEvent(Collider other)
         {
             if (destination == null)
             {
@@ -20,10 +26,12 @@ namespace WADE.Codes.Triggers.WallTriggers
             // check character
             var character =  other.GetComponent<WADECharacterController>();
 
-
+            
             
             if (character != null)
             {
+                print(transform.name);
+                print(character);
                 //check direction
                 if (isBackTrigger && character.Mover.movementToward == MovementToward.Right)
                 {
@@ -34,7 +42,6 @@ namespace WADE.Codes.Triggers.WallTriggers
                 {
                     return;
                 }
-                
                 if (!moveInXY)
                 {
                     character.Mover.MoveToInX(destination.position, speed);
@@ -46,5 +53,7 @@ namespace WADE.Codes.Triggers.WallTriggers
                
             }
         }
+        
+
     }
 }
