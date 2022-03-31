@@ -20,7 +20,7 @@ namespace WADE.Codes.ItemsCtrl
         [SerializeField] private ItemGameState itemRunningState;
         [SerializeField] private ItemHeight itemHeight;
 
-        [Header("陷入高度")] private float dampHeight = -0.3f;
+        [Header("陷入高度")] private float dampHeight = -0.25f;
         [Header("入水高度")] private float inWaterHeight = 0f;
         [Header("破碎预制体")]
         [SerializeField] private GameObject _shatterredPrefab;
@@ -97,21 +97,31 @@ namespace WADE.Codes.ItemsCtrl
         {
             if (itemHeight == ItemHeight.InWater)
             {
-                dragbody.forceAmount = 10;
-            }else if (itemHeight == ItemHeight.OutWater)
+                if (dragbody.velocity.y < 0)
+                {
+                    dragbody.forceAmount =
+                        (1 - (inWaterHeight - transform.position.y) / (inWaterHeight - dampHeight)) * 100f;
+                }
+                else
+                {
+                    dragbody.forceAmount = 100;
+                }
+            }
+            else if (itemHeight == ItemHeight.OutWater)
             {
                 dragbody.forceAmount = 100;
-            }else if(itemHeight == ItemHeight.Damped)
+                
+            }
+            else if(itemHeight == ItemHeight.Damped)
             {
-                if (_rigidbody.velocity.y < 0)
+                if (dragbody.velocity.y < 0 || _rigidbody.velocity.y < 0)
                 {
-                    var vel = _rigidbody.velocity;
-                    vel.y = 0;
-                    _rigidbody.velocity = vel;
-
-                    vel = dragbody.velocity;
-                    vel.y = 0;
-                    dragbody.velocity = vel;
+                    var pos = _rigidbody.transform.position;
+                    _rigidbody.position = new Vector3(pos.x,dampHeight,pos.z);
+                }
+                else
+                {
+                    dragbody.forceAmount = 100;
                 }
             }
 
