@@ -36,7 +36,6 @@ namespace WADE.Codes.Core
         {
             if (Instance == null) {
                 Instance = this as T;
-                DontDestroyOnLoad (this);
             } else {
                 Destroy (gameObject);
             }

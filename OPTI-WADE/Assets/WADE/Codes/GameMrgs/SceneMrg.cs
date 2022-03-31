@@ -21,7 +21,6 @@ namespace WADE.Codes.GameMrgs
        
         void Awake()
         {
-            DontDestroyOnLoad(gameObject);
             _rootScene = SceneManager.GetActiveScene();
         }
 
