@@ -17,14 +17,14 @@ MonoBehaviour:
     m_Bits: 134217728
   cohesionWeight: 1
   maxSteerForce: 8
-  avoidanceRadius: 1
+  avoidanceRadius: 2
   minSpeed: 0
-  maxSpeed: 5
+  maxSpeed: 0.2
   xRangeVector2: {x: -23.48, y: -26.225}
-  yRangeVector2: {x: 0, y: 1.62}
+  yRangeVector2: {x: 0, y: 4}
   screenUpForceWeight: 0.2
-  collisionForceWeight: 0.5
+  collisionForceWeight: 5
   downOutBackForceWeight: 5
-  upOutBackForceWeight: 5
+  upOutBackForceWeight: 10
   respawnMinSize: 0.7
   respawnMaxSize: 1.5
