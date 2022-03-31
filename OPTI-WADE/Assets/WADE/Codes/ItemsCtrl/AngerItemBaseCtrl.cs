@@ -109,7 +109,10 @@ namespace WADE.Codes.ItemsCtrl
                 _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
             }
             
-       
+            if (movementControl == MovementControl.SWIPE)
+            {
+                _rigidbody.velocity = dragbody.velocity;
+            }
 
             if (transform.position.y >= spawnPosition.y)
             {
