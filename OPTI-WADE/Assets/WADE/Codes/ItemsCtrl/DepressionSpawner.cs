@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Boids;
+using WADE.Codes.Bubble;
 using WADE.Codes.Core;
 using Random = UnityEngine.Random;
 
@@ -24,19 +25,14 @@ namespace WADE.Codes.ItemsCtrl
 
         [Header("角色中心点")] [SerializeField] private Transform centerTarget;
 
-        public Vector2 xRangeVector2 = new Vector2(-23.48f,-26.225f);
-        public Vector2 YRangeVector2 = new Vector2(0,1.62f);
-        
         private bool isLoaded = false;
         private Action onRemoveItem;
         private Vector3 respawnPosition;
 
         [SerializeField] private float totalArea;
-        private void Start()
-        {
-            xRangeVector2 = new Vector2(-23.48f,-26.225f);
-            YRangeVector2 = new Vector2(0,1.62f);
-        }
+
+        [SerializeField] private BubbleSetting _setting;
+        
 
         public void Update()
         {
@@ -62,7 +58,7 @@ namespace WADE.Codes.ItemsCtrl
               var bubble =   Instantiate(prefab.gameObject, _boundList[i].position, prefab.transform.rotation, root.transform).GetComponent<DepressionItemBaseCtrl>();
               bubble.gameObject.name = $"{i} _ bubble";
               container.Add(bubble);
-              bubble.WakeUp(targetRadius[i] * 2,centerTarget,xRangeVector2,YRangeVector2,SumUpArea);
+              bubble.WakeUp(targetRadius[i] * 2,centerTarget,_setting,SumUpArea);
             }
             isLoaded = true;
         }
@@ -149,7 +145,7 @@ namespace WADE.Codes.ItemsCtrl
                 var bubble =   Instantiate(prefab.gameObject,respawnPosition, prefab.transform.rotation, root.transform).GetComponent<DepressionItemBaseCtrl>();
                 bubble.gameObject.name = $"{container.Count} _ bubble";
                 container.Add(bubble);
-                bubble.WakeUp(Random.Range(0.7f, 1.5f),centerTarget,xRangeVector2,YRangeVector2,null);
+                bubble.WakeUp(Random.Range(_setting.respawnMinSize, _setting.respawnMaxSize),centerTarget,_setting,null);
             }
         }
 

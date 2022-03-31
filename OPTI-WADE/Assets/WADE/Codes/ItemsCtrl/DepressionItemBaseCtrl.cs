@@ -4,6 +4,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 using WADE.Codes.Boids;
+using WADE.Codes.Bubble;
 using WADE.Codes.Character;
 using WADE.Codes.Helpers;
 
@@ -13,16 +14,11 @@ namespace WADE.Codes.ItemsCtrl
     [RequireComponent(typeof(Collider))]
     public class DepressionItemBaseCtrl : MonoBehaviour
     {
-        public LayerMask obstacleMask;
         [Header("运行时状态")] public ItemGameState itemRunningState = ItemGameState.D_Idle;
         private Rigidbody _rigidbody;
         private Collider _collider;
         [SerializeField] private GameObject bubbleExplosionParticle;
         [SerializeField] private GameObject bubbleBody;
-
-        private float maxSpeed = 5;
-        private float maxSteerForce = 8;
-        private float floatingHeight = 0.56f;
 
         //cache
         public Vector3 velocity;
@@ -33,10 +29,6 @@ namespace WADE.Codes.ItemsCtrl
         private Transform target;
         Transform cachedTransform;
 
-
-        public Vector2 xRangeVector2 = new Vector2(-23.48f, -26.225f);
-        public Vector2 YRangeVector2 = new Vector2(0, 1.62f);
-
         public UnityEvent<Vector3> OnScaleFinished = new UnityEvent<Vector3>();
 
         private float size = 1;
@@ -45,6 +37,8 @@ namespace WADE.Codes.ItemsCtrl
         private float boundsRadius = .27f;
         private float collisionAvoidDst = 5;
         private bool isReady = false;
+
+        private BubbleSetting _bubbleSetting;
         
         private void Start()
         {
@@ -58,24 +52,22 @@ namespace WADE.Codes.ItemsCtrl
 
         }
 
-        public void WakeUp(float scaleSize, Transform center, Vector2 xRange, Vector2 yRange, Action<float> callback)
+        
+        public void WakeUp(float scaleSize, Transform center,BubbleSetting bubbleSetting, Action<float> callback)
         {
-            Debug.Log($"[depression item scale {scaleSize}]");
+
+            _bubbleSetting = bubbleSetting;
             originalScale = Vector3.one * scaleSize;
             target = center;
-            xRangeVector2 = xRange;
-            YRangeVector2 = yRange;
-            transform.DOScale(originalScale, 1).OnComplete(() =>
-            {
-                IdleReady(callback);
-            });
+            transform.localScale = originalScale;
+            IdleReady(callback);
         }
 
 
 
         private void IdleReady( Action<float> callback)
         {
-            _collider.isTrigger = false;
+            GetComponent<Collider>().isTrigger = false;
             isReady = true;
             callback?.Invoke(GetColliderArea());
         }
@@ -111,10 +103,10 @@ namespace WADE.Codes.ItemsCtrl
         public void UpdateMovement()
         {
 
-            var up = YRangeVector2.x;
-            var down = YRangeVector2.y;
-            var left = xRangeVector2.x;
-            var right = xRangeVector2.y;
+            var up = _bubbleSetting.yRangeVector2.x;
+            var down = _bubbleSetting.yRangeVector2.y;
+            var left = _bubbleSetting.xRangeVector2.x;
+            var right = _bubbleSetting.xRangeVector2.y;
 
             Vector3 acceleration = Vector3.zero;
 
@@ -124,7 +116,7 @@ namespace WADE.Codes.ItemsCtrl
             if ( position.y > up && position.y < down)
             {
                 var dist = Mathf.Abs(position.y - up);
-                Vector3 downForce =  SteerTowards(Vector3.down) * dist * dist * .2f;
+                Vector3 downForce =  SteerTowards(Vector3.down) * dist * dist * _bubbleSetting.screenUpForceWeight;
                 acceleration += downForce;
             }
             
@@ -136,14 +128,14 @@ namespace WADE.Codes.ItemsCtrl
             if (position.y < up )
             {
                 var dist = Mathf.Abs(position.y - up);
-                Vector3 downForce =  SteerTowards(Vector3.up) * dist * dist * 5f;
+                Vector3 downForce = SteerTowards(Vector3.up) * dist * dist * _bubbleSetting.downOutBackForceWeight;
                 acceleration += downForce;
             }
 
             if (position.y > down)
             {
                 var dist = Mathf.Abs(position.y - down);
-                Vector3 downForce =  SteerTowards(Vector3.down) * dist * dist * 5f;
+                Vector3 downForce =  SteerTowards(Vector3.down) * dist * dist * _bubbleSetting.upOutBackForceWeight;
                 acceleration += downForce;
             }
 
@@ -163,7 +155,7 @@ namespace WADE.Codes.ItemsCtrl
             if (IsHeadingForCollision())
             {
                 Vector3 collisionAvoidDir = ObstacleRays();
-                Vector3 collisionAvoidForce = SteerTowards (collisionAvoidDir) * .5f;
+                Vector3 collisionAvoidForce = SteerTowards (collisionAvoidDir) * _bubbleSetting.collisionForceWeight;
                 acceleration += collisionAvoidForce;
             }
 
@@ -171,7 +163,7 @@ namespace WADE.Codes.ItemsCtrl
 
            
             float speed = velocity.magnitude;
-            speed = Mathf.Clamp (speed, 0, 5);
+            speed = Mathf.Clamp (speed, _bubbleSetting.minSpeed, _bubbleSetting.maxSpeed);
             velocity = velocity.normalized * speed;
             cachedTransform.position += velocity * Time.fixedDeltaTime;
             position = cachedTransform.position;
@@ -181,7 +173,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             RaycastHit hit;
             var colliders =
-                Physics.OverlapSphere(_collider.bounds.center, _collider.bounds.size.x / 2f, obstacleMask.value);
+                Physics.OverlapSphere(_collider.bounds.center, _collider.bounds.size.x / 2f, _bubbleSetting.obstacleMask);
             for (int i = 0; i < colliders.Length; i++)
             {
                 if (colliders[i] != _collider)
@@ -201,7 +193,7 @@ namespace WADE.Codes.ItemsCtrl
             {
                 Vector3 dir = cachedTransform.TransformDirection(rayDirections[i]);
                 var colliders = Physics.OverlapSphere(position + dir.normalized * (_collider.bounds.size.x / 2), 0.2f,
-                    obstacleMask);
+                    _bubbleSetting.obstacleMask);
                 if (colliders.Length <= 1)
                 {
                     avoidDir = dir;
@@ -213,8 +205,8 @@ namespace WADE.Codes.ItemsCtrl
 
         Vector3 SteerTowards(Vector3 vector)
         {
-            Vector3 v = vector.normalized * maxSpeed - velocity;
-            return Vector3.ClampMagnitude(v, maxSteerForce);
+            Vector3 v = vector.normalized * _bubbleSetting.maxSpeed - velocity;
+            return Vector3.ClampMagnitude(v, _bubbleSetting.maxSteerForce);
         }
 
 
@@ -233,7 +225,7 @@ namespace WADE.Codes.ItemsCtrl
                 // if (!Physics.SphereCast(position,0.1f,dir, out hit, (_collider.bounds.size.x / 2),obstacleMask))
                 int maxColliders = 10;
                 var collider = Physics.OverlapSphere(position + dir.normalized * (_collider.bounds.size.x / 2), 0.2f,
-                    obstacleMask);
+                    _bubbleSetting.obstacleMask);
                 if ( collider.Length > 1)
                 {
                     Gizmos.color = Color.red;
@@ -253,7 +245,7 @@ namespace WADE.Codes.ItemsCtrl
 
         public float GetColliderArea()
         {
-            var r = _collider.bounds.size.x / 2;
+            var r = GetComponent<Collider>().bounds.size.x / 2;
             return r * r * 3.14f;
         }
     }
