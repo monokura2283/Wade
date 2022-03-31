@@ -134,6 +134,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             var spawn = DenialSpawn.Instance;
             spawn.RemoveItem(this);
+            dragbody.needRemove = true;
         }
         
        

@@ -28,7 +28,7 @@ namespace WADE.Codes.Helpers
             if(!targetCamera) return;
             
             _dragbodies.RemoveAll(a => a.needRemove);
-
+            
             for (int i = 0; i < _dragbodies.Count; i++)
             {
                 if (_dragbodies[i].moveable && !_dragbodies[i].needRemove)
@@ -41,6 +41,12 @@ namespace WADE.Codes.Helpers
         void DragAlongMouse(Dragbody dragbody)
         {
             var rigid = dragbody.rigidbody;
+            if (rigid == null)
+            {
+                dragbody.needRemove = true;
+                return;
+            }
+            
             Vector3 mousePositionOffset = 
                 targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance)) - originalScreenTargetPosition;
             Vector3 dragVector = originalRigidbodyPos + mousePositionOffset - rigid.transform.position;

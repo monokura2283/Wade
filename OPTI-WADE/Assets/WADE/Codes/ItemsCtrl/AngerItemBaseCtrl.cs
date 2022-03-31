@@ -224,7 +224,7 @@ namespace WADE.Codes.ItemsCtrl
         {
             var spawn = AngerSpawn.Instance;
             spawn?.RemoveItem(this);
-
+            dragbody.needRemove = true;            
             _crackedSound = null;
             _shatterredSound = null;
         }

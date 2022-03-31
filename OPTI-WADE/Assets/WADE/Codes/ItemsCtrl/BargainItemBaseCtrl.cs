@@ -274,6 +274,11 @@ namespace WADE.Codes.ItemsCtrl
 
         }
 
+        private void OnDestroy()
+        {
+            dragbody.needRemove = true;
+        }
+
 
         public void AddJoints()
         {
