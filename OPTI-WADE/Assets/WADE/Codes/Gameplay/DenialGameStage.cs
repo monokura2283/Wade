@@ -98,7 +98,7 @@ namespace WADE.Codes.Gameplay
                     var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
                     if (denialCtrl != null && !denialCtrl.waitToClean)
                     {
-                        StartDrag(selectedRigidbody);
+                        StartDrag(denialCtrl.dragbody);
                         denialCtrl.SetDragging();
                         _player.CanManualMove = false;
                     }
@@ -118,7 +118,7 @@ namespace WADE.Codes.Gameplay
             }
         }
         
-        private void StartDrag(Rigidbody rigidbody)
+        private void StartDrag(Dragbody rigidbody)
         {
             DragRigidbodyHelper.Instance.DragRigidbody(rigidbody,true);
         }

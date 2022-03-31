@@ -33,23 +33,23 @@ namespace WADE.Codes.Helpers
             {
                 if (_dragbodies[i].moveable && !_dragbodies[i].needRemove)
                 {
-                    DragAlongMouse(_dragbodies[i].rigidbody);
+                    DragAlongMouse(_dragbodies[i]);
                 }                
             }
         }
 
-        void DragAlongMouse(Rigidbody dragbody)
+        void DragAlongMouse(Dragbody dragbody)
         {
-           
+            var rigid = dragbody.rigidbody;
             Vector3 mousePositionOffset = 
                 targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance)) - originalScreenTargetPosition;
-            Vector3 dragVector = originalRigidbodyPos + mousePositionOffset - dragbody.transform.position;
+            Vector3 dragVector = originalRigidbodyPos + mousePositionOffset - rigid.transform.position;
             float maxDragVectorMagnitude = 1f;
             if (dragVector.magnitude > maxDragVectorMagnitude)
             {
                 dragVector = dragVector.normalized * maxDragVectorMagnitude;
             }
-            dragbody.velocity = dragVector * forceAmount * Time.fixedDeltaTime;
+            dragbody.velocity = dragVector * dragbody.forceAmount * Time.fixedDeltaTime;
         }
 
         /// <summary>
@@ -75,40 +75,24 @@ namespace WADE.Codes.Helpers
             return null;
         }
         
-        public GameObject GetRigidbodyCharacter()
+        public void DragRigidbody(Dragbody dragbody, bool move)
         {
-            RaycastHit hitInfo = new RaycastHit();
-            Ray ray = targetCamera.ScreenPointToRay(Input.mousePosition);
-            int layerMask = LayerMask.NameToLayer("Character");
-            bool hit = Physics.Raycast(ray, out hitInfo,1000,layerMask);
-            if (hit)
+            if(dragbody == null) return;
+            dragbody.needRemove = false;
+            dragbody.moveable = true;
+            if (!_dictionary.ContainsKey(dragbody.rigidbody))
             {
-                if (hitInfo.collider.gameObject.GetComponent<Rigidbody>())
-                {
-                    selectionDistance = Vector3.Distance(ray.origin, hitInfo.point);
-                    originalScreenTargetPosition = targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance));
-                    originalRigidbodyPos = hitInfo.collider.transform.position;
-                    return hitInfo.collider.gameObject;
-                }
+                _dictionary[dragbody.rigidbody] = dragbody;
+                _dragbodies.Add(_dictionary[dragbody.rigidbody]);
             }
-
-            return null;
-        }
-
-
-        public void DragRigidbody(Rigidbody rigidbody, bool move)
-        {
-            if (!_dictionary.ContainsKey(rigidbody))
-            {
-                _dictionary[rigidbody] = new Dragbody(rigidbody, move);
-            }
-            _dictionary[rigidbody].moveable = move;
+            _dictionary[dragbody.rigidbody].moveable = move;
         }
         public void RemoveRigidbody(Rigidbody rigidbody)
         {
             if (_dictionary.ContainsKey(rigidbody))
             {
                 _dictionary[rigidbody].needRemove = true;
+                _dictionary.Remove(rigidbody);
             }
         }
     }
@@ -117,13 +101,20 @@ namespace WADE.Codes.Helpers
     {
         public Rigidbody rigidbody;
         public bool moveable;
-        public bool needRemove;
+        public bool needRemove = false;
+        public float forceAmount = 100;
+        public Vector3 velocity;
 
-        public Dragbody(Rigidbody rigidbody, bool isMove)
+        public Dragbody(Rigidbody rigidbody, bool isMove = true)
         {
             this.rigidbody = rigidbody;
             moveable = isMove;
             needRemove = false;
+        }
+
+        public void SetForceAmount(float amount)
+        {
+            forceAmount = amount;
         }
     }
 }

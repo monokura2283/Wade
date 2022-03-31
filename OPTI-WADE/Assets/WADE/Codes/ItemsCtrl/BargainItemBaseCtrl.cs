@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using WADE.Codes.Helpers;
 using Random = UnityEngine.Random;
 
 namespace WADE.Codes.ItemsCtrl
@@ -40,12 +41,14 @@ namespace WADE.Codes.ItemsCtrl
         public bool isNotMoving = false;
        
         public ItemGameState RunningState => itemRunningState;
-        
+
+        public Dragbody dragbody;
         private void Start()
         {
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<CapsuleCollider>();
             _fixedJoint = GetComponent<Joint>();
+            dragbody = new Dragbody(_rigidbody);
         }
 
         /// <summary>
@@ -57,7 +60,6 @@ namespace WADE.Codes.ItemsCtrl
             massValue = weight <= 0 ? massValue : weight;
             transform.name = $"fish_{massValue}";
             _collider.isTrigger = true;
-            
             gameObject.SetActive(true);
         }
 

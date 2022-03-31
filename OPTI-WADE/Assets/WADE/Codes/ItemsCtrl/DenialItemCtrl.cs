@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Serialization;
+using WADE.Codes.Helpers;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -22,7 +23,9 @@ namespace WADE.Codes.ItemsCtrl
         private Vector3 _backDestination;
 
         private float deadCounter = 0;
+        public Dragbody dragbody;
 
+        public MovementControl movementControl = MovementControl.NONE;
         public bool waitToClean => itemGameState == ItemGameState.Dead;
         
         private void Start()
@@ -30,6 +33,7 @@ namespace WADE.Codes.ItemsCtrl
              _rigidbody = GetComponent<Rigidbody>();
              _rigidbody.maxAngularVelocity = 2;
              _floater = GetComponent<Floater.Floater>();
+             dragbody = new Dragbody(_rigidbody);
         }
 
         private void Update()
@@ -37,32 +41,28 @@ namespace WADE.Codes.ItemsCtrl
            CheckDeadZone();
         }
         
-        public void ThrowBack(Vector3 backPosition)
-        {
-            itemGameState = ItemGameState.Return;
-            _floater.enabled = false;
-            _rigidbody.velocity = Vector3.zero;
-            var revertDir = (backPosition - transform.position).normalized;
-            _rigidbody.velocity = revertDir;
-            _backDestination = backPosition;
-        }
 
         private void FixedUpdate()
         {
-           UpdateBackMoving();
-           UpdateCleaningObject();
+            if (movementControl == MovementControl.SWIPE)
+            {
+                _rigidbody.velocity = dragbody.velocity;
+            }
+            UpdateBackMoving();
+            UpdateCleaningObject();
         }
 
 
 
         public void SetDragging()
         {
-            itemGameState = ItemGameState.Dragging;
+            movementControl = MovementControl.SWIPE;
             _floater.enabled = false;
         }
 
         public void LoseDragging()
         {
+            movementControl = MovementControl.NONE;
             if (itemGameState != ItemGameState.Dead)
             {
                 itemGameState = ItemGameState.Normal;
@@ -135,5 +135,13 @@ namespace WADE.Codes.ItemsCtrl
             var spawn = DenialSpawn.Instance;
             spawn.RemoveItem(this);
         }
+        
+       
+    }
+    
+    public enum  MovementControl
+    {
+        SWIPE,
+        NONE
     }
 }

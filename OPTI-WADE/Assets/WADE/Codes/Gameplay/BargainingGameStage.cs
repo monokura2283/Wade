@@ -66,7 +66,7 @@ namespace WADE.Codes.Gameplay
                     var bargainItem = selectedRigidbody.GetComponent<BargainItemBaseCtrl>();
                     if (bargainItem != null ) // todo not in water
                     {  
-                        StartDrag(selectedRigidbody);
+                        StartDrag(bargainItem.dragbody);
                         bargainItem.SetDragging();
                         _player.CanManualMove = false;
                     }
@@ -86,7 +86,7 @@ namespace WADE.Codes.Gameplay
             
         }
         
-        private void StartDrag(Rigidbody rigidbody)
+        private void StartDrag(Dragbody rigidbody)
         {
             DragRigidbodyHelper.Instance.DragRigidbody(rigidbody,true);
         }

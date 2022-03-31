@@ -36,7 +36,9 @@ namespace WADE.Codes.ItemsCtrl
         private Rigidbody _rigidbody;
         private Collider _collider;
         private Vector3 spawnPosition;
-        
+
+        public Dragbody dragbody;
+        public MovementControl movementControl = MovementControl.NONE;
         private void Start()
         {
             itemRunningState = ItemGameState.Normal;
@@ -44,6 +46,7 @@ namespace WADE.Codes.ItemsCtrl
             _rigidbody.maxAngularVelocity = 2;
             _collider = GetComponent<Collider>();
             _floater = GetComponent<Floater.Floater>();
+            dragbody = new Dragbody(_rigidbody);
         }
 
         /// <summary>
@@ -86,7 +89,7 @@ namespace WADE.Codes.ItemsCtrl
         /// </summary>
         public void SetDragging()
         {
-            itemRunningState = ItemGameState.Dragging;
+            movementControl = MovementControl.SWIPE;
             _rigidbody.drag = draggingDrag;
         }
 
@@ -151,12 +154,8 @@ namespace WADE.Codes.ItemsCtrl
 
         public void LoseDragging()
         {
-            if (itemRunningState == ItemGameState.Dragging)
-            {
-                itemRunningState = ItemGameState.Normal;
-            }
+             movementControl =MovementControl.NONE;
             _rigidbody.drag = idleDrag;
-
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
         }
 

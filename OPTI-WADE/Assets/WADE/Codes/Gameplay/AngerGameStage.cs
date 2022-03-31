@@ -74,7 +74,7 @@ namespace WADE.Codes.Gameplay
                     var angerItem = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
                     if (angerItem != null && !angerItem.IsDead())
                     {
-                        StartDrag(selectedRigidbody);
+                        StartDrag(angerItem.dragbody);
                         angerItem.SetDragging();
                         _player.CanManualMove = false;
                     }
@@ -85,7 +85,7 @@ namespace WADE.Codes.Gameplay
                 if (selectedRigidbody)
                 {
                     var angerItemBase = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
-                    angerItemBase.LoseDragging();
+                    angerItemBase?.LoseDragging();
                     RemoveSelectBody();
                     _player.CanManualMove = true;
                     selectedRigidbody = null;
@@ -96,7 +96,7 @@ namespace WADE.Codes.Gameplay
 
         #endregion
 
-        private void StartDrag(Rigidbody rigidbody)
+        private void StartDrag(Dragbody rigidbody)
         {
             DragRigidbodyHelper.Instance.DragRigidbody(rigidbody,true);
         }

@@ -4,14 +4,10 @@ namespace WADE.Codes.ItemsCtrl
     {
         Normal,
         Return,
-        Dragging,
         Dead,
-        Crushing,
       
         // Anger Item State
         B_Dead,
-        B_InWater,
-        B_Damped,
         
         // Bargain Item State
         C_InWater,
