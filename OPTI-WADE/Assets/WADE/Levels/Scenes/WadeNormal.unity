@@ -212079,7 +212079,8 @@ GameObject:
   - component: {fileID: 1165968808}
   - component: {fileID: 1165968807}
   - component: {fileID: 1165968811}
-  m_Layer: 4
+  - component: {fileID: 1165968812}
+  m_Layer: 2
   m_Name: WaterTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -212180,6 +212181,19 @@ MonoBehaviour:
   waterSplashPrefab_S: {fileID: 4682221118511953315, guid: d842b04433271f8418cd29b5f9d0074d, type: 3}
   waterSplashPrefab_M: {fileID: 8029437389209023630, guid: de89ff84cb92abe4e86955130b85bc44, type: 3}
   waterSplashPrefab_L: {fileID: 861679649997329150, guid: 314898e9bbe98c447b1b86d4fb11277e, type: 3}
+--- !u!114 &1165968812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165968806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3448acb70ce149f6b41f6bf4b7743a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  layer: 2
 --- !u!1 &1168219120
 GameObject:
   m_ObjectHideFlags: 0
@@ -324417,7 +324431,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forceAmount: 100
-  selectedRigidbody: {fileID: 0}
   targetCamera: {fileID: 0}
 --- !u!114 &155313218028100233
 MonoBehaviour:

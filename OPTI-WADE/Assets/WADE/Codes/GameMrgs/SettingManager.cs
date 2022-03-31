@@ -48,6 +48,8 @@ namespace WADE.Codes.GameMrgs
             //water
             Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Water,(int)LayerRecord.Layers.TransparentFX,true);
 
+            var ignoreRaycastLayer = 1 << (int) LayerRecord.Layers.IgnoreRaycast; 
+            var waterLayer = 1 << (int) LayerRecord.Layers.Water;
         }
     }
 }

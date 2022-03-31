@@ -1,118 +1,107 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes.SoundSystem;
 
-public class WaterTrigger : MonoBehaviour
+namespace WADE.Codes.Triggers
 {
-    [SerializeField] private SoundEventAsset impactWaterSubtleSoundEvent;
-    [SerializeField] private SoundEventAsset impactWaterMedianSoundEvent;
-    [SerializeField] private SoundEventAsset impactWaterOutSoundEvent;
+    public class WaterTrigger : MonoBehaviour
+    {
+        [SerializeField] private SoundEventAsset impactWaterSubtleSoundEvent;
+        [SerializeField] private SoundEventAsset impactWaterMedianSoundEvent;
+        [SerializeField] private SoundEventAsset impactWaterOutSoundEvent;
 
-    [SerializeField] private GameObject waterSplashPrefab_S;
-    [SerializeField] private GameObject waterSplashPrefab_M;
-    [SerializeField] private GameObject waterSplashPrefab_L;
+        [SerializeField] private GameObject waterSplashPrefab_S;
+        [SerializeField] private GameObject waterSplashPrefab_M;
+        [SerializeField] private GameObject waterSplashPrefab_L;
 
-    private float waterSplashParticleY = -0.195f;
+        private float waterSplashParticleY = -0.195f;
     
-    private float speedSubtleLimit = -0.2f;
-    private float speedMedianLimit = -1f;
-    private float speedOutLimit = 0.2f;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.GetComponent<InteractableItem>() != null)
+        private float speedSubtleLimit = -0.2f;
+        private float speedMedianLimit = -1f;
+        private float speedOutLimit = 0.2f;
+       
+        private void OnTriggerEnter(Collider other)
         {
-            var _speedY = other.GetComponent<Rigidbody>().velocity.y;
-            //into water
-            if(_speedY <= speedSubtleLimit && _speedY > speedMedianLimit)
+            if (other.GetComponent<InteractableItem>() != null)
             {
-                SoundManager.PlayAudio(impactWaterSubtleSoundEvent, Mathf.Min(1, (speedSubtleLimit - _speedY)/(speedSubtleLimit - speedMedianLimit)));
-                //vfx
-                GameObject.Instantiate(waterSplashPrefab_S,
-                    new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                    Quaternion.identity);
-            }
-            else if (_speedY <= speedMedianLimit)
-            {
-                SoundManager.PlayAudio(impactWaterMedianSoundEvent, Mathf.Min(1, (speedMedianLimit - _speedY) + 0.5f));
+                var _speedY = other.GetComponent<Rigidbody>().velocity.y;
+                //into water
+                if(_speedY <= speedSubtleLimit && _speedY > speedMedianLimit)
+                {
+                    SoundManager.PlayAudio(impactWaterSubtleSoundEvent, Mathf.Min(1, (speedSubtleLimit - _speedY)/(speedSubtleLimit - speedMedianLimit)));
+                    //vfx
+                    GameObject.Instantiate(waterSplashPrefab_S,
+                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                        Quaternion.identity);
+                }
+                else if (_speedY <= speedMedianLimit)
+                {
+                    SoundManager.PlayAudio(impactWaterMedianSoundEvent, Mathf.Min(1, (speedMedianLimit - _speedY) + 0.5f));
                 
-                if (speedMedianLimit - _speedY > 0.5f)
+                    if (speedMedianLimit - _speedY > 0.5f)
+                    {
+                        //vfx
+                        GameObject.Instantiate(waterSplashPrefab_L,
+                            new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                            Quaternion.identity);
+                    }
+                    else
+                    {
+                        //vfx
+                        GameObject.Instantiate(waterSplashPrefab_M,
+                            new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                            Quaternion.identity);
+                    }
+                }
+            }
+            else if (other.GetComponent<ItemFragments>() != null)
+            {
+                var _speedY = other.GetComponent<Rigidbody>().velocity.y;
+                //into water
+                if(_speedY <= speedSubtleLimit && _speedY > speedMedianLimit)
                 {
+                    SoundManager.PlayAudio(impactWaterSubtleSoundEvent, Mathf.Min(1, (speedSubtleLimit - _speedY)/(speedSubtleLimit - speedMedianLimit)));
                     //vfx
-                    GameObject.Instantiate(waterSplashPrefab_L,
+                    GameObject.Instantiate(waterSplashPrefab_S,
                         new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
                         Quaternion.identity);
                 }
-                else
+                else if (_speedY <= speedMedianLimit)
                 {
-                    //vfx
-                    GameObject.Instantiate(waterSplashPrefab_M,
-                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                        Quaternion.identity);
-                }
-            }
-        }
-        else if (other.GetComponent<ItemFragments>() != null)
-        {
-            var _speedY = other.GetComponent<Rigidbody>().velocity.y;
-            //into water
-            if(_speedY <= speedSubtleLimit && _speedY > speedMedianLimit)
-            {
-                SoundManager.PlayAudio(impactWaterSubtleSoundEvent, Mathf.Min(1, (speedSubtleLimit - _speedY)/(speedSubtleLimit - speedMedianLimit)));
-                //vfx
-                GameObject.Instantiate(waterSplashPrefab_S,
-                    new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                    Quaternion.identity);
-            }
-            else if (_speedY <= speedMedianLimit)
-            {
-                SoundManager.PlayAudio(impactWaterMedianSoundEvent, Mathf.Min(1, (speedMedianLimit - _speedY) + 0.5f));
+                    SoundManager.PlayAudio(impactWaterMedianSoundEvent, Mathf.Min(1, (speedMedianLimit - _speedY) + 0.5f));
                 
-                if (speedMedianLimit - _speedY > 0.5f)
-                {
-                    //vfx
-                    GameObject.Instantiate(waterSplashPrefab_L,
-                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                        Quaternion.identity);
-                }
-                else
-                {
-                    //vfx
-                    GameObject.Instantiate(waterSplashPrefab_M,
-                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                        Quaternion.identity);
+                    if (speedMedianLimit - _speedY > 0.5f)
+                    {
+                        //vfx
+                        GameObject.Instantiate(waterSplashPrefab_L,
+                            new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                            Quaternion.identity);
+                    }
+                    else
+                    {
+                        //vfx
+                        GameObject.Instantiate(waterSplashPrefab_M,
+                            new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                            Quaternion.identity);
+                    }
                 }
             }
-        }
         
-    }
+        }
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.GetComponent<InteractableItem>() != null)
+        private void OnTriggerExit(Collider other)
         {
-            var _speedY = other.GetComponent<Rigidbody>().velocity.y;
-            //out of water
-            if (_speedY >= speedOutLimit)
+            if (other.GetComponent<InteractableItem>() != null)
             {
-                SoundManager.PlayAudio(impactWaterOutSoundEvent, Mathf.Min(1, (_speedY - speedOutLimit) * 0.2f + 0.1f));
-                //vfx
-                GameObject.Instantiate(waterSplashPrefab_S,
-                    new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                    Quaternion.identity);
+                var _speedY = other.GetComponent<Rigidbody>().velocity.y;
+                //out of water
+                if (_speedY >= speedOutLimit)
+                {
+                    SoundManager.PlayAudio(impactWaterOutSoundEvent, Mathf.Min(1, (_speedY - speedOutLimit) * 0.2f + 0.1f));
+                    //vfx
+                    GameObject.Instantiate(waterSplashPrefab_S,
+                        new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
+                        Quaternion.identity);
+                }
             }
         }
     }

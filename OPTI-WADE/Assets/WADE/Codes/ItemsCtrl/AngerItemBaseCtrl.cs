@@ -97,17 +97,13 @@ namespace WADE.Codes.ItemsCtrl
         {
             if (itemHeight == ItemHeight.InWater)
             {
-                LoseDragging();
+                dragbody.forceAmount = 60;
+            }else if (itemHeight == ItemHeight.OutWater)
+            {
+                dragbody.forceAmount = 100;
             }
 
-            if (itemHeight == ItemHeight.Damped)
-            {
-                var diff = transform.position.y - dampHeight;
-                diff =  Mathf.Clamp(diff, 0, diff);
-                
-                var speed = _rigidbody.velocity.magnitude * diff * diff;
-                _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
-            }
+          
             
             if (movementControl == MovementControl.SWIPE)
             {
