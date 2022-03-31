@@ -27,6 +27,8 @@ namespace WADE.Codes.Character
         [SerializeField] private ParticleSystem characterWave;
         [SerializeField] private AudioSource walkingSoundAudioSource;
         public AttachedJointGroup attachedJointGroup;
+
+        private float outWaterHeight = 1.8f;
         
         /// <summary>
         ///  whether can move
@@ -81,9 +83,16 @@ namespace WADE.Codes.Character
             {
                 walkingSoundAudioSource.volume = Mathf.Lerp(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
                 //vfx
-                if (!characterWave.isPlaying)
+                if (outWaterHeight >= transform.position.y)
                 {
-                    characterWave.Play();
+                    if (!characterWave.isPlaying)
+                    {
+                        characterWave.Play();
+                    }
+                }
+                else if(characterWave.isPlaying)
+                {
+                    characterWave.Stop();
                 }
             }
             else
