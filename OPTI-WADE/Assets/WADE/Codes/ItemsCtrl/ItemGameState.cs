@@ -10,6 +10,8 @@ namespace WADE.Codes.ItemsCtrl
       
         // Anger Item State
         B_Dead,
+        B_InWater,
+        B_Damped,
         
         // Bargain Item State
         C_InWater,
@@ -23,7 +25,5 @@ namespace WADE.Codes.ItemsCtrl
         D_WAKEUP,
         D_Idle,
         D_FloatingUp,
-       
-        
     }
 }

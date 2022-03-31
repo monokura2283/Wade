@@ -18,8 +18,10 @@ namespace WADE.Codes.ItemsCtrl
         [SerializeField] private float idleDrag = 30;
         [Header("运行时状态")]
         [SerializeField] private ItemGameState itemRunningState;
+        [SerializeField] private ItemHeight itemHeight;
 
-        [Header("丢失拖拽高度")] private float loseDragHeight = -0.5f;
+        [Header("陷入高度")] private float dampHeight = -0.5f;
+        [Header("入水高度")] private float inWaterHeight = 0f;
         [Header("破碎预制体")]
         [SerializeField] private GameObject _shatterredPrefab;
         [Header("破碎材质")]
@@ -44,10 +46,14 @@ namespace WADE.Codes.ItemsCtrl
             _floater = GetComponent<Floater.Floater>();
         }
 
-       
-
+        /// <summary>
+        ///  dealing with collision
+        /// </summary>
+        /// <param name="collisionCount"></param>
         public void CrackItem(int collisionCount)
         {
+            if(itemHeight != ItemHeight.OutWater) return;
+            
             if (collisionCount == 1)
             {
                 transform.GetComponent<MeshRenderer>().material = _crackeddMaterial;
@@ -58,16 +64,18 @@ namespace WADE.Codes.ItemsCtrl
             }
             //sfx
             SoundManager.PlayAudio(_crackedSound, transform);
-            
         }
-
+        /// <summary>
+        ///  destroy
+        /// </summary>
+        /// <param name="destination"></param>
         public void CrushItem(Vector3 destination)
         {
             _floater.enabled = false;
             _rigidbody.useGravity = true;
             _collider.enabled = false;
-            var shatterredObj = Instantiate(_shatterredPrefab, transform.position, transform.rotation);
-            shatterredObj.transform.localScale = transform.localScale;
+            var shatteredObj = Instantiate(_shatterredPrefab, transform.position, transform.rotation);
+            shatteredObj.transform.localScale = transform.localScale;
             //sfx
             SoundManager.PlayAudio(_shatterredSound);
             CleanSelf();
@@ -82,29 +90,62 @@ namespace WADE.Codes.ItemsCtrl
             _rigidbody.drag = draggingDrag;
         }
 
-
         private void FixedUpdate()
         {
-            if (transform.position.y < loseDragHeight)
+            if (itemHeight == ItemHeight.InWater)
             {
                 LoseDragging();
-                _collider.enabled = false;
-                _rigidbody.velocity += Vector3.up * Time.fixedDeltaTime *0.2f;
             }
+
+            if (itemHeight == ItemHeight.Damped)
+            {
+                var diff = transform.position.y - dampHeight;
+                diff =  Mathf.Clamp(diff, 0, diff);
+                
+                var speed = _rigidbody.velocity.magnitude * diff * diff;
+                _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
+            }
+            
+       
 
             if (transform.position.y >= spawnPosition.y)
             {
                 _collider.enabled = true;
             }
 
-            if (itemRunningState != ItemGameState.Dragging)
-            {
-                var speed = _rigidbody.velocity.magnitude;
-                speed = Mathf.Clamp(speed, 0, 2);
-                _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
-            }
-          
+            // if (itemRunningState != ItemGameState.Dragging)
+            // {
+            //     var speed = _rigidbody.velocity.magnitude;
+            //     speed = Mathf.Clamp(speed, 0, 2);
+            //     _rigidbody.velocity = _rigidbody.velocity.normalized * speed;
+            // }
             UpdateBackMoving(); 
+        }
+
+
+        private void Update()
+        {
+            // update water status
+            if (transform.position.y < inWaterHeight)
+            {
+                if (_floater.enabled == true)
+                {
+                    _floater.enabled = false;
+                }
+                itemHeight = ItemHeight.InWater;
+            }
+            if (transform.position.y < dampHeight)
+            {
+                itemHeight = ItemHeight.Damped;
+            } 
+            if (transform.position.y > inWaterHeight)
+            {
+                if (_floater.enabled == false)
+                {
+                    _floater.enabled = true;
+                }
+                itemHeight = ItemHeight.OutWater;
+            }
         }
 
 
@@ -120,7 +161,6 @@ namespace WADE.Codes.ItemsCtrl
             {
                 DragRigidbodyHelper.Instance.SetMove(false);
             }
-            
         }
 
         #region MovingBack
@@ -193,4 +233,12 @@ namespace WADE.Codes.ItemsCtrl
     }
     
     
+    public enum ItemHeight
+    {
+        InWater,
+        Damped,
+        OutWater
+    }
 }
+
+
