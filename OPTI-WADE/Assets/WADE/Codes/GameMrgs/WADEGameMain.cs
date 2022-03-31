@@ -41,8 +41,14 @@ namespace WADE.Codes
                 isCharacterInitialized = true;
             }
         }
-        
-        
+
+        private SettingManager _settingManager;
+
+        private void Awake()
+        {
+            InitialWADESetting();
+        }
+
         private void Start()
         {
             InitializeScene();
@@ -98,7 +104,21 @@ namespace WADE.Codes
         {
             _wadeCharacterController.Mover.ChangeMoveDirection(toward);
         }
+    
+        /// <summary>
+        ///  change project setting
+        /// </summary>
+        private void InitialWADESetting()
+        {
+            _settingManager = new SettingManager();
+            _settingManager.BuildSetting();
+        }
 
         #endregion
+
+        private void OnDestroy()
+        {
+            _settingManager.ResetDefault();
+        }
     }
 }
