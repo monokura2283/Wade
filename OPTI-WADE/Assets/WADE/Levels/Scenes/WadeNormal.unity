@@ -191168,7 +191168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05786b53ac4c78046b2ef096977db224, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLeftHand: 0
+  isLeftHand: 1
   slotList:
   - {fileID: 2138477591}
   - {fileID: 1538802508}
