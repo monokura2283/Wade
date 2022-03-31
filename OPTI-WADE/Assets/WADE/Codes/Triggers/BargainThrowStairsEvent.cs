@@ -5,6 +5,9 @@ using Cinemachine;
 using UnityEngine;
 using WADE.Codes.ItemsCtrl;
 using DG.Tweening;
+using WADE.Codes.Character;
+using WADE.Codes.Gameplay;
+using WADE.Codes.InputMrg;
 using WADE.Codes.SoundSystem;
 
 namespace WADE.Codes.Triggers
@@ -24,13 +27,22 @@ namespace WADE.Codes.Triggers
       public ParticleSystem waterSplashHandInParticles;
       public ParticleSystem waterSplashHandLeftParticles;
       public ParticleSystem waterSplashHandRightParticles;
+
+
+      public GameObject destination;
       
       private GameObject hand0;
       private GameObject hand1;
       private Animator handPlatform0Animator;
       private Animator handPlatform1Animator;
       
+      private SwipeMoveInput _swipe;
+      private WADECharacterController _player;
+      private WADEGameMain _gameMain;
       
+      public GameStageType BindedGameStageType;
+      public Predicate<BaseGameStage> IsStageClear;
+      private bool notAdded = true;
 
       private void Start()
       {
@@ -38,6 +50,12 @@ namespace WADE.Codes.Triggers
           hand1 = handsGroup.transform.Find("Hand1").gameObject;
           handPlatform0Animator = hand0.transform.Find("HandPlatform0").GetComponent<Animator>();
           handPlatform1Animator = hand1.transform.Find("HandPlatform1").GetComponent<Animator>();
+          
+          //find the swipe controller
+          _swipe = WADEGameMain.Instance.GetComponent<SwipeMoveInput>();
+          _gameMain = WADEGameMain.Instance;
+          // bind events
+          InitializeEvent();
       }
 
       /*建议业务逻辑单拆一个类 */
@@ -69,15 +87,88 @@ namespace WADE.Codes.Triggers
               waterSplashHandLeftParticles.Play();
               waterSplashHandRightParticles.Play();
               
+              WADECharacterController.Instance.Mover.MoveToInX(destination.transform.position);
+              
           });//only used to delay the animator
           handsGroup.transform.DOMoveY(-0.2f, 3f).SetEase(Ease.OutBack).SetDelay(5.5f).OnComplete(() =>
           {
-              bargainStageCamera.gameObject.SetActive(false);
-              //todo: resume interaction
+              //bargainStageCamera.gameObject.SetActive(false);
+              
+              WADECharacterController.Instance.transform.parent = hand0.transform;
           });
+          
+          // first set not moving
+          if (_player == null)
+          {
+              _player = WADEGameMain.Instance.WadeCharacterController;
+          }
+
+          _player.Mover.DisableMovement();
+          AddSwipeEvents();
 
       }
 
+      
+      
+      #region Events
+
+      private void OnSwipeREvent()
+      {
+          _player.Mover.MoveForwardFailed();
+      } 
+        
+      private void OnSwipeLEvent()
+      {
+          _player.Mover.MoveBackwardFailed();
+      }
+
+
+      #endregion
+
+      #region Handle Events
+
+      private void AddSwipeEvents()
+      {
+          if (notAdded)
+          {
+              _swipe.SwipeRightEvent.AddListener(OnSwipeREvent);
+              _swipe.SwipeLeftEvent.AddListener(OnSwipeLEvent);
+              notAdded = false;
+          }
+      }
+
+
+      /// <summary>
+      ///  check clear if the stage is cleared
+      /// </summary>
+      private void InitializeEvent()
+      {
+          if (BindedGameStageType != GameStageType.NONE)
+          {
+              IsStageClear = stage => stage.IsStageCleared();
+          }
+      }
+        
+      #endregion
+      
+      #region Clean
+
+      private void OnDestroy()
+      {
+          CleanAllEvents();
+      }
+      private void OnDisable()
+      {
+          CleanAllEvents();
+      }
+
+      void CleanAllEvents()
+      {
+          _swipe.SwipeRightEvent.RemoveListener(OnSwipeREvent);
+          _swipe.SwipeRightEvent.RemoveListener(OnSwipeLEvent);
+      }
+
+      #endregion
 
     }
 }
