@@ -332,6 +332,9 @@ MonoBehaviour:
   walkingSoundAudioSource: {fileID: 3656597260466969919}
   attachedJointGroup: {fileID: 0}
   validSwipe: 0
+  RoatationCallBack:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &2071364070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,9 +358,9 @@ CapsuleCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.17
-  m_Height: 1.83
+  m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0, y: 0.86, z: 0.035}
+  m_Center: {x: 0, y: 0.94, z: 0.035}
 --- !u!54 &237614523445752103
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2775,10 +2778,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 0.10179708
-  m_Height: 0.077119
+  m_Radius: 0.1
+  m_Height: 0.33
   m_Direction: 0
-  m_Center: {x: -0.02380216, y: 0.000000056224287, z: 0.00000006336012}
+  m_Center: {x: -0.14, y: 0.000000056224287, z: 0.00000006336012}
 --- !u!153 &837898992755177256
 ConfigurableJoint:
   m_ObjectHideFlags: 0
