@@ -19,7 +19,6 @@ namespace WADE.Codes
         
         [SerializeField] private string currentStageName;
         public GameplaySetting _setting;
-        public GameObject draggingObject = null;
         public Camera wadeCamera;
         
         //status

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
 using WADE.Codes.Core;
 
@@ -6,8 +8,6 @@ namespace WADE.Codes.Helpers
     public class DragRigidbodyHelper : MonoBehaviourSingleton<DragRigidbodyHelper>
     {
         public float forceAmount = 500;
-
-        public Rigidbody selectedRigidbody;
         public Camera targetCamera;
         Vector3 originalScreenTargetPosition;
         Vector3 originalRigidbodyPos;
@@ -15,39 +15,32 @@ namespace WADE.Codes.Helpers
 
         private bool canMove = false;
         // Start is called before the first frame update
+        private Dictionary<Rigidbody, Dragbody> _dictionary = new Dictionary<Rigidbody, Dragbody>();
+        private List<Dragbody> _dragbodies = new List<Dragbody>();
+
         void Start()
         {
             targetCamera = GetComponent<Camera>();
         }
 
-        void Update()
-        {
-            if (!targetCamera)
-                return;
-
-            if (Input.GetMouseButtonDown(0))
-            {
-                //Check if we are hovering over Rigidbody, if so, select it
-                var selectObject =  GetObjectFromMouseClick();
-                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-            }
-            if (Input.GetMouseButtonUp(0) && selectedRigidbody)
-            {
-                //Release selected Rigidbody if there any
-                selectedRigidbody = null;
-            }
-        }
-
         void FixedUpdate()
         {
-            if (selectedRigidbody && canMove)
+            if(!targetCamera) return;
+            
+            _dragbodies.RemoveAll(a => a.needRemove);
+
+            for (int i = 0; i < _dragbodies.Count; i++)
             {
-               DragAlongMouse(selectedRigidbody);
+                if (_dragbodies[i].moveable && !_dragbodies[i].needRemove)
+                {
+                    DragAlongMouse(_dragbodies[i].rigidbody);
+                }                
             }
         }
 
         void DragAlongMouse(Rigidbody dragbody)
         {
+           
             Vector3 mousePositionOffset = 
                 targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance)) - originalScreenTargetPosition;
             Vector3 dragVector = originalRigidbodyPos + mousePositionOffset - dragbody.transform.position;
@@ -73,7 +66,8 @@ namespace WADE.Codes.Helpers
                 if (hitInfo.collider.gameObject)
                 {
                     selectionDistance = Vector3.Distance(ray.origin, hitInfo.point);
-                    originalScreenTargetPosition = targetCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance));
+                    originalScreenTargetPosition = targetCamera.
+                        ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance));
                     originalRigidbodyPos = hitInfo.collider.transform.position;
                     return hitInfo.collider.gameObject;
                 }
@@ -101,9 +95,35 @@ namespace WADE.Codes.Helpers
             return null;
         }
 
-        public void SetMove(bool move)
+
+        public void DragRigidbody(Rigidbody rigidbody, bool move)
         {
-            canMove = move;
+            if (!_dictionary.ContainsKey(rigidbody))
+            {
+                _dictionary[rigidbody] = new Dragbody(rigidbody, move);
+            }
+            _dictionary[rigidbody].moveable = move;
+        }
+        public void RemoveRigidbody(Rigidbody rigidbody)
+        {
+            if (_dictionary.ContainsKey(rigidbody))
+            {
+                _dictionary[rigidbody].needRemove = true;
+            }
+        }
+    }
+
+    public class Dragbody
+    {
+        public Rigidbody rigidbody;
+        public bool moveable;
+        public bool needRemove;
+
+        public Dragbody(Rigidbody rigidbody, bool isMove)
+        {
+            this.rigidbody = rigidbody;
+            moveable = isMove;
+            needRemove = false;
         }
     }
 }

@@ -93,35 +93,41 @@ namespace WADE.Codes.Gameplay
                 //Check if we are hovering over Rigidbody, if so, select it
                 var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
                 selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-                
                 if (selectedRigidbody)
                 {
                     var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
                     if (denialCtrl != null && !denialCtrl.waitToClean)
                     {
+                        StartDrag(selectedRigidbody);
                         denialCtrl.SetDragging();
-                        DragRigidbodyHelper.Instance.SetMove(true);
                         _player.CanManualMove = false;
-                        _gameMain.draggingObject = selectedRigidbody.gameObject;
                     }
                 }
             }
             if (Input.GetMouseButtonUp(0))
             {
-                DragRigidbodyHelper.Instance.SetMove(false);
                 //Release selected Rigidbody if there any
                 if (selectedRigidbody)
                 {
+                    var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
+                    denialCtrl?.LoseDragging();
+                    RemoveSelectBody();
                     selectedRigidbody = null;
-                
-                    if (_gameMain.draggingObject != null)
-                    {
-                        var denialCtrl = _gameMain.draggingObject.GetComponent<DenialItemCtrl>();
-                        denialCtrl.LoseDragging();
-                    }
                     _player.CanManualMove = true;
-                    _gameMain.draggingObject = null;
                 }
+            }
+        }
+        
+        private void StartDrag(Rigidbody rigidbody)
+        {
+            DragRigidbodyHelper.Instance.DragRigidbody(rigidbody,true);
+        }
+
+        private void RemoveSelectBody()
+        {
+            if (selectedRigidbody != null)
+            {
+                DragRigidbodyHelper.Instance.RemoveRigidbody(selectedRigidbody);
             }
         }
 

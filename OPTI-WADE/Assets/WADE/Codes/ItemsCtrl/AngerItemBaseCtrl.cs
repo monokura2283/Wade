@@ -157,10 +157,7 @@ namespace WADE.Codes.ItemsCtrl
             }
             _rigidbody.drag = idleDrag;
 
-            if (DragRigidbodyHelper.Instance.selectedRigidbody == _rigidbody)
-            {
-                DragRigidbodyHelper.Instance.SetMove(false);
-            }
+            DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
         }
 
         #region MovingBack

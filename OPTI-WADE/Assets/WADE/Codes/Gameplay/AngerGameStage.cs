@@ -74,34 +74,40 @@ namespace WADE.Codes.Gameplay
                     var angerItem = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
                     if (angerItem != null && !angerItem.IsDead())
                     {
+                        StartDrag(selectedRigidbody);
                         angerItem.SetDragging();
-                        DragRigidbodyHelper.Instance.SetMove(true);
                         _player.CanManualMove = false;
-                        _gameMain.draggingObject = selectedRigidbody.gameObject;
                     }
                 }
             }
             if (Input.GetMouseButtonUp(0))
             {
-                DragRigidbodyHelper.Instance.SetMove(false);
-                //Release selected Rigidbody if there any
                 if (selectedRigidbody)
                 {
-                    selectedRigidbody = null;
-                
-                    if (_gameMain.draggingObject != null)
-                    {
-                        var angerItemBase = _gameMain.draggingObject.GetComponent<AngerItemBaseCtrl>();
-                        angerItemBase.LoseDragging();
-                    }
+                    var angerItemBase = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
+                    angerItemBase.LoseDragging();
+                    RemoveSelectBody();
                     _player.CanManualMove = true;
-                    _gameMain.draggingObject = null;
+                    selectedRigidbody = null;
                 }
             }
         }
 
 
         #endregion
+
+        private void StartDrag(Rigidbody rigidbody)
+        {
+            DragRigidbodyHelper.Instance.DragRigidbody(rigidbody,true);
+        }
+
+        private void RemoveSelectBody()
+        {
+            if (selectedRigidbody != null)
+            {
+                DragRigidbodyHelper.Instance.RemoveRigidbody(selectedRigidbody);
+            }
+        }
 
         public override bool IsStageCleared()
         {

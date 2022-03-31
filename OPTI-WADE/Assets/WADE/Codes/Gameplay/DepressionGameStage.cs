@@ -52,27 +52,19 @@ namespace WADE.Codes.Gameplay
                     var depressionItem = selectedRigidbody.GetComponent<DepressionItemBaseCtrl>();
                     if (depressionItem != null ) 
                     {
-                        DragRigidbodyHelper.Instance.SetMove(false);
                         depressionItem.ToucheBubble();
                         _player.CanManualMove = false;
-                        _gameMain.draggingObject = selectedRigidbody.gameObject;
                     }
                 }
             }
             if (Input.GetMouseButtonUp(0))
             {
-                DragRigidbodyHelper.Instance.SetMove(false);
                 if (selectedRigidbody)
                 {
                     selectedRigidbody = null;
-                    if (_gameMain.draggingObject != null)
-                    {
-                       
-                    }
-                  
+               
                 }
                 _player.CanManualMove = true;
-                _gameMain.draggingObject = null;
             }
         }
 
@@ -81,11 +73,8 @@ namespace WADE.Codes.Gameplay
             if (Input.GetMouseButtonUp(0))
             {
                 _player.CanManualMove= true;
-                _gameMain.draggingObject = null;
-                DragRigidbodyHelper.Instance.SetMove(false);
             }
         }
-        
         
         public override void SwitchNext()
         {
