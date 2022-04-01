@@ -29,7 +29,7 @@ public class BubbleTestScript : MonoBehaviour
         GetComponent<Rigidbody>().AddForce(new Vector3(0,5,0));
     }
 
-    public void ToucheBubble()
+    public void TouchBubble()
     {
         if (size >= 1.4f)
         {

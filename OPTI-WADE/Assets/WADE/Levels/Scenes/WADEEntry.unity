@@ -615,6 +615,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 237614523445752103, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_Mass
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 237614523445752103, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_Constraints
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 2375799866608520691, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_ConnectedAnchor.x
       value: 0.4357767
@@ -679,6 +687,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4915101582713842328, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 13400000, guid: 2754c2097aa4ce143a31f91e8d9f3139, type: 2}
     - target: {fileID: 5605015753285608207, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_ConnectedAnchor.x
       value: -0.43577698

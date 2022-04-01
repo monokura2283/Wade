@@ -29,6 +29,7 @@ namespace WADE.Codes.GameMrgs
             for (int i = 0; i < 32; i++)
             {
                 Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Bubble,i,true);
+                Physics.IgnoreLayerCollision((int)LayerRecord.Layers.BubbleWall,i,true);
             }
             for (int i = 0; i < 32; i++)
             {
@@ -45,8 +46,12 @@ namespace WADE.Codes.GameMrgs
             Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Character,(int)LayerRecord.Layers.Default,false);
             Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Character,(int)LayerRecord.Layers.IgnoreRaycast,false);
             Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Character,(int)LayerRecord.Layers.Character,false);
+            Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Character,(int)LayerRecord.Layers.Character,false);
             //water
             Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Water,(int)LayerRecord.Layers.TransparentFX,true);
+            //bubble
+            Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Bubble,(int)LayerRecord.Layers.Character,false);
+            Physics.IgnoreLayerCollision((int)LayerRecord.Layers.Bubble,(int)LayerRecord.Layers.BubbleWall,false);
 
             var ignoreRaycastLayer = 1 << (int) LayerRecord.Layers.IgnoreRaycast; 
             var waterLayer = 1 << (int) LayerRecord.Layers.Water;

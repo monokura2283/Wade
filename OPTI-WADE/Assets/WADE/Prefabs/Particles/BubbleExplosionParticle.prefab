@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6361329334646162468}
   - component: {fileID: 6361329334646162466}
   - component: {fileID: 6361329334646162467}
+  - component: {fileID: 6863092220831053712}
   m_Layer: 0
   m_Name: BubbleExplosionParticle
   m_TagString: Untagged
@@ -115,7 +116,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 1
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -4862,3 +4863,16 @@ ParticleSystemRenderer:
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
   m_MaskInteraction: 0
+--- !u!114 &6863092220831053712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6361329334646162469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f5cc27631e63174c9ddc4aa861c3bcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  delay: 1

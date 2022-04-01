@@ -13,6 +13,7 @@ namespace WADE.Codes
             Water = 4,
             UI = 5,
             PostProcessing = 6,
+            BubbleWall = 26,
             Bubble = 27,
             CharacterBone = 28,
             Floor = 29,

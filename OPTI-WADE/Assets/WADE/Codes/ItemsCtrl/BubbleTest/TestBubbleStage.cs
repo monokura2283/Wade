@@ -25,7 +25,7 @@ public class TestBubbleStage : MonoBehaviour
                 var depressionItem = selectedRigidbody.GetComponent<BubbleTestScript>();
                 if (depressionItem != null ) 
                 {
-                    depressionItem.ToucheBubble();
+                    depressionItem.TouchBubble();
                 }
             }
         }
