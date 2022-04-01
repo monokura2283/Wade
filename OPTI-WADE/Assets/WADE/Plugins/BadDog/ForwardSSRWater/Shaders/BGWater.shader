@@ -52,7 +52,6 @@
 			Tags { "LightMode" = "ForwardBase" }
 
 			Blend SrcAlpha OneMinusSrcAlpha
-			ZWrite Off
 			Cull Off
 
 			CGPROGRAM

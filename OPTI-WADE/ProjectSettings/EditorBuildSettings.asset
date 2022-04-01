@@ -5,13 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
+  - enabled: 1
     path: Assets/WADE/Levels/Scenes/WADEEntry.unity
     guid: fa09b85653eca5e48a8859808c2db8f4
-  - enabled: 0
+  - enabled: 1
     path: Assets/WADE/Levels/Scenes/WadeNormal.unity
     guid: fccd5fdfa6ea3b94f8a3c7fc52ff1e19
-  - enabled: 1
+  - enabled: 0
     path: Assets/WADE/Plugins/BadDog/ForwardSSRWater/Scenes/testLighting.unity
     guid: 8939003c04d0ab546a5730c89c589fb4
   m_configObjects: {}
