@@ -845,3 +845,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
+--- !u!1 &4111443254555794934 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4111443255015936808, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
+  m_PrefabInstance: {fileID: 4111443254555794933}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4111443254555794935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4111443254555794934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc233dc8dca176c4eae09fe2ae8edb82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isHolding: 0
+  holdingVFXPrefab: {fileID: 5002863385733832271, guid: 374a8b6c2b226be4a9b9ccbc1bc0bb2f, type: 3}
