@@ -1,105 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-7528015301674185315
-MonoBehaviour:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b72aa2546c25764e8eb85a8bbfc41e4, type: 3}
-  m_Name: LUT
-  m_EditorClassIdentifier: 
-  active: 0
-  enabled:
-    overrideState: 1
-    value: 1
-  mode:
-    overrideState: 0
-    value: 0
-  startFadeDistance:
-    overrideState: 0
-    value: 0
-  endFadeDistance:
-    overrideState: 0
-    value: 1000
-  intensity:
-    overrideState: 1
-    value: 0.566
-  lutNear:
-    overrideState: 1
-    value: {fileID: 2800000, guid: 88526cafee6027547be9edf2338a1017, type: 3}
-    defaultState: 1
-  lutFar:
-    overrideState: 0
-    value: {fileID: 0}
-    defaultState: 1
-  invert:
-    overrideState: 0
-    value: 0
-  vibrance:
-    overrideState: 0
-    value: 0
-  vibranceRGBBalance:
-    overrideState: 0
-    value: {r: 1, g: 1, b: 1, a: 1}
---- !u!114 &-2995031227656916667
-MonoBehaviour:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bddbf4eb73a0224db0d391ab843f7ff, type: 3}
-  m_Name: Danger
-  m_EditorClassIdentifier: 
-  active: 0
-  enabled:
-    overrideState: 1
-    value: 1
-  overlayTex:
-    overrideState: 0
-    value: {fileID: 0}
-    defaultState: 0
-  color:
-    overrideState: 1
-    value: {r: 0.035896517, g: 0.06129873, b: 0.103773594, a: 1}
-  intensity:
-    overrideState: 1
-    value: 0.467
-  size:
-    overrideState: 1
-    value: 1
---- !u!114 &-918189265766558099
-MonoBehaviour:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6050e2d5de785ce4d931e4dbdbf2d755, type: 3}
-  m_Name: ChromaticAberration
-  m_EditorClassIdentifier: 
-  active: 0
-  enabled:
-    overrideState: 1
-    value: 1
-  spectralLut:
-    overrideState: 0
-    value: {fileID: 0}
-    defaultState: 1
-  intensity:
-    overrideState: 1
-    value: 0.426
-  fastMode:
-    overrideState: 0
-    value: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113,10 +13,7 @@ MonoBehaviour:
   m_Name: PostProcessingGlobal Profile
   m_EditorClassIdentifier: 
   settings:
-  - {fileID: -918189265766558099}
   - {fileID: 1871393301984835276}
-  - {fileID: -2995031227656916667}
-  - {fileID: -7528015301674185315}
   - {fileID: 8469556113499442339}
 --- !u!114 &1871393301984835276
 MonoBehaviour:
@@ -179,20 +76,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adb84e30e02715445aeb9959894e3b4d, type: 3}
   m_Name: ColorGrading
   m_EditorClassIdentifier: 
-  active: 0
+  active: 1
   enabled:
     overrideState: 1
     value: 1
   gradingMode:
-    overrideState: 0
-    value: 1
+    overrideState: 1
+    value: 0
   externalLut:
-    overrideState: 0
-    value: {fileID: 0}
+    overrideState: 1
+    value: {fileID: 2800000, guid: b71d3c0e4453c154c89a53334809a71b, type: 3}
     defaultState: 1
   tonemapper:
     overrideState: 1
-    value: 2
+    value: 3
   toneCurveToeStrength:
     overrideState: 0
     value: 0
@@ -212,12 +109,12 @@ MonoBehaviour:
     overrideState: 0
     value: 1
   ldrLut:
-    overrideState: 0
-    value: {fileID: 0}
+    overrideState: 1
+    value: {fileID: 2800000, guid: 84b28107eddcb4e478af7ca9f7154f7b, type: 3}
     defaultState: 4
   ldrLutContribution:
-    overrideState: 0
-    value: 1
+    overrideState: 1
+    value: 0.56
   temperature:
     overrideState: 0
     value: 0
