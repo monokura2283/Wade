@@ -45,7 +45,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MainWave:
         m_Texture: {fileID: 2800000, guid: c314c3578694b994f85870e700b17637, type: 3}
-        m_Scale: {x: 7.9, y: 12.86}
+        m_Scale: {x: 9.82, y: 6.86}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
@@ -61,7 +61,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _SecondWave:
         m_Texture: {fileID: 2800000, guid: 49a2004f8369a124690bb8e4431793ef, type: 3}
-        m_Scale: {x: 1, y: 1}
+        m_Scale: {x: 2, y: 2}
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - _BGWATER_DISNEY_DIFFUSE: 0
@@ -74,7 +74,7 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
-    - _MainWaveBumpScale: 1.12
+    - _MainWaveBumpScale: 1.59
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
@@ -84,7 +84,7 @@ Material:
     - _SSRMaxSampleCount: 12
     - _SSRMaxSampleDistance: 12
     - _SSRSampleStep: 20
-    - _SecondWaveBumpScale: 0.99
+    - _SecondWaveBumpScale: 0.81
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SpecularIntensity: 2.98

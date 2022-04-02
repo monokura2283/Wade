@@ -85,13 +85,15 @@ Material:
     - _BumpScale: 1
     - _Cutoff: 0.5
     - _Depth: 0.1
+    - _DepthClamp: 2.72
     - _DetailNormalMapScale: 1
-    - _Distortion: 0.2
+    - _Distortion: 0.1
     - _DstBlend: 0
     - _ENABLE_VC: 0
     - _EdgeFade: 0.01
     - _EnviromentIntensity: 0.35
-    - _Float0: 0.68
+    - _Float0: 0.75
+    - _FoamHeight: 0
     - _FoamOpacity: -0.41
     - _FoamSize: 0
     - _FoamSpeed: 0.1
@@ -103,7 +105,7 @@ Material:
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
-    - _Opacity: 0.9
+    - _Opacity: 0.89
     - _Parallax: 0.02
     - _RimSize: 5
     - _Rimfalloff: 3
@@ -114,6 +116,7 @@ Material:
     - _SSRMaxSampleDistance: 12
     - _SSRSampleStep: 20
     - _SecondWaveBumpScale: 0.99
+    - _ShowWaterColor: 0.75
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SpecularIntensity: 2.98
@@ -143,8 +146,10 @@ Material:
     - _SecondWaveTilingOffset: {r: 24, g: 24, b: -1, a: 1.22}
     - _ThirdWaveTilingOffset: {r: 12, g: 12, b: -2, a: -2.25}
     - _WaterBaseColor: {r: 0.1802539, g: 0.40281242, b: 0.5849056, a: 1}
-    - _WaterColor: {r: 0.04699182, g: 0.06120952, b: 0.084905684, a: 1}
+    - _WaterColor: {r: 0.034413185, g: 0.06562402, b: 0.09433961, a: 1}
+    - _WaterDeepColor: {r: 0.012129392, g: 0, b: 0.028301895, a: 1}
+    - _WaterFoamColor: {r: 0.08271034, g: 0.11258228, b: 0.16037738, a: 1}
     - _WaterMuddyColor: {r: 1, g: 1, b: 1, a: 1}
-    - _WaterShallowColor: {r: 0.4191176, g: 0.7596349, b: 1, a: 1}
+    - _WaterShallowColor: {r: 0.120594494, g: 0.09967958, b: 0.14150941, a: 1}
     - _WaveDirection: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

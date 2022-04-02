@@ -19,6 +19,9 @@ public class ChangeColorEvent : MonoBehaviour
 
     [SerializeField] private GameObject SpaceBg;
 
+    [SerializeField] private GameObject lightOri;
+    [SerializeField] private GameObject lightAfter;
+
     [SerializeField] private SoundEventAsset changeToSpaceSound;
     // Start is called before the first frame update
     void Start()
@@ -50,7 +53,11 @@ public class ChangeColorEvent : MonoBehaviour
             SpaceBg.SetActive(true);
             //sfx
             SoundManager.PlayAudio(changeToSpaceSound, transform);
-
+            
+            //change light
+            lightOri.SetActive(false);
+            lightAfter.SetActive(true);
+            
             gameObject.GetComponent<Collider>().enabled = false;
         }
         
