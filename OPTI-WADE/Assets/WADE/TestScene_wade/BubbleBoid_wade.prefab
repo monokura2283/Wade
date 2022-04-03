@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 7940661366630720926}
   - component: {fileID: 3489818210058968363}
   m_Layer: 0
-  m_Name: BubbleBoid
+  m_Name: BubbleBoid_wade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
