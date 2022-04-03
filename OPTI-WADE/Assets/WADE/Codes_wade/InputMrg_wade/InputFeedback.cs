@@ -4,18 +4,11 @@ namespace WADE.Codes.InputMrg
 {
     public class InputFeedback : MonoBehaviour
     {
-
         public bool isHolding;
         public GameObject holdingVFXPrefab;
-
-        private GameObject currentholdingVFX;
-
+        private InputVFX currentholdingVFX;
         private float canvasDist = 1f;
-        // Start is called before the first frame update
-        void Start()
-        {
         
-        }
 
         // Update is called once per frame
         void Update()
@@ -27,14 +20,24 @@ namespace WADE.Codes.InputMrg
                 isHolding = true;
                 Vector3 screenPoint = Input.mousePosition;
                 screenPoint.z = canvasDist; //distance of the plane from the camera
-                currentholdingVFX = GameObject.Instantiate(holdingVFXPrefab, WADEGameMain.Instance.wadeCamera.ScreenToWorldPoint(screenPoint), Quaternion.identity);
+                var pos = WADEGameMain.Instance.wadeCamera.ScreenToWorldPoint(screenPoint);
+                if (currentholdingVFX == null)
+                {
+                    currentholdingVFX = GameObject.Instantiate(holdingVFXPrefab, pos, Quaternion.identity).GetComponent<InputVFX>();
+                    currentholdingVFX.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
+                }
+                else
+                {
+                    currentholdingVFX.transform.position = pos;
+                    currentholdingVFX.Show();
+                }
             }
             else if (Input.GetMouseButtonUp(0))
             {
                 isHolding = false;
                 if (currentholdingVFX != null)
                 {
-                    currentholdingVFX.GetComponent<InputVFX>().Disappear();
+                    currentholdingVFX.Disappear();
                 }
             }
 

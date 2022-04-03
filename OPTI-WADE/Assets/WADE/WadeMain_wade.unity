@@ -320251,13 +320251,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b3c7bd1f1b1a4c4db121195f8c572de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  returnReflection: 0
-  m_DisablePixelLights: 1
-  m_TextureSize: 1024
-  m_ClipPlaneOffset: 0.07
-  m_ReflectLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!1 &2066196436
 GameObject:
   m_ObjectHideFlags: 0
@@ -404821,18 +404814,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 580655929}
     m_Modifications:
-    - target: {fileID: 999471851006468889, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -7.779
-      objectReference: {fileID: 0}
-    - target: {fileID: 1598101698469127078, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -8.707
-      objectReference: {fileID: 0}
-    - target: {fileID: 4194778093992371226, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -4.0849996
-      objectReference: {fileID: 0}
     - target: {fileID: 4195418379806951418, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -404847,7 +404828,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4195418379806951418, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4195418379806951418, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -404880,18 +404861,6 @@ PrefabInstance:
     - target: {fileID: 4195418379806951419, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
       propertyPath: m_Name
       value: DenialObstacles
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619803356945272631, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -5.93
-      objectReference: {fileID: 0}
-    - target: {fileID: 7270121932420244582, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -5.6849995
-      objectReference: {fileID: 0}
-    - target: {fileID: 8745191983233368830, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -7.496
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c024a4fed3bc2fb49a673a2cb8a1c2f5, type: 3}
