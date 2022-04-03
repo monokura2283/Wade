@@ -35,15 +35,19 @@ namespace WADE.Codes.Gameplay
             _stageName = "DenialGameStage";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
-            _sceneMrg.SceneLoaded.AddListener(AfterSceneLoaded);
         }
 
         public override void InitializeStage()
         {
             base.InitializeStage();
+
+            if (_gameMain._instanceRoot == null)
+            {
+                _gameMain._instanceRoot = new GameObject("Instance_Root");
+            }
             
             _gameMain.WadeCharacterController = GameObject
-                .Instantiate(Resources.Load<GameObject>("prefabs_wade/WadeMainCharacter_wade"))
+                .Instantiate(Resources.Load<GameObject>("prefabs_wade/WadeMainCharacter_wade"),_gameMain._instanceRoot.transform)
                 .GetComponent<WADECharacterController>();
             _player = _gameMain.WadeCharacterController;
             VirtualCamCtrl.Instance.BindFollowTarget(_player.transform);

@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using WADE.Codes;
 
 namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
 {
@@ -39,7 +40,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
                         Destroy(gameObject);
                     });
                 var bubbleExplosionParticle =
-                    Instantiate(bubbleExplosionParticlePrefab, transform.position, Quaternion.identity);
+                    Instantiate(bubbleExplosionParticlePrefab, transform.position, Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
                 var _ps = bubbleExplosionParticle.GetComponent<ParticleSystem>();
                 var _ps_shape = _ps.shape;
                 _ps_shape.radius = originalScale.x * size / 2f;

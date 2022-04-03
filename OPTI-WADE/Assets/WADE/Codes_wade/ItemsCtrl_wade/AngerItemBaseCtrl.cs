@@ -77,7 +77,8 @@ namespace WADE.Codes.ItemsCtrl
             _floater.enabled = false;
             _rigidbody.useGravity = true;
             _collider.enabled = false;
-            var shatteredObj = Instantiate(_shatterredPrefab, transform.position, transform.rotation);
+            var shatteredObj = Instantiate(_shatterredPrefab, transform.position, transform.rotation
+                ,WADEGameMain.Instance._instanceRoot.transform);
             shatteredObj.transform.localScale = transform.localScale;
             //sfx
             SoundManager.PlayAudio(_shatterredSound);

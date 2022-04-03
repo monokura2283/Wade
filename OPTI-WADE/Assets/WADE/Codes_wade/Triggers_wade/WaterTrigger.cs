@@ -31,7 +31,7 @@ namespace WADE.Codes.Triggers
                     //vfx
                     GameObject.Instantiate(waterSplashPrefab_S,
                         new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                        Quaternion.identity);
+                        Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
                 }
                 else if (_speedY <= speedMedianLimit)
                 {
@@ -42,14 +42,14 @@ namespace WADE.Codes.Triggers
                         //vfx
                         GameObject.Instantiate(waterSplashPrefab_L,
                             new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                            Quaternion.identity);
+                            Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
                     }
                     else
                     {
                         //vfx
                         GameObject.Instantiate(waterSplashPrefab_M,
                             new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                            Quaternion.identity);
+                            Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
                     }
                 }
             }
@@ -63,7 +63,7 @@ namespace WADE.Codes.Triggers
                     //vfx
                     GameObject.Instantiate(waterSplashPrefab_S,
                         new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                        Quaternion.identity);
+                        Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
                 }
                 else if (_speedY <= speedMedianLimit)
                 {
@@ -74,14 +74,14 @@ namespace WADE.Codes.Triggers
                         //vfx
                         GameObject.Instantiate(waterSplashPrefab_L,
                             new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                            Quaternion.identity);
+                            Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
                     }
                     else
                     {
                         //vfx
                         GameObject.Instantiate(waterSplashPrefab_M,
                             new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                            Quaternion.identity);
+                            Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
                     }
                 }
             }

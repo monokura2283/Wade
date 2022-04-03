@@ -20,7 +20,8 @@ namespace WADE.Codes
         [SerializeField] private string currentStageName;
         public GameplaySetting _setting;
         public Camera wadeCamera;
-        
+
+        public GameObject _instanceRoot;
         //status
         public bool isCharacterInitialized = false;
         
@@ -48,6 +49,7 @@ namespace WADE.Codes
         {
             InitializeWADESetting();
         }
+        
 
         private void Start()
         {

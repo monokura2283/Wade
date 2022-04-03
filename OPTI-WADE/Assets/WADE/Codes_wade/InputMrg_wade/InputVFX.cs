@@ -9,27 +9,33 @@ namespace WADE.Codes.InputMrg
         private bool isFollowing = true;
         public ParticleSystem ps0;
         public ParticleSystem ps1;
+
+        private WADEGameMain _wadeGameMain;
+        private Camera _camera;
         // Start is called before the first frame update
         void Start()
         {
+            _wadeGameMain = WADEGameMain.Instance;
+            _camera = _wadeGameMain.wadeCamera;
+            
             var ps0Main = ps0.main;
             ps0Main.simulationSpace = ParticleSystemSimulationSpace.Custom;
-            ps0Main.customSimulationSpace = WADEGameMain.Instance.wadeCamera.transform;
+            ps0Main.customSimulationSpace = _camera.transform;
             var ps1Main = ps1.main;
             ps1Main.simulationSpace = ParticleSystemSimulationSpace.Custom;
-            ps1Main.customSimulationSpace = WADEGameMain.Instance.wadeCamera.transform;
+            ps1Main.customSimulationSpace =  _camera.transform;;
         }
 
         // Update is called once per frame
         void Update()
         {
-            if (!isFollowing)
+            if (!isFollowing || !WADEGameMain.Instance  || !_camera)
             {
                 return;
             }
             Vector3 screenPoint = Input.mousePosition;
             screenPoint.z = canvasDist; //distance of the plane from the camera
-            transform.position = WADEGameMain.Instance.wadeCamera.ScreenToWorldPoint(screenPoint);
+            transform.position = _camera.ScreenToWorldPoint(screenPoint);
         }
 
         public void Disappear()
