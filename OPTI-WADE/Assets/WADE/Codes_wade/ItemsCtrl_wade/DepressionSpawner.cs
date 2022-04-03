@@ -156,10 +156,5 @@ namespace WADE.Codes.ItemsCtrl
 
             return total;
         }
-        
-        private void ReSpawnNewBubble()
-        {
-            
-        }
     }
 }
