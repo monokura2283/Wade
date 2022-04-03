@@ -191,15 +191,20 @@ namespace WADE.Codes.Character
 
         #region movement
       
-        public void DisableMovement()
+        public void DisableMovement(bool stopImmediately = true)
         {
             _swipeMoveInput.SwipeRightEvent.RemoveListener(OnMoveRight);
-            UpdateWalingStatus(false, 0);
+            _swipeMoveInput.SwipeRightEvent.RemoveListener(OnMoveLeft);
+            if (stopImmediately)
+            {
+                UpdateWalingStatus(false, 0);
+            }
         }
 
         public void EnableMovement()
         {
             _swipeMoveInput.SwipeRightEvent.AddListener(OnMoveRight);
+            _swipeMoveInput.SwipeRightEvent.AddListener(OnMoveLeft);
         }
        
             
@@ -208,6 +213,7 @@ namespace WADE.Codes.Character
         /// </summary>
         void OnMoveRight()
         {
+            print(1);
             if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)
@@ -232,7 +238,7 @@ namespace WADE.Codes.Character
         
         void OnMoveLeft()
         {
-          if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
+            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)
             {

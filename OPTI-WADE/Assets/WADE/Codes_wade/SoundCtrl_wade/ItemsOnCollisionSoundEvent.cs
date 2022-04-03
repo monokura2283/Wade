@@ -1,3 +1,4 @@
+using MoreMountains.NiceVibrations;
 using UnityEngine;
 using WADE.Codes.SoundSystem;
 
@@ -33,7 +34,11 @@ namespace WADE.Codes.SoundCtrl
             if (other.relativeVelocity.magnitude > speedLimit)
             {
                 var soundVolume = Mathf.Min((other.relativeVelocity.magnitude - speedLimit) * 1f + 0.2f, 1f);
+                
                 SoundManager.PlayAudio(onCollisionSound,soundVolume, transform);
+                
+                //VIB
+                MMVibrationManager.Haptic(HapticTypes.LightImpact);
             }
         }
     }

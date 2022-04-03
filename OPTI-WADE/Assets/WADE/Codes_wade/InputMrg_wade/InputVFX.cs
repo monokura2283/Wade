@@ -51,7 +51,7 @@ namespace WADE.Codes.InputMrg
             ps1Main.customSimulationSpace =  _camera.transform;
 
             var em = ps0.emission;
-            em.enabled = false;
+            em.enabled = true;
 
             gameObject.SetActive(true);
         }
