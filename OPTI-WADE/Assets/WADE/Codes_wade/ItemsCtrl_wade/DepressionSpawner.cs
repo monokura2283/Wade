@@ -51,7 +51,8 @@ namespace WADE.Codes.ItemsCtrl
           
             for (int i = 0; i < _boundList.Count; i++)
             {
-              var bubble =   Instantiate(prefab.gameObject, _boundList[i].position, prefab.transform.rotation, WADEGameMain.Instance._instanceRoot.transform).GetComponent<DepressionItemBaseCtrl>();
+              var bubble =   Instantiate(prefab.gameObject, _boundList[i].position, prefab.transform.rotation).GetComponent<DepressionItemBaseCtrl>();
+              bubble.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
               bubble.gameObject.name = $"{i} _ bubble";
               container.Add(bubble);
               bubble.WakeUp(targetRadius[i] * 2,centerTarget,_setting,SumUpArea);
@@ -138,7 +139,8 @@ namespace WADE.Codes.ItemsCtrl
             respawnPosition.y = 2;
             if (CurrentBubbleArea() < totalArea)
             {
-                var bubble =   Instantiate(prefab.gameObject,respawnPosition, prefab.transform.rotation,  WADEGameMain.Instance._instanceRoot.transform).GetComponent<DepressionItemBaseCtrl>();
+                var bubble =   Instantiate(prefab.gameObject,respawnPosition, prefab.transform.rotation).GetComponent<DepressionItemBaseCtrl>();
+                bubble.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
                 bubble.gameObject.name = $"{container.Count} _ bubble";
                 container.Add(bubble);
                 bubble.WakeUp(Random.Range(_setting.respawnMinSize, _setting.respawnMaxSize),centerTarget,_setting,null);

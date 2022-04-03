@@ -30,7 +30,8 @@ namespace WADE.Codes.Triggers
             
             foreach (var prefab in _prefabs)
             {
-                var item = Instantiate(prefab,_pivots[count].position,prefab.transform.rotation,WADEGameMain.Instance._instanceRoot.transform);
+                var item = Instantiate(prefab,_pivots[count].position,prefab.transform.rotation);
+                item.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
                 item.name = prefab.name + "_" + count;
                 count++;
                 _spawn.CollectItem(item.GetComponent<DenialItemCtrl>());

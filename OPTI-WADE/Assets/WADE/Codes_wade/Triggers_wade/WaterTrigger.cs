@@ -29,9 +29,10 @@ namespace WADE.Codes.Triggers
                 {
                     SoundManager.PlayAudio(impactWaterSubtleSoundEvent, Mathf.Min(1, (speedSubtleLimit - _speedY)/(speedSubtleLimit - speedMedianLimit)));
                     //vfx
-                    GameObject.Instantiate(waterSplashPrefab_S,
+                    var vfx = GameObject.Instantiate(waterSplashPrefab_S,
                         new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                        Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
+                        Quaternion.identity);
+                    vfx.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
                 }
                 else if (_speedY <= speedMedianLimit)
                 {
@@ -40,16 +41,19 @@ namespace WADE.Codes.Triggers
                     if (speedMedianLimit - _speedY > 0.5f)
                     {
                         //vfx
-                        GameObject.Instantiate(waterSplashPrefab_L,
+                        var vfx =  GameObject.Instantiate(waterSplashPrefab_L,
                             new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                            Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
+                            Quaternion.identity);
+                        vfx.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
                     }
                     else
                     {
                         //vfx
-                        GameObject.Instantiate(waterSplashPrefab_M,
+                        var vfx = GameObject.Instantiate(waterSplashPrefab_M,
                             new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                            Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
+                            Quaternion.identity);
+                        vfx.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
+                        
                     }
                 }
             }
@@ -61,9 +65,10 @@ namespace WADE.Codes.Triggers
                 {
                     SoundManager.PlayAudio(impactWaterSubtleSoundEvent, Mathf.Min(1, (speedSubtleLimit - _speedY)/(speedSubtleLimit - speedMedianLimit)));
                     //vfx
-                    GameObject.Instantiate(waterSplashPrefab_S,
+                    var vfx = GameObject.Instantiate(waterSplashPrefab_S,
                         new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                        Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
+                        Quaternion.identity);
+                    vfx.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
                 }
                 else if (_speedY <= speedMedianLimit)
                 {
@@ -72,16 +77,18 @@ namespace WADE.Codes.Triggers
                     if (speedMedianLimit - _speedY > 0.5f)
                     {
                         //vfx
-                        GameObject.Instantiate(waterSplashPrefab_L,
+                        var vfx =  GameObject.Instantiate(waterSplashPrefab_L,
                             new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                            Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
+                            Quaternion.identity);
+                        vfx.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
                     }
                     else
                     {
                         //vfx
-                        GameObject.Instantiate(waterSplashPrefab_M,
+                        var vfx =   GameObject.Instantiate(waterSplashPrefab_M,
                             new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
-                            Quaternion.identity,WADEGameMain.Instance._instanceRoot.transform);
+                            Quaternion.identity);
+                        vfx.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
                     }
                 }
             }
@@ -98,9 +105,10 @@ namespace WADE.Codes.Triggers
                 {
                     SoundManager.PlayAudio(impactWaterOutSoundEvent, Mathf.Min(1, (_speedY - speedOutLimit) * 0.2f + 0.1f));
                     //vfx
-                    GameObject.Instantiate(waterSplashPrefab_S,
+                   var vfx = GameObject.Instantiate(waterSplashPrefab_S,
                         new Vector3(other.transform.position.x, waterSplashParticleY, other.transform.position.z),
                         Quaternion.identity);
+                    vfx.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
                 }
             }
         }
