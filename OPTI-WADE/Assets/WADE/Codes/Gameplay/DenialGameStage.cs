@@ -41,6 +41,14 @@ namespace WADE.Codes.Gameplay
         public override void InitializeStage()
         {
             base.InitializeStage();
+            
+            _gameMain.WadeCharacterController = GameObject
+                .Instantiate(Resources.Load<GameObject>("prefabs/WadeMainCharacter"))
+                .GetComponent<WADECharacterController>();
+            _player = _gameMain.WadeCharacterController;
+            VirtualCamCtrl.Instance.BindFollowTarget(_player.transform);
+            _gameMain.wadeCamera = DragRigidbodyHelper.Instance.GetComponent<Camera>();
+            isLoaded = true;
         }
 
         public override void Update()
@@ -133,13 +141,7 @@ namespace WADE.Codes.Gameplay
 
         private void AfterSceneLoaded()
         {
-            _gameMain.WadeCharacterController = GameObject
-                .Instantiate(Resources.Load<GameObject>("prefabs/WadeMainCharacter"))
-                .GetComponent<WADECharacterController>();
-            _player = _gameMain.WadeCharacterController;
-          VirtualCamCtrl.Instance.BindFollowTarget(_player.transform);
-          _gameMain.wadeCamera = DragRigidbodyHelper.Instance.GetComponent<Camera>();
-          isLoaded = true;
+           
         }
 
 

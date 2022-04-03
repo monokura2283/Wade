@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 321546202}
   - component: {fileID: 527296722173571735}
   - component: {fileID: 4111443254555794935}
+  - component: {fileID: 4298776640196827505}
   m_Layer: 0
   m_Name: WadeGameMain
   m_TagString: Untagged
@@ -48,7 +49,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentStageName: 
   _setting: {fileID: 0}
-  draggingObject: {fileID: 0}
   wadeCamera: {fileID: 0}
   isCharacterInitialized: 0
   isTest: 0
@@ -104,3 +104,17 @@ MonoBehaviour:
   SwipeRightEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4298776640196827505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4111443255015936808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc233dc8dca176c4eae09fe2ae8edb82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isHolding: 0
+  holdingVFXPrefab: {fileID: 5002863385733832271, guid: 374a8b6c2b226be4a9b9ccbc1bc0bb2f, type: 3}

@@ -46,7 +46,7 @@ namespace WADE.Codes
 
         private void Awake()
         {
-            InitialWADESetting();
+            InitializeWADESetting();
         }
 
         private void Start()
@@ -82,15 +82,14 @@ namespace WADE.Codes
         private void InitializeScene()
         {          
             if(isTest) return;
-
             SwitchStage(new DenialGameStage());
-            SceneMrg.Instance.LoadStageAsync(currentStage);
         }
 
         public void SwitchStage(BaseGameStage gameStage)
         {
             currentStage = gameStage;
             currentStageName = gameStage.StageName;
+            gameStage.InitializeStage();
         }
 
         public void SwitchNext()
@@ -108,7 +107,7 @@ namespace WADE.Codes
         /// <summary>
         ///  change project setting
         /// </summary>
-        private void InitialWADESetting()
+        private void InitializeWADESetting()
         {
             _settingManager = new SettingManager();
             _settingManager.BuildSetting();
