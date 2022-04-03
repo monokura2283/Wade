@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3490201622737559505}
   - component: {fileID: 3490201622737559506}
   m_Layer: 4
-  m_Name: Arm JointAttach (1)
+  m_Name: Arm JointAttach (1)_wade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
