@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Environment Setting_wade
   m_EditorClassIdentifier: 
   SkyboxMaterial: {fileID: 2100000, guid: 9ee8cb3cd5e70f5419d53c64868fbc22, type: 2}
-  RealtimeShadowColor: {r: 0.6745098, g: 0.7647059, b: 1, a: 1}
+  RealtimeShadowColor: {r: 0.41960785, g: 0.47843137, b: 0.627451, a: 1}
   IsFogOpen: 1
   FogMode: 3
   FogColor: {r: 0.4745098, g: 0.5764706, b: 0.6784314, a: 1}
