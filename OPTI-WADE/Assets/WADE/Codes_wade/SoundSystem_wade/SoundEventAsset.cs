@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 
 namespace WADE.Codes.SoundSystem
 {
-    [CreateAssetMenu(fileName = "SoundEvent", menuName = "ScriptableObjects/SoundAsset", order = 1)]
+    [CreateAssetMenu(fileName = "SoundEvent", menuName = "WADE/SoundAsset", order = 1)]
     public class SoundEventAsset:ScriptableObject
     {
         public static int soundID;

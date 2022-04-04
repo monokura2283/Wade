@@ -3,7 +3,7 @@ using UnityEngine.Serialization;
 
 namespace WADE.Codes.Bubble
 {
-    [CreateAssetMenu]
+    [CreateAssetMenu(menuName = "WADE/BubbleSettingAsset")]
     public class BubbleSetting : ScriptableObject
     {
         [Header ("Collisions")]

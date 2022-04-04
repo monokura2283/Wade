@@ -2,7 +2,6 @@
 
 namespace WADE.Codes.Boids
 {
-    [CreateAssetMenu]
     public  class BoidSettings : ScriptableObject
     {
         // Settings

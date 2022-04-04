@@ -3,7 +3,7 @@ using WADE.Codes.SoundSystem;
 
 namespace WADE.Codes.Bubble
 {
-    [CreateAssetMenu]
+    [CreateAssetMenu(menuName = "WADE/EnvironmentSettingAsset")]
     public class EnvironmentSetting:ScriptableObject
     {
         [Header("Skaybox")]

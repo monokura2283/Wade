@@ -5,11 +5,11 @@ namespace WADE.Codes.ProjectMrg_wade
 {
     public class RenameHelper : MonoBehaviour
     {
-        [MenuItem(@"Selection/Test")]
+        [MenuItem(@"WADE/RenameFileTool")]
         public static void ChangeFile()
         {
-            UnityEngine.Object[] m_objects = UnityEditor.Selection.objects;//选择资源对象  
-            int index = 0;//序号  
+            UnityEngine.Object[] m_objects = UnityEditor.Selection.objects;
+            int index = 0;
             for (int i = 0; i < m_objects.Length; i++)
             {
                 {
