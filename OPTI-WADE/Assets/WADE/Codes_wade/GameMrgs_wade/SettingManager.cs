@@ -1,17 +1,46 @@
 ﻿using UnityEngine;
+using WADE.Codes.Bubble;
 
 namespace WADE.Codes.GameMrgs
 {
     public  class SettingManager
     {
+        // wade setting
+        private EnvironmentSetting _environment;
+        // main project setting
+        private EnvironmentSetting _cachedDefaultSetting;
+        
+        public SettingManager(EnvironmentSetting setting)
+        {
+            _environment = setting;
+        }
 
         public void BuildSetting()
         {
             BuildPhysicsSetting();
+            BuildEnvironmentLighting();
         }
+
+        private void BuildEnvironmentLighting()
+        {
+            // cache default lighting setting
+            _cachedDefaultSetting = new EnvironmentSetting(RenderSettings.skybox,RenderSettings.subtractiveShadowColor,
+                RenderSettings.fog,RenderSettings.fogMode,RenderSettings.fogColor,RenderSettings.fogDensity);
+
+            RenderSettings.skybox = _environment.SkyboxMaterial;
+            RenderSettings.subtractiveShadowColor = _environment.RealtimeShadowColor;
+            RenderSettings.fog = _environment.IsFogOpen;
+            RenderSettings.fogMode = _environment.FogMode;
+            RenderSettings.fogColor = _environment.FogColor;
+            RenderSettings.fogDensity = _environment.Density;
+
+        }
+
         public  void ResetDefault()
         {
+            //physics
             Physics.gravity = new Vector3(0, -9.81f, 0);
+            //collision matrix
             for (int i = 0; i < 32; i++)
             {
                 for (int j = 0; j < 32; j++)
@@ -19,7 +48,13 @@ namespace WADE.Codes.GameMrgs
                     Physics.IgnoreLayerCollision(i,j,false);
                 }
             }
-            
+            // lighting settings
+            RenderSettings.skybox = _cachedDefaultSetting.SkyboxMaterial;
+            RenderSettings.subtractiveShadowColor = _cachedDefaultSetting.RealtimeShadowColor;
+            RenderSettings.fog = _cachedDefaultSetting.IsFogOpen;
+            RenderSettings.fogMode = _cachedDefaultSetting.FogMode;
+            RenderSettings.fogColor = _cachedDefaultSetting.FogColor;
+            RenderSettings.fogDensity = _cachedDefaultSetting.Density;
         }
         private void BuildPhysicsSetting()
         {

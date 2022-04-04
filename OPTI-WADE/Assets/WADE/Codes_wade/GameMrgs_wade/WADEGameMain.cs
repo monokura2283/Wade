@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using WADE.Codes.Bubble;
 using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
 using WADE.Codes.Core;
@@ -24,7 +25,8 @@ namespace WADE.Codes
         public GameObject _instanceRoot;
         //status
         public bool isCharacterInitialized = false;
-        
+
+        public EnvironmentSetting _WADESetting;
         
         [Header("in editor mode test")]
         public bool isTest;
@@ -45,6 +47,8 @@ namespace WADE.Codes
 
         private SettingManager _settingManager;
 
+        
+ 
         private void Awake()
         {
             InitializeWADESetting();
@@ -111,15 +115,21 @@ namespace WADE.Codes
         /// </summary>
         private void InitializeWADESetting()
         {
-            _settingManager = new SettingManager();
+            _settingManager = new SettingManager(_WADESetting);
             _settingManager.BuildSetting();
         }
 
         #endregion
 
+
+        private void OnDisable()
+        {
+            _settingManager?.ResetDefault();
+        }
+
         private void OnDestroy()
         {
-            _settingManager.ResetDefault();
+            _settingManager?.ResetDefault();
         }
     }
 }

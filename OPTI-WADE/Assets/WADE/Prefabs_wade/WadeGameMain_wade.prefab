@@ -47,10 +47,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c0507919ffb95a4f890cfb97e6cf7ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _wadeCharacterController: {fileID: 0}
   currentStageName: 
   _setting: {fileID: 0}
   wadeCamera: {fileID: 0}
+  _instanceRoot: {fileID: 0}
   isCharacterInitialized: 0
+  _WADESetting: {fileID: 11400000, guid: 66cc6b368c1aa7f43bf69ff17ee074c2, type: 2}
   isTest: 0
 --- !u!114 &321546202
 MonoBehaviour:
