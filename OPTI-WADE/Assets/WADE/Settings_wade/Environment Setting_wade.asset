@@ -18,3 +18,4 @@ MonoBehaviour:
   FogMode: 3
   FogColor: {r: 0.4745098, g: 0.5764706, b: 0.6784314, a: 1}
   Density: 0.05
+  Intensity: 0.95

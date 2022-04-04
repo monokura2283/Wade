@@ -14,8 +14,10 @@ namespace WADE.Codes.Bubble
         public FogMode FogMode;
         public Color FogColor;
         public float Density;
+        public float Intensity;
+        
 
-        public EnvironmentSetting(Material skyboxMaterial, Color realtimeShadowColor, bool isFogOpen, FogMode mode, Color fogColor, float density )
+        public EnvironmentSetting(Material skyboxMaterial, Color realtimeShadowColor, bool isFogOpen, FogMode mode, Color fogColor, float density, float intensity )
         {
             SkyboxMaterial = skyboxMaterial;
             RealtimeShadowColor = realtimeShadowColor;
@@ -23,6 +25,7 @@ namespace WADE.Codes.Bubble
             FogColor = fogColor;
             FogMode = mode;
             Density = density;
+            Intensity = intensity;
         }
     }
 }
