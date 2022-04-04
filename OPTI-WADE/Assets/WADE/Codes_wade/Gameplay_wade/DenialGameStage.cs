@@ -46,13 +46,11 @@ namespace WADE.Codes.Gameplay
                 _gameMain._instanceRoot = new GameObject("Instance_Root");
             }
             
-            _gameMain.WadeCharacterController = GameObject
-                .Instantiate(Resources.Load<GameObject>("prefabs_wade/WadeMainCharacter_wade"),_gameMain._instanceRoot.transform)
-                .GetComponent<WADECharacterController>();
             _player = _gameMain.WadeCharacterController;
             VirtualCamCtrl.Instance.BindFollowTarget(_player.transform);
             _gameMain.wadeCamera = DragRigidbodyHelper.Instance.GetComponent<Camera>();
             isLoaded = true;
+            _player.gameObject.SetActive(true);
         }
 
         public override void Update()
