@@ -39,7 +39,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
             }
 
         
-            v.x *= 0.5f;//x damp
+            v.x *= 0.6f;//x damp
             rb.velocity = v;
         }
     

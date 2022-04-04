@@ -171,3 +171,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bubbleExplosionParticlePrefab: {fileID: 6361329334646162469, guid: 8040632fae689ba40ba125d64ff31c24, type: 3}
+  bubblePrefab: {fileID: 3375801236439718879}

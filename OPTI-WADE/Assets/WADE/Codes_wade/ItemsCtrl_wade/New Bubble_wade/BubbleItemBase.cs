@@ -10,6 +10,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
         private float size = 1;
         private Vector3 originalScale;
         [SerializeField] private GameObject bubbleExplosionParticlePrefab;
+        [SerializeField] private GameObject bubblePrefab;
     
         // Start is called before the first frame update
         void Start()
@@ -45,7 +46,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
                 var _ps = bubbleExplosionParticle.GetComponent<ParticleSystem>();
                 var _ps_shape = _ps.shape;
                 _ps_shape.radius = originalScale.x * size / 2f;
-            
+                //respawn
+                RespawnBeforeDestroy();
+
+
             }
             else
             {
@@ -68,6 +72,22 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
             {
                 GetComponent<Rigidbody>().AddForce(new Vector3(0,5,0));
             }
+        }
+
+        public void RespawnBeforeDestroy()
+        {
+            
+            //calculate Y
+            var bubbleR = originalScale.x / 2f;
+            RaycastHit[] hits = Physics.SphereCastAll(transform.position, bubbleR, Vector3.up, 10f);
+            var farHitBubbleY = hits[hits.Length - 1].transform.position.y;
+            var farHitBubbleR = hits[hits.Length - 1].transform.localScale.x/2f;
+            var respawnY = farHitBubbleY + farHitBubbleR + bubbleR;
+            //instantiate
+            var obj = GameObject.Instantiate(bubblePrefab, transform.parent);
+            obj.transform.position = new Vector3(transform.position.x, respawnY, transform.position.z);
+            obj.transform.rotation = Quaternion.identity;
+            obj.transform.localScale = originalScale;
         }
     }
 }

@@ -42,7 +42,7 @@ namespace WADE.Codes.Gameplay
         {
             base.InitializeStage();
             var logicState =  _gameMain._setting.GetComponent<AcceptanceLogicState>();
-            logicState.SwitchColorPostProcessing(false);
+            //logicState.SwitchColorPostProcessing(false);
             isLoaded = true;
         }
 
