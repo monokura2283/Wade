@@ -50,4 +50,10 @@ public class FishingNetCtrl : MonoBehaviour
         
 
     }
+
+    public void Disappear()
+    {
+        trackCharacterY = false;
+        transform.DOMoveY(3f, 2f);
+    }
 }

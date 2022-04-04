@@ -66,6 +66,12 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
                 //VIB
                 MMVibrationManager.Haptic(HapticTypes.LightImpact);
             }
+            
+            //destroy
+            if (transform.position.y < -10f)
+            {
+                Destroy(gameObject);
+            }
         }
 
         private void OnTriggerStay(Collider other)
@@ -92,12 +98,14 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
             RaycastHit[] hits = Physics.SphereCastAll(transform.position, bubbleR, Vector3.up, 10f);
             var farHitBubbleY = hits[hits.Length - 1].transform.position.y;
             var farHitBubbleR = hits[hits.Length - 1].transform.localScale.x/2f;
-            var respawnY = farHitBubbleY + farHitBubbleR + bubbleR;
+            var respawnY = Mathf.Max(farHitBubbleY + farHitBubbleR + bubbleR, 3f);
             //instantiate
             var obj = GameObject.Instantiate(bubblePrefab, transform.parent);
             obj.transform.position = new Vector3(transform.position.x, respawnY, transform.position.z);
             obj.transform.rotation = Quaternion.identity;
             obj.transform.localScale = originalScale;
         }
+        
+        
     }
 }
