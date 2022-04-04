@@ -213,7 +213,6 @@ namespace WADE.Codes.Character
         /// </summary>
         void OnMoveRight()
         {
-            print(1);
             if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)

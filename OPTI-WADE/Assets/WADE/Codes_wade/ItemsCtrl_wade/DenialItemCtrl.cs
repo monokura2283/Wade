@@ -100,6 +100,8 @@ namespace WADE.Codes.ItemsCtrl
             {
                 itemGameState = ItemGameState.Dead;
                 GetComponent<Floater.Floater>().enabled = false;
+                //lose dragging
+                LoseDragging();
             }
 
             if (transform.position.y > clearY)
