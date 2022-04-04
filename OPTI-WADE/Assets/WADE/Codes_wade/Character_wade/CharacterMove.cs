@@ -194,7 +194,7 @@ namespace WADE.Codes.Character
         public void DisableMovement(bool stopImmediately = true)
         {
             _swipeMoveInput.SwipeRightEvent.RemoveListener(OnMoveRight);
-            _swipeMoveInput.SwipeRightEvent.RemoveListener(OnMoveLeft);
+            _swipeMoveInput.SwipeLeftEvent.RemoveListener(OnMoveLeft);
             if (stopImmediately)
             {
                 UpdateWalingStatus(false, 0);
@@ -204,7 +204,7 @@ namespace WADE.Codes.Character
         public void EnableMovement()
         {
             _swipeMoveInput.SwipeRightEvent.AddListener(OnMoveRight);
-            _swipeMoveInput.SwipeRightEvent.AddListener(OnMoveLeft);
+            _swipeMoveInput.SwipeLeftEvent.AddListener(OnMoveLeft);
         }
        
             
