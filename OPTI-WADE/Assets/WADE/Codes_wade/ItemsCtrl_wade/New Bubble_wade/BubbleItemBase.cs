@@ -1,6 +1,8 @@
 using DG.Tweening;
+using MoreMountains.NiceVibrations;
 using UnityEngine;
 using WADE.Codes;
+using WADE.Codes.SoundSystem;
 
 namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
 {
@@ -11,7 +13,9 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
         private Vector3 originalScale;
         [SerializeField] private GameObject bubbleExplosionParticlePrefab;
         [SerializeField] private GameObject bubblePrefab;
-    
+
+        [SerializeField] private SoundEventAsset bubbleGrowSoundEvent;
+        [SerializeField] private SoundEventAsset bubblePopSoundEvent;
         // Start is called before the first frame update
         void Start()
         {
@@ -48,13 +52,19 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
                 _ps_shape.radius = originalScale.x * size / 2f;
                 //respawn
                 RespawnBeforeDestroy();
-
-
+                //sfx
+                SoundManager.PlayAudio(bubblePopSoundEvent);
+                //VIB
+                MMVibrationManager.Haptic(HapticTypes.MediumImpact);
             }
             else
             {
                 size += 0.2f;
                 transform.DOScale(originalScale * size, 0.5f).SetEase(Ease.OutBack);
+                //sfx
+                SoundManager.PlayAudio(bubbleGrowSoundEvent);
+                //VIB
+                MMVibrationManager.Haptic(HapticTypes.LightImpact);
             }
         }
 

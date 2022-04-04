@@ -34,22 +34,19 @@ namespace WADE.Codes.SoundCtrl
         
         void UpdateCharacterSound()
         {
-            if (isLoaded && _gameMain.isCharacterInitialized)
-            {
-                var distToOcean =  Mathf.Clamp01((_gameMain.WadeCharacterController.transform.position.y - (-0.2f)) / (1.26f - (-0.2f)));
-                oceanAudioSource.volume = distToOcean;
-                audioMixer.SetFloat("Walking_Lowpass_CutoffFreq", distToOcean * 10000f);
+            var distToOcean =  Mathf.Clamp01((_gameMain.WadeCharacterController.transform.position.y - (-0.2f)) / (1.26f - (-0.2f)));
+            oceanAudioSource.volume = distToOcean;
+            audioMixer.SetFloat("Walking_Lowpass_CutoffFreq", distToOcean * 10000f);
         
-                if (distToOcean > 0.4f)
-                {
-                    heartbeatAudioSource.volume = Mathf.Lerp(heartbeatAudioSource.volume, 0f, 0.8f);
-                    underwaterAudioSource.volume = 1 - distToOcean;
-                }
-                else
-                {
-                    heartbeatAudioSource.volume = Mathf.Lerp(heartbeatAudioSource.volume, 1f, 0.8f);
-                    underwaterAudioSource.volume = Mathf.Lerp(underwaterAudioSource.volume, 1f, 0.8f);
-                }
+            if (distToOcean > 0.4f)
+            {
+                heartbeatAudioSource.volume = Mathf.Lerp(heartbeatAudioSource.volume, 0f, 0.8f);
+                underwaterAudioSource.volume = 1 - distToOcean;
+            }
+            else
+            {
+                heartbeatAudioSource.volume = Mathf.Lerp(heartbeatAudioSource.volume, 1f, 0.8f);
+                underwaterAudioSource.volume = Mathf.Lerp(underwaterAudioSource.volume, 1f, 0.8f);
             }
         }
     }
