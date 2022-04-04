@@ -20730,7 +20730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 270945936226985261, guid: caba4a2384f67794983ab945cbe3a7aa, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.28
+      value: 9.74
       objectReference: {fileID: 0}
     - target: {fileID: 270945936226985261, guid: caba4a2384f67794983ab945cbe3a7aa, type: 3}
       propertyPath: m_LocalRotation.w
@@ -73461,6 +73461,7 @@ MonoBehaviour:
   topSoftWall: {fileID: 1275976499}
   topHardWall: {fileID: 490647997}
   fishingNet: {fileID: 1814902182}
+  backFog: {fileID: 1736539822}
   trapStopTrigger: {fileID: 393741958}
 --- !u!1 &469687136
 GameObject:
@@ -78358,7 +78359,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 270945936226985261, guid: caba4a2384f67794983ab945cbe3a7aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.23
+      value: -1.55
       objectReference: {fileID: 0}
     - target: {fileID: 270945936226985261, guid: caba4a2384f67794983ab945cbe3a7aa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -216313,7 +216314,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3514923852633530444, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.1
+      value: -0.14
       objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_RootOrder
@@ -225311,7 +225312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 270945936226985261, guid: caba4a2384f67794983ab945cbe3a7aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.61
+      value: -4.54
       objectReference: {fileID: 0}
     - target: {fileID: 270945936226985261, guid: caba4a2384f67794983ab945cbe3a7aa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -250394,7 +250395,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 270945936226985261, guid: caba4a2384f67794983ab945cbe3a7aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.73
+      value: -2.61
       objectReference: {fileID: 0}
     - target: {fileID: 270945936226985261, guid: caba4a2384f67794983ab945cbe3a7aa, type: 3}
       propertyPath: m_LocalPosition.y

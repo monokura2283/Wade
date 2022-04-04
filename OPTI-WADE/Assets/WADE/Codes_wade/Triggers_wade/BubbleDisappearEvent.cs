@@ -15,6 +15,7 @@ namespace WADE.Codes.Triggers
         public GameObject topSoftWall;
         public GameObject topHardWall;
         public GameObject fishingNet;
+        public GameObject backFog;
         public TrapStopTrigger trapStopTrigger;
 
 
@@ -25,6 +26,7 @@ namespace WADE.Codes.Triggers
             if (!isTriggered && other.transform.GetComponent<CharacterMove>() != null)
             {
                 isTriggered = true;
+                backFog.SetActive(false);
                 //fishingNet broken
                 fishingNet.GetComponent<FishingNetCtrl>().Disappear();
                 //bubble disappear
