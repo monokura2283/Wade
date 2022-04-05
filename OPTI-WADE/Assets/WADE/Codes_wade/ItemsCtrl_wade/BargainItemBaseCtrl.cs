@@ -238,6 +238,7 @@ namespace WADE.Codes.ItemsCtrl
             _rigidbody.angularVelocity = Vector3.zero;
             transform.localEulerAngles = new Vector3(0, 180, 90);
             transform.position = spawnPosition;
+            ChangeItemHeight(ItemHeight.InWater);
         }
 
         public float GetColliderHeight()

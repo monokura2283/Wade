@@ -10762,6 +10762,13 @@ MonoBehaviour:
   onHandPool: []
   originalMass: 8
   _exitBox: {fileID: 0}
+  slotList:
+  - {fileID: 2138477591}
+  - {fileID: 1538802508}
+  - {fileID: 1168219121}
+  - {fileID: 1597968273}
+  - {fileID: 1432788471}
+  handsCenterMark: {fileID: 1305480886}
 --- !u!1 &121510612
 GameObject:
   m_ObjectHideFlags: 0
@@ -161256,6 +161263,13 @@ MonoBehaviour:
   onHandPool: []
   originalMass: 0
   _exitBox: {fileID: 0}
+  slotList:
+  - {fileID: 2065323833}
+  - {fileID: 1633733750}
+  - {fileID: 1023197036}
+  - {fileID: 1753961299}
+  - {fileID: 1676741783}
+  handsCenterMark: {fileID: 1305480886}
 --- !u!65 &1109506480
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -15,17 +15,7 @@ public class BargainHandWithSlots : MonoBehaviour
     private float seaPlaneY = -0.2f;
     private float extraHeightAboveTopFeather = 0.1f;
     // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+ 
     int GetFeathersCount()
     {
         int count = 0;
