@@ -216262,50 +216262,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 837898992755177256, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.x
-      value: -0.2642021
-      objectReference: {fileID: 0}
-    - target: {fileID: 837898992755177256, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.y
-      value: 0.020099154
-      objectReference: {fileID: 0}
-    - target: {fileID: 837898992755177256, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.z
-      value: 0.0015065734
-      objectReference: {fileID: 0}
-    - target: {fileID: 995368705897021180, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 995368705897021180, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.0266
-      objectReference: {fileID: 0}
-    - target: {fileID: 995368705897021180, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.0883
-      objectReference: {fileID: 0}
-    - target: {fileID: 1539383790242251613, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.x
-      value: -0.073876135
-      objectReference: {fileID: 0}
-    - target: {fileID: 1539383790242251613, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.y
-      value: -0.019552678
-      objectReference: {fileID: 0}
-    - target: {fileID: 1539383790242251613, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.z
-      value: -0.1982505
-      objectReference: {fileID: 0}
-    - target: {fileID: 2994053713528932167, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_Name
-      value: FishHeadLightParticle
-      objectReference: {fileID: 0}
-    - target: {fileID: 3514923852633530444, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.14
-      objectReference: {fileID: 0}
     - target: {fileID: 3514923852745450808, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_RootOrder
       value: 4
@@ -216353,62 +216309,6 @@ PrefabInstance:
     - target: {fileID: 3514923852745450809, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
       propertyPath: m_Name
       value: WadeMainCharacter_wade
-      objectReference: {fileID: 0}
-    - target: {fileID: 3514923852745450809, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3829083308203043858, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.x
-      value: -0.2058743
-      objectReference: {fileID: 0}
-    - target: {fileID: 3829083308203043858, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.z
-      value: -0.000000086613
-      objectReference: {fileID: 0}
-    - target: {fileID: 3952833479625068152, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: InitialModule.startSize.scalar
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3952833479625068152, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: InitialModule.startColor.maxColor.a
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 3952833479625068152, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: InitialModule.startSize.minMaxState
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3952833479625068152, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: InitialModule.startSizeY.minMaxState
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3952833479625068152, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: InitialModule.startSizeZ.minMaxState
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4636041722916313328, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.x
-      value: -0.20101206
-      objectReference: {fileID: 0}
-    - target: {fileID: 4636041722916313328, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.y
-      value: 0.000000030559022
-      objectReference: {fileID: 0}
-    - target: {fileID: 4636041722916313328, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.z
-      value: -0.000000060405
-      objectReference: {fileID: 0}
-    - target: {fileID: 7722427986130795933, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.x
-      value: -0.06656128
-      objectReference: {fileID: 0}
-    - target: {fileID: 7722427986130795933, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.y
-      value: -0.02000901
-      objectReference: {fileID: 0}
-    - target: {fileID: 7722427986130795933, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
-      propertyPath: m_ConnectedAnchor.z
-      value: 0.19574524
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
