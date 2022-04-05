@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes.ItemsCtrl;
+using WADE.Codes_wade.ItemsCtrl_wade;
 
 namespace WADE.Codes.Triggers
 {

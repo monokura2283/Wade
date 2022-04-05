@@ -1,13 +1,11 @@
-using System;
-using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Serialization;
-using WADE.Codes.Gameplay;
+using WADE.Codes;
 using WADE.Codes.Helpers;
+using WADE.Codes.ItemsCtrl;
 using WADE.Codes.SoundSystem;
 using WADE.Codes_wade.Floater_wade;
 
-namespace WADE.Codes.ItemsCtrl
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
     public class AngerItemBaseCtrl : MonoBehaviour
     {

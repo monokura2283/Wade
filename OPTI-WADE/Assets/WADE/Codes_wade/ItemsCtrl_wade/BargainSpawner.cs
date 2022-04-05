@@ -1,14 +1,13 @@
-using System;
 using System.Collections.Generic;
-using System.Numerics;
 using UnityEngine;
-using WADE.Codes.CameraMrg;
+using WADE.Codes;
 using WADE.Codes.Core;
+using WADE.Codes.ItemsCtrl;
 using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
-namespace WADE.Codes.ItemsCtrl
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
     public class BargainSpawner : MonoBehaviourSingleton<BargainSpawner>
     {

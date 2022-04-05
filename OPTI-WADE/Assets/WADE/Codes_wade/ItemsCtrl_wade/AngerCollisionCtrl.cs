@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Gameplay;
+using WADE.Codes_wade.ItemsCtrl_wade;
 
 namespace WADE.Codes.ItemsCtrl
 {

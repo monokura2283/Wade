@@ -10,6 +10,7 @@ using WADE.Codes.Character;
 using WADE.Codes.Gameplay;
 using WADE.Codes.InputMrg;
 using WADE.Codes.SoundSystem;
+using WADE.Codes_wade.ItemsCtrl_wade;
 using WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade;
 
 namespace WADE.Codes.Triggers

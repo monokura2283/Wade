@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Helpers;
 using WADE.Codes_wade.Floater_wade;
+using WADE.Codes_wade.ItemsCtrl_wade;
 
 namespace WADE.Codes.ItemsCtrl
 {

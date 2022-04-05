@@ -1,9 +1,7 @@
-using System;
 using UnityEngine;
 using WADE.Codes.SoundSystem;
-using WADE.Codes_wade.ItemsCtrl_wade;
 
-namespace WADE.Codes.ItemsCtrl
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
     public class BargainBalance : MonoBehaviour
     {

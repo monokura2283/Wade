@@ -1,4 +1,4 @@
-namespace WADE.Codes.ItemsCtrl
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
     public enum ItemGameState 
     {
@@ -15,7 +15,6 @@ namespace WADE.Codes.ItemsCtrl
         C_NotOnHand,
         C_Falling,
         C_Animating,
-        C_Respawning,
         
         // Depression Item State
         D_WAKEUP,

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Cinemachine;
 using UnityEngine;
 using WADE.Codes.ItemsCtrl;
+using WADE.Codes_wade.ItemsCtrl_wade;
 using Random = UnityEngine.Random;
 
 namespace WADE.Codes.Triggers

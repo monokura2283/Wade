@@ -1,10 +1,12 @@
 ﻿using UnityEngine;
+using WADE.Codes;
 using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
+using WADE.Codes.Gameplay;
 using WADE.Codes.Helpers;
 using WADE.Codes.ItemsCtrl;
 
-namespace WADE.Codes.Gameplay
+namespace WADE.Codes_wade.Gameplay_wade
 {
     public class BargainingGameStage:BaseGameStage
     {

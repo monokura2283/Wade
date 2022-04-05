@@ -44,16 +44,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             onHandFeathers = new List<BargainItemBaseCtrl>();
         }
 
-        private void OnTriggerStay(Collider other)
-        {
-            return;
-            var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
-            if (bargainItem != null && bargainItem.RunningState == ItemGameState.C_Falling)
-            {
-                 PushIntoPool(bargainItem);
-            }
-        } 
-
         public void PushIntoPool(BargainItemBaseCtrl item)
         {
             if (!onHandFeathers.Contains(item))

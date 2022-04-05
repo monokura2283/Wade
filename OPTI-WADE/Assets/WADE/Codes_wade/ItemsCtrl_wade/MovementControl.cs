@@ -1,4 +1,4 @@
-﻿namespace WADE.Codes.ItemsCtrl
+﻿namespace WADE.Codes_wade.ItemsCtrl_wade
 {
     /// <summary>
     ///  dragging status 
