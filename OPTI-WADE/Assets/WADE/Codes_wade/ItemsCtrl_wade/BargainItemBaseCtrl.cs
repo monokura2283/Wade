@@ -40,16 +40,13 @@ namespace WADE.Codes.ItemsCtrl
         private Rigidbody _rigidbody;
         public CapsuleCollider _collider;
         private Vector3 spawnPosition;
-        private Joint _fixedJoint;
         #endregion
 
         #region variables
         private float timer = 0;
-        private bool isJumped = false;
-        private float jumpCounter = 0;
         private float outWaterCounter = 0;
         private bool onHandMark = false;
-        private BargainHand _hand;
+   
         private bool colliderIsTrigger = false;
         #endregion
 
@@ -58,22 +55,23 @@ namespace WADE.Codes.ItemsCtrl
 
         //cached        
         public Dragbody dragbody;
-       
+        private BargainHand _hand;
+        private BargainBalance _balance;
       
-        
+     
+
+        #region Mono
+
+           
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<CapsuleCollider>();
-            _fixedJoint = GetComponent<Joint>();
             dragbody = new Dragbody(_rigidbody);
             swimTimer = Random.Range(1, 20);
             swimYFactor = Random.Range(0.1f, 0.3f);
+            movementControl = MovementControl.NONE;
         }
-
-      
-     
-
 
         private void Update()
         {
@@ -95,29 +93,13 @@ namespace WADE.Codes.ItemsCtrl
 
         private void FixedUpdate()
         {
-            if (itemRunningState != ItemGameState.C_Animating)
+            if (itemHeight == ItemHeight.OutWater && RunningState != ItemGameState.C_OnHand && movementControl == MovementControl.NONE)
             {
-                colliderIsTrigger = _collider.isTrigger;
+                _rigidbody.velocity += Physics.gravity * Time.fixedDeltaTime;    
             }
-            
-            if (itemRunningState == ItemGameState.C_Falling)
-            {
-                _rigidbody.AddForce(Physics.gravity*0.1f);
-                if (onHandMark)
-                {
-                    itemRunningState = ItemGameState.C_OnHand;
-                }
-                
-            }
-
-            if (itemRunningState == ItemGameState.C_OnHand)
-            {
-                _rigidbody.AddForce(Physics.gravity*0.1f);
-            }
-            
             
             // in water swim
-            if (itemHeight == ItemHeight.InWater && movementControl != MovementControl.SWIPE )
+            if (itemHeight == ItemHeight.InWater && movementControl == MovementControl.NONE )
             {
                 _rigidbody.SetVelX(swimInXSpeed);
                 transform.SetPosY(spawnPosition.y + swimYFactor *  Mathf.Sin(swimTimer));
@@ -130,34 +112,24 @@ namespace WADE.Codes.ItemsCtrl
             }
         }
         
-        
-        private void LateUpdate()
-        {
-            if (itemRunningState == ItemGameState.C_Animating)
-            {
-                timer = 0;
-                return;
-            }
             
-            timer += Time.deltaTime;
-            var position = transform.position;
-            if (timer > .5f)
-            {
-                lastPosition = position;
-                timer = 0;
-            }
-            isNotMoving = Vector3.Distance(lastPosition, position) == 0;
+        private void OnDestroy()
+        {
+            dragbody.needRemove = true;
         }
+
+        #endregion
         
           /// <summary>
         ///  wake up and move
         /// </summary>
         /// <param name="weight"></param>
-        public void WakeUp(int weight = -1)
+        public void WakeUp(BargainBalance balance, int weight = -1)
         {
             massValue = weight <= 0 ? massValue : weight;
             transform.name = $"fish_{massValue}";
             _collider.isTrigger = true;
+            _balance = balance;
             gameObject.SetActive(true);
         }
 
@@ -167,7 +139,11 @@ namespace WADE.Codes.ItemsCtrl
             ChangeMovementControl(MovementControl.SWIPE);
         }
 
-        private void ChangeMovementControl(MovementControl type)
+        /// <summary>
+        ///  update movement control type with some settings
+        /// </summary>
+        /// <param name="type"></param>
+        public void ChangeMovementControl(MovementControl type)
         {
             if (movementControl != type)
             {
@@ -178,20 +154,89 @@ namespace WADE.Codes.ItemsCtrl
                         _collider.isTrigger = true;
                         _rigidbody.velocity = Vector3.zero;
                         break;
+                    case MovementControl.TWEEN:
+                        _rigidbody.velocity = Vector3.zero;
+                        break;
                 }
                 movementControl = type;
             }
         }
         
+        /// <summary>
+        ///  on mouseup lose dragging
+        /// </summary>
         public void LoseDragging()
         {
-            movementControl =MovementControl.NONE;
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
+            ChangeMovementControl(MovementControl.NONE);
+            var hand =_balance.IsInAnyHand(transform.position);
+            BeenCaught(hand);
         }
+
+     
+
+        private void ChangeItemHeight(ItemHeight type)
+        {
+            if (type != itemHeight)
+            {
+                switch (type)
+                {
+                    case ItemHeight.OutWater:
+                        _rigidbody.SetVelX(0);
+                        break;
+                }
+                itemHeight = type;
+            }
+        }
+
+ 
+
+        public void SetSpawnPosition(Vector3 spawnPos)
+        {
+            spawnPosition = spawnPos;
+        }
+
+        public void Respawn()
+        {
+            itemRunningState = ItemGameState.C_FISH;
+            _rigidbody.velocity = Vector3.zero;
+            _rigidbody.angularVelocity = Vector3.zero;
+            transform.localEulerAngles = new Vector3(0, 180, 90);
+            transform.position = spawnPosition;
+            ChangeItemHeight(ItemHeight.InWater);
+            ChangeMovementControl(MovementControl.NONE);
+        }
+
+
+        /// <summary>
+        ///  stay in hand area
+        /// </summary>
+        /// <param name="inHand"></param>
+        public void BeenCaught(BargainHand inHand)
+        {
+            if (inHand == null)
+            {
+                itemRunningState = ItemGameState.C_NotOnHand;              
+            }
+            
+            if (inHand != _hand)
+            {
+                _hand = inHand;
+
+                if (_hand != null)
+                {               
+                    itemRunningState = ItemGameState.C_OnHand;
+                    _hand.CatchFeather(this);
+                }
+              
+            }
+        }
+
+
+        #region keep for good
 
         void FallOff()
         {
-            RemoveJoint();
             _collider.isTrigger = false;
             var direction = new Vector3 {[_collider.direction] = 1};
             var offset = _collider.height / 2 - _collider.radius;
@@ -220,7 +265,6 @@ namespace WADE.Codes.ItemsCtrl
                 if ( itemCtrl != null)
                 {
                     _collider.isTrigger = true;
-                    AddJoints();
                     if (itemCtrl._hand != null)
                     {
                         itemCtrl._hand.PushIntoPool(this);
@@ -229,118 +273,6 @@ namespace WADE.Codes.ItemsCtrl
             }
             itemRunningState = _collider.isTrigger?  ItemGameState.C_OnHand : ItemGameState.C_Falling;
             _rigidbody.velocity = Vector3.zero;
-        }
-
-        
-
-        private void ChangeItemHeight(ItemHeight type)
-        {
-            if (type != itemHeight)
-            {
-                switch (type)
-                {
-                    case ItemHeight.OutWater:
-                        _rigidbody.SetVelX(0);
-                        break;
-                }
-                itemHeight = type;
-            }
-        }
-
-        public void OutOfHand(BargainHand hand)
-        {
-            onHandMark = false;
-           
-            RemoveJoint();
-        }
-        
-
-        private void OnCollisionEnter(Collision other)
-        {
-            return;
-            if (itemRunningState == ItemGameState.C_Animating)
-            {
-                return;
-            }
-            var bitem = other.gameObject.GetComponent<BargainItemBaseCtrl>();
-            if (bitem != null && bitem._hand != null)
-            {
-                Debug.Log($"{name} : bitem collision {bitem.name} : {bitem._hand.name}");
-                bitem._hand.PushIntoPool(this);
-                AddJoints();
-                return;
-            }
-
-            // var cName = other.gameObject.name.Contains("Hand");
-            // if (cName && RunningState != ItemGameState.C_Drag)
-            // {
-            //     other.gameObject.GetComponentInChildren<BargainHand>().PushIntoPool(this);
-            //     Debug.Log($"{name} : hand collision {other.gameObject.name} ");
-            //     AddJoints();
-            // }
-        }
-     
-
-
-     
-        private void OnDestroy()
-        {
-            dragbody.needRemove = true;
-        }
-
-
-        public void AddJoints()
-        {
-            itemRunningState = ItemGameState.C_OnHand;
-            if (_fixedJoint == null)
-            {
-                _fixedJoint = gameObject.AddComponent<FixedJoint>();
-                _fixedJoint.enablePreprocessing = false;
-            }
-
-            if (_hand != null)
-            {
-               _fixedJoint.connectedBody = _hand.GetComponentInParent<Rigidbody>();
-            }
-        }
-
-        public void SwitchRunningState(ItemGameState state)
-        {
-            if (state == ItemGameState.C_Animating)
-            {
-                _collider.isTrigger = true;
-            }
-            else if(itemRunningState == ItemGameState.C_Animating)
-            {
-                _collider.isTrigger = colliderIsTrigger;
-            }
-            itemRunningState = state;
-        }
-        
-        public void RemoveJoint()
-        {
-            if (_fixedJoint != null)
-            {
-                Destroy(_fixedJoint);
-                _fixedJoint = null;
-            }
-        }
-        
-        
-        public void SetSpawnPosition(Vector3 spawnPos)
-        {
-            spawnPosition = spawnPos;
-        }
-
-        public void Respawn()
-        {
-            isJumped = false;
-            itemRunningState = ItemGameState.C_FISH;
-            _rigidbody.velocity = Vector3.zero;
-            _rigidbody.angularVelocity = Vector3.zero;
-            transform.localEulerAngles = new Vector3(0, 180, 90);
-            transform.position = spawnPosition;
-            ChangeItemHeight(ItemHeight.InWater);
         }
 
         public float GetColliderHeight()
@@ -370,22 +302,8 @@ namespace WADE.Codes.ItemsCtrl
             }
             return height;
         }
-        
-       
 
-        /// <summary>
-        ///  stay in hand area
-        /// </summary>
-        /// <param name="inHand"></param>
-        public void BeenCaught(BargainHand inHand)
-        {
-            if (inHand != _hand)
-            {
-                itemRunningState = ItemGameState.C_OnHand;
-                _hand = inHand; 
-                _hand.CatchFeather(this);
-            }
-        }
+        #endregion
         
     }
 }

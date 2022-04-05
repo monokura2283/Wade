@@ -53,11 +53,7 @@ namespace WADE.Codes.ItemsCtrl
 
         public void UpdateBalance()
         {
-            if (!AllFeatherInJoints())
-            {
-                return;
-            }
-            
+         
             var lWeight = leftHand.GetHandWeight();
             var rWeight = rightHand.GetHandWeight();
             //var absOffset = Mathf.Abs(lWeight - rWeight);
@@ -102,9 +98,6 @@ namespace WADE.Codes.ItemsCtrl
         }
 
         
-        private bool AllFeatherInJoints()
-        {
-            return leftHand.AllInJoints() && rightHand.AllInJoints();
-        }
+       
     }
 }

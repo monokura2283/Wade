@@ -30,7 +30,6 @@ namespace WADE.Codes.ItemsCtrl
         private void Update()
         {
             CheckBounds();
-            CheckInHandRange();
         }
 
         
@@ -132,7 +131,7 @@ namespace WADE.Codes.ItemsCtrl
                 if (index < _group.Count)
                 {
                   var spawnMass = Random.Range(0, massSet.Count);
-                  _group[index++].WakeUp(massSet[spawnMass]);
+                  _group[index++].WakeUp(_balance, massSet[spawnMass]);
                   massSet.RemoveAt(spawnMass);
                 }
                 else

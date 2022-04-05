@@ -12,6 +12,7 @@ namespace WADE.Codes.ItemsCtrl
         // Bargain Item State
         C_FISH,
         C_OnHand,
+        C_NotOnHand,
         C_Falling,
         C_Animating,
         C_Respawning,

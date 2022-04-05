@@ -66,7 +66,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         {
             if (onHandFeathers.Contains(item))
             {
-                BreakAllJoints();
                 onHandFeathers.Remove(item);
                 UpdateBoxScale();
             }
@@ -94,15 +93,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              var parent = transform.parent;
              var pos = parent.localPosition;
              pos.y = positionY;
-
-             parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack).
-                 OnStart(() =>
-                 {
-                     onHandFeathers.ForEach(ctrl => ctrl.SwitchRunningState(ItemGameState.C_Animating));
-                 }).OnComplete(() =>
-                 {
-                   onHandFeathers.ForEach(ctrl => ctrl.SwitchRunningState(ItemGameState.C_OnHand));  
-                 });
+             parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack);
 
          }
         
@@ -135,35 +126,9 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
          }
          
-         public  bool AllInJoints()
-         {
-             foreach (var bargainItemBaseCtrl in onHandFeathers)
-             {
-                 if (!bargainItemBaseCtrl.GetComponent<FixedJoint>())
-                 {
-                     if (bargainItemBaseCtrl.isNotMoving)
-                     {
-                         bargainItemBaseCtrl.AddJoints();
-                         break;
-                     }
-                     return false;
-                 }
-             }
-             return true;
-         }
+       
 
-
-         public void BreakAllJoints()
-         {
-             foreach (var bargainItemBaseCtrl in onHandFeathers)
-             {
-                 // var offsetY = Mathf.Abs(bargainItemBaseCtrl.transform.position.y - this.transform.position.y);
-                 // if (offsetY > 0.12f)
-                 {
-                     bargainItemBaseCtrl.RemoveJoint();
-                 }
-             }
-         }
+       
          
          
          /*start of slots*/
@@ -182,8 +147,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                  return false;
              
              return hand == HandType.LEFT
-                 ? (position.x > handsCenterMark.GetSiblingIndex())
-                 : (position.x < handsCenterMark.GetSiblingIndex());
+                 ? (position.x > handsCenterMark.transform.position.x)
+                 : (position.x < handsCenterMark.transform.position.x);
          }
          
          public void CatchFeather(BargainItemBaseCtrl feather)
@@ -192,10 +157,9 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              {
                  feather.transform.parent = slotList[GetFeathersCount()];
                  onHandFeathers.Add(feather);
-                 feather.transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic).OnComplete(() =>
-                 {
-                     _balance.UpdateBalance();
-                 });
+                 feather.transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic).
+                     OnComplete(() => { _balance.UpdateBalance(); }).
+                     OnStart(() => { feather.ChangeMovementControl(MovementControl.TWEEN); });
              }
              //todo: feather swing down animation
            

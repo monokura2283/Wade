@@ -6,6 +6,7 @@
     public enum  MovementControl
     {
         SWIPE,
+        TWEEN,
         NONE
     }
 }
