@@ -150132,7 +150132,6 @@ GameObject:
   - component: {fileID: 930382977}
   - component: {fileID: 930382976}
   - component: {fileID: 930382975}
-  - component: {fileID: 930382978}
   m_Layer: 29
   m_Name: Hand0
   m_TagString: Untagged
@@ -150221,26 +150220,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 930382973}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &930382978
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 930382973}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05786b53ac4c78046b2ef096977db224, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isLeftHand: 1
-  slotList:
-  - {fileID: 2138477591}
-  - {fileID: 1538802508}
-  - {fileID: 1168219121}
-  - {fileID: 1597968273}
-  - {fileID: 1432788471}
-  handsCenterMark: {fileID: 1305480886}
 --- !u!1 &933475595
 GameObject:
   m_ObjectHideFlags: 0
@@ -150677,7 +150656,6 @@ GameObject:
   - component: {fileID: 992748825}
   - component: {fileID: 992748824}
   - component: {fileID: 992748823}
-  - component: {fileID: 992748826}
   m_Layer: 29
   m_Name: Hand1
   m_TagString: Untagged
@@ -150766,26 +150744,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 992748821}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &992748826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 992748821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05786b53ac4c78046b2ef096977db224, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isLeftHand: 0
-  slotList:
-  - {fileID: 2065323833}
-  - {fileID: 1633733750}
-  - {fileID: 1023197036}
-  - {fileID: 1753961299}
-  - {fileID: 1676741783}
-  handsCenterMark: {fileID: 1305480886}
 --- !u!1 &999749220
 GameObject:
   m_ObjectHideFlags: 0

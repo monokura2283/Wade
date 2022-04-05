@@ -5,6 +5,7 @@ using UnityEngine.Serialization;
 using WADE.Codes.Gameplay;
 using WADE.Codes.Helpers;
 using WADE.Codes.SoundSystem;
+using WADE.Codes_wade.Floater_wade;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -32,7 +33,7 @@ namespace WADE.Codes.ItemsCtrl
         [SerializeField] private SoundEventAsset _shatterredSound;
        [HideInInspector] public int CollisionMaxCount => collisionMaxCount;
 
-        private Floater.Floater _floater;
+        private Floater _floater;
         private Rigidbody _rigidbody;
         private Collider _collider;
         private Vector3 spawnPosition;
@@ -45,7 +46,7 @@ namespace WADE.Codes.ItemsCtrl
             _rigidbody = GetComponent<Rigidbody>();
             _rigidbody.maxAngularVelocity = 2;
             _collider = GetComponent<Collider>();
-            _floater = GetComponent<Floater.Floater>();
+            _floater = GetComponent<Floater>();
             dragbody = new Dragbody(_rigidbody);
         }
 

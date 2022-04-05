@@ -1,7 +1,6 @@
-using System;
 using UnityEngine;
 
-namespace WADE.Codes.Floater
+namespace WADE.Codes_wade.Floater_wade
 {
     [RequireComponent(typeof(Rigidbody))]
     public class Floater : MonoBehaviour

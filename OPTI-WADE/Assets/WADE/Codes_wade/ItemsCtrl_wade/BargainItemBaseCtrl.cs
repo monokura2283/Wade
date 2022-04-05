@@ -136,6 +136,7 @@ namespace WADE.Codes.ItemsCtrl
         public void SetDragging()
         {
             _hand?.RemoveFeather(this);
+            transform.SetParent(WADEGameMain.Instance._instanceRoot.transform);
             ChangeMovementControl(MovementControl.SWIPE);
         }
 

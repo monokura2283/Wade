@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Helpers;
+using WADE.Codes_wade.Floater_wade;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -20,7 +21,7 @@ namespace WADE.Codes.ItemsCtrl
 
         [Header("消除等待时间（秒）")] private float cleanWaitTime = 2;
 
-        private Floater.Floater _floater;
+        private Floater _floater;
         private Rigidbody _rigidbody;
         private Vector3 _backDestination;
 
@@ -34,7 +35,7 @@ namespace WADE.Codes.ItemsCtrl
         {
              _rigidbody = GetComponent<Rigidbody>();
              _rigidbody.maxAngularVelocity = 2;
-             _floater = GetComponent<Floater.Floater>();
+             _floater = GetComponent<Floater>();
              dragbody = new Dragbody(_rigidbody);
         }
 
@@ -101,7 +102,7 @@ namespace WADE.Codes.ItemsCtrl
             if (!cleared && transform.position.y < clearY)
             {
                 itemGameState = ItemGameState.Dead;
-                GetComponent<Floater.Floater>().enabled = false;
+                GetComponent<Floater>().enabled = false;
                 //lose dragging
                 LoseDragging();
                 //set min speedY when losing dragging
@@ -116,7 +117,7 @@ namespace WADE.Codes.ItemsCtrl
             if (transform.position.y > clearY)
             {
                 itemGameState = ItemGameState.Normal;
-                GetComponent<Floater.Floater>().enabled = true;
+                GetComponent<Floater>().enabled = true;
                 deadCounter = 0;
             }
         }

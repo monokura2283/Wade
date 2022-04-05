@@ -161,8 +161,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                      OnComplete(() => { _balance.UpdateBalance(); }).
                      OnStart(() => { feather.ChangeMovementControl(MovementControl.TWEEN); });
              }
-             //todo: feather swing down animation
-           
          }
          
          
@@ -171,7 +169,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              for (int i = 0; i < onHandFeathers.Count; i++)
              {
                      onHandFeathers[i].transform.parent = slotList[i];
-                     onHandFeathers[i].transform.DOLocalMove(Vector3.zero, 0.3f).SetEase(Ease.InCubic);
+                     onHandFeathers[i].transform.DOLocalMove(Vector3.zero, 0.3f).SetEase(Ease.InCubic).OnComplete(() =>
+                     {
+                         _balance.UpdateBalance();
+                     });
              }
          }
          
@@ -183,7 +184,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                  onHandFeathers.Remove(feather);
              }
              UpdateFeathersInSlots();
-            _balance.UpdateBalance();
          }
          
          /*end of slots*/

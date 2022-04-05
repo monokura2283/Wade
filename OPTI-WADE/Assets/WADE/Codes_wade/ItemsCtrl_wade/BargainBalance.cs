@@ -32,28 +32,9 @@ namespace WADE.Codes.ItemsCtrl
             UpdateBalance();
         }
 
-        private void FixedUpdate()
-        {
-            timer += Time.fixedDeltaTime;
-            if ( timer > .5f)
-            {
-                if (!isNeedUpdateBalance && (leftMass != leftHand.GetHandWeight() || rightMass != rightHand.GetHandWeight()))
-                {
-                    isNeedUpdateBalance = true;
-                }
-                timer = 0;
-                return;
-            }
-            
-            if (isNeedUpdateBalance)
-            {
-                UpdateBalance();
-            }
-        }
 
         public void UpdateBalance()
         {
-         
             var lWeight = leftHand.GetHandWeight();
             var rWeight = rightHand.GetHandWeight();
             //var absOffset = Mathf.Abs(lWeight - rWeight);
@@ -96,8 +77,5 @@ namespace WADE.Codes.ItemsCtrl
             }
             return rightHand.IsInRange(pos) ? rightHand : null;
         }
-
-        
-       
     }
 }
