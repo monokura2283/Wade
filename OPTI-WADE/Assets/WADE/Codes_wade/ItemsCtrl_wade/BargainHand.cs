@@ -161,6 +161,11 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                          _balance.UpdateBalance();
                      });
              }
+
+             if (onHandFeathers.Count == 0)
+             {
+                 _balance.UpdateBalance();
+             }
          }
          
          

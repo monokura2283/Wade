@@ -155,7 +155,7 @@ namespace WADE.Codes.ItemsCtrl
                         _hand = null;
                         _collider.isTrigger = true;
                         _rigidbody.velocity = Vector3.zero;
-                         DOTween.Kill(transform);
+                         DOTween.Kill(transform,true);
                         break;
                     case MovementControl.TWEEN:
                         _rigidbody.velocity = Vector3.zero;
