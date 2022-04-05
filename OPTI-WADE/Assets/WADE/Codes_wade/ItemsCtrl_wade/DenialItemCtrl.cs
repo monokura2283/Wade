@@ -10,6 +10,8 @@ namespace WADE.Codes.ItemsCtrl
         [Header("死亡区域 Y 值")]
         public float clearY = -0.55f;
 
+        float destroyY = -2f;
+
         [Header("max angular velocity")][SerializeField]
         private float maxAngularVelocity = 2;
         
@@ -102,6 +104,13 @@ namespace WADE.Codes.ItemsCtrl
                 GetComponent<Floater.Floater>().enabled = false;
                 //lose dragging
                 LoseDragging();
+                //set min speedY when losing dragging
+                if (_rigidbody.velocity.y > -0.1f)
+                {
+                    var _v = _rigidbody.velocity;
+                    _v.y = -0.1f;
+                    _rigidbody.velocity = _v;
+                }
             }
 
             if (transform.position.y > clearY)
@@ -119,8 +128,13 @@ namespace WADE.Codes.ItemsCtrl
         {
             if (itemGameState == ItemGameState.Dead)
             {
-                deadCounter += Time.fixedDeltaTime;
+/*                deadCounter += Time.fixedDeltaTime;
                 if (deadCounter >= cleanWaitTime)
+                {
+                    CleanSelf();
+                }*/
+
+                if (transform.position.y < destroyY)
                 {
                     CleanSelf();
                 }
