@@ -25,8 +25,7 @@ namespace WADE.Codes.GameMrgs
         {
             
             // cache default lighting setting
-            _cachedDefaultSetting = new EnvironmentSetting(RenderSettings.skybox,RenderSettings.subtractiveShadowColor,
-                RenderSettings.fog,RenderSettings.fogMode,RenderSettings.fogColor,RenderSettings.fogDensity,RenderSettings.ambientIntensity);
+            _cachedDefaultSetting = ScriptableObject.CreateInstance<EnvironmentSetting>();
 
             RenderSettings.skybox = _environment.SkyboxMaterial;
             RenderSettings.subtractiveShadowColor = _environment.RealtimeShadowColor;

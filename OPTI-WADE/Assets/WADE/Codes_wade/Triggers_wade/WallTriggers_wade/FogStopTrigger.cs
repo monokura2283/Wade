@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.Gameplay;
@@ -24,6 +25,7 @@ namespace WADE.Codes.Triggers.WallTriggers
         public GameStageType BindedGameStageType;
         public Predicate<BaseGameStage> IsStageClear;
 
+        private string eventName = string.Empty;
         private void Start()
         {
             //find the swipe controller
@@ -36,11 +38,7 @@ namespace WADE.Codes.Triggers.WallTriggers
 
         private void Update()
         {
-            //test
-            if (Input.GetKeyDown(KeyCode.O))
-            {
-                Disappear();
-            }
+           
         }
 
         private void OnTriggerEnter(Collider other)
@@ -68,8 +66,6 @@ namespace WADE.Codes.Triggers.WallTriggers
             rd.material.DOFade(0, 2f);
             GetComponent<Collider>().enabled = false;
 
-            
-         
             //resume player
             _player.Mover.EnableMovement();
             Destroy(gameObject,fogParticleSystem.main.duration);
@@ -118,10 +114,17 @@ namespace WADE.Codes.Triggers.WallTriggers
         {
             if (BindedGameStageType != GameStageType.NONE)
             {
+                eventName = $"REMOVE_FOG_{BindedGameStageType.ToString()}";
+                MessageManager.AddListener(eventName, ClearFogMessage);
                 IsStageClear = stage => stage.IsStageCleared();
             }
         }
-        
+
+
+        private void ClearFogMessage(IMessage message)
+        {
+            Disappear();
+        }
         #endregion
       
         #region Clean
@@ -139,6 +142,7 @@ namespace WADE.Codes.Triggers.WallTriggers
         {
             _swipe.SwipeRightEvent.RemoveListener(OnSwipeREvent);
             _swipe.SwipeRightEvent.RemoveListener(OnSwipeLEvent);
+            MessageManager.RemoveListener(eventName,ClearFogMessage);
         }
 
         #endregion
