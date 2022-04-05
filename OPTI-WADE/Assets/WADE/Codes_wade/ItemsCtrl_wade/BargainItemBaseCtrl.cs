@@ -24,8 +24,9 @@ namespace WADE.Codes.ItemsCtrl
         
         #region parameters
         [Header("Mass Value")] public int massValue = 7;
-        [Header("出水高度")] public float outWaterHeight = -1.26f;
+        [Header("入水高度")] private float inWaterHeight = 0f;
         [SerializeField] private float swimInXSpeed = 1f;
+        [SerializeField] private float swimYFactor = .2f;
         [SerializeField] private float swimTimer = 0f;
         #endregion
 
@@ -60,6 +61,8 @@ namespace WADE.Codes.ItemsCtrl
             _collider = GetComponent<CapsuleCollider>();
             _fixedJoint = GetComponent<Joint>();
             dragbody = new Dragbody(_rigidbody);
+            swimTimer = Random.Range(1, 20);
+            swimYFactor = Random.Range(0.1f, 0.3f);
         }
 
         /// <summary>
@@ -183,13 +186,28 @@ namespace WADE.Codes.ItemsCtrl
             // in water swim
             if (itemHeight == ItemHeight.InWater && movementControl != MovementControl.SWIPE )
             {
-                _rigidbody.SetVelX(1);
+                _rigidbody.SetVelX(swimInXSpeed);
+                transform.SetPosY(spawnPosition.y + swimYFactor *  Mathf.Sin(swimTimer));
             }
             
             // update dragging movement
             if (movementControl == MovementControl.SWIPE)
             {
                 _rigidbody.velocity = dragbody.velocity;
+            }
+        }
+
+        private void ChangeItemHeight(ItemHeight type)
+        {
+            if (type != itemHeight)
+            {
+                switch (type)
+                {
+                    case ItemHeight.OutWater:
+                        _rigidbody.SetVelX(0);
+                        break;
+                }
+                itemHeight = type;
             }
         }
 
@@ -273,6 +291,17 @@ namespace WADE.Codes.ItemsCtrl
         private void Update()
         {
             swimTimer += Time.deltaTime;
+            
+            // update water status
+            if (transform.position.y < inWaterHeight)
+            {
+               ChangeItemHeight(ItemHeight.InWater);
+            }
+           
+            if (transform.position.y > inWaterHeight)
+            {
+                ChangeItemHeight(ItemHeight.OutWater);
+            }
         }
 
         private void OnDestroy()
