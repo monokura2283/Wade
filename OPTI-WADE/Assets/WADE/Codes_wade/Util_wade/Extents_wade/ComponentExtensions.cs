@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Extensions
+namespace WADE.Codes_wade.Util_wade.Extents_wade
 {
     /// <summary>
     /// Extension methods for UnityEngine.Component.
