@@ -32,9 +32,20 @@ namespace WADE.Codes.ItemsCtrl
             UpdateBalance();
         }
 
+        private void FixedUpdate()
+        {
+            if (leftHand.onHandFeathers.Count == 0 && rightHand.onHandFeathers.Count == 0)
+            {
+                if (  leftMass != leftHand.GetHandWeight() || rightMass != rightHand.GetHandWeight())
+                {
+                    UpdateBalance();
+                }
+            }
+        }
 
         public void UpdateBalance()
         {
+         
             var lWeight = leftHand.GetHandWeight();
             var rWeight = rightHand.GetHandWeight();
             //var absOffset = Mathf.Abs(lWeight - rWeight);

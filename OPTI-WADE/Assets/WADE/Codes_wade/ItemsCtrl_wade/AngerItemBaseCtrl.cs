@@ -173,6 +173,12 @@ namespace WADE.Codes.ItemsCtrl
              movementControl =MovementControl.NONE;
             _rigidbody.drag = idleDrag;
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
+            
+            // keep moving forward
+            if (itemHeight == ItemHeight.InWater)
+            {
+                spawnPosition.y = transform.position.y;
+            }
         }
 
         #region MovingBack
