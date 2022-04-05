@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using UnityEngine;
 using WADE.Codes.Helpers;
 using WADE.Codes_wade.ItemsCtrl_wade;
@@ -58,7 +59,8 @@ namespace WADE.Codes.ItemsCtrl
         private BargainHand _hand;
         private BargainBalance _balance;
       
-     
+        private List<int> tweenIds = new List<int>();
+
 
         #region Mono
 
@@ -136,7 +138,6 @@ namespace WADE.Codes.ItemsCtrl
         public void SetDragging()
         {
             _hand?.RemoveFeather(this);
-            transform.SetParent(WADEGameMain.Instance._instanceRoot.transform);
             ChangeMovementControl(MovementControl.SWIPE);
         }
 
@@ -154,11 +155,18 @@ namespace WADE.Codes.ItemsCtrl
                         _hand = null;
                         _collider.isTrigger = true;
                         _rigidbody.velocity = Vector3.zero;
+                         DOTween.Kill(transform);
                         break;
                     case MovementControl.TWEEN:
                         _rigidbody.velocity = Vector3.zero;
                         break;
                 }
+
+                if (movementControl == MovementControl.TWEEN)
+                {
+                  
+                }
+                
                 movementControl = type;
             }
         }
@@ -228,6 +236,11 @@ namespace WADE.Codes.ItemsCtrl
                 {               
                     itemRunningState = ItemGameState.C_OnHand;
                     _hand.CatchFeather(this);
+                    transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic).OnComplete(() =>
+                    {
+                        _balance.UpdateBalance();
+                        tweenIds.Clear();
+                    }).OnStart(() => { ChangeMovementControl(MovementControl.TWEEN); });  
                 }
               
             }

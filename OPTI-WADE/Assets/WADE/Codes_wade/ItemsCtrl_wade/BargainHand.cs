@@ -28,7 +28,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
     
         private float seaPlaneY = -0.2f;
         private float extraHeightAboveTopFeather = 0.1f;
-        
+
         private void Start()
         {
             onHandFeathers = new List<BargainItemBaseCtrl>();
@@ -147,9 +147,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              {
                  feather.transform.parent = slotList[GetFeathersCount()];
                  onHandFeathers.Add(feather);
-                 feather.transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic).
-                     OnComplete(() => { _balance.UpdateBalance(); }).
-                     OnStart(() => { feather.ChangeMovementControl(MovementControl.TWEEN); });
              }
          }
          
