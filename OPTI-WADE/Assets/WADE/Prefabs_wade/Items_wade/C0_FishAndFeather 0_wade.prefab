@@ -77,7 +77,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 009991619c366c64898168511912c4d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemRunningState: 5
+  itemRunningState: 4
   massValue: 3
   outWaterHeight: -1.26
   _collider: {fileID: 2464849446971416560}

@@ -24,7 +24,7 @@ namespace WADE.Codes.InputMrg
                 if (currentholdingVFX == null)
                 {
                     currentholdingVFX = GameObject.Instantiate(holdingVFXPrefab, pos, Quaternion.identity).GetComponent<InputVFX>();
-                    currentholdingVFX.transform.parent = WADEGameMain.Instance._instanceRoot.transform;
+                    currentholdingVFX.transform.SetParent(WADEGameMain.Instance._instanceRoot.transform); 
                 }
                 else
                 {

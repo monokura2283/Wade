@@ -7,11 +7,11 @@ namespace WADE.Codes
     {
         public LayerRecord.Layers layer;
         
-        private void Awake()
+        private void Start()
         {
             gameObject.layer = (int)layer;
         }
-        private void OnValidate()
+        private void Reset()
         {
             gameObject.layer = (int)layer;
         }

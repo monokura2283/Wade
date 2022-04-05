@@ -43,7 +43,7 @@ namespace WADE.Codes.ItemsCtrl
         public ItemGameState RunningState => itemRunningState;
 
         public Dragbody dragbody;
-        private void Start()
+        private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<CapsuleCollider>();
@@ -172,28 +172,6 @@ namespace WADE.Codes.ItemsCtrl
                 var vel = _rigidbody.velocity;
                 vel.x = 1;
                 _rigidbody.velocity = vel;
-                if (!isJumped)
-                {
-                    jumpCounter += Time.fixedDeltaTime;
-                    if (jumpCounter > 1.5f)
-                    {
-                        // RandomJump();
-                        jumpCounter = 0;
-                    }
-                }
-                // add vel in up Y
-                if (transform.position.y >= outWaterHeight)
-                {
-                    vel = _rigidbody.velocity;
-                    vel.y += 9.8f * Time.fixedDeltaTime;
-                }
-                // back to water , disable the y velocity
-                if (isJumped && transform.position.y <= spawnPosition.y)
-                {
-                    vel = _rigidbody.velocity;
-                    vel.y = 0;
-                    _rigidbody.velocity = vel;
-                }
             }
         }
 

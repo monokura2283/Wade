@@ -59,7 +59,7 @@ namespace WADE.Codes.ItemsCtrl
                     }
                 }
 
-                if (item.transform.position.y > 1.7f || item.transform.position.y < - 1) 
+                if (item.transform.position.y > 1.7f || item.transform.position.y < - 2) 
                 {
                     item.Respawn();
                 }
