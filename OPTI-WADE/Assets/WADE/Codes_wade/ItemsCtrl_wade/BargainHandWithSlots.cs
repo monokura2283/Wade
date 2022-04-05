@@ -40,7 +40,7 @@ public class BargainHandWithSlots : MonoBehaviour
         return count;
     }
 
-    public bool isInRange(Vector3 position)
+    public bool IsInRange(Vector3 position)
     {
         if (isLeftHand)
         {

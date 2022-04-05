@@ -7,6 +7,7 @@ namespace WADE.Codes.Triggers.WallTriggers
     [RequireComponent(typeof(Collider))]
     public class WallTriggerWithDestination : MonoBehaviour
     {
+
         [SerializeField] private bool moveInXY = false;
         [SerializeField] private Transform destination;
         [SerializeField] private float speed = -1;
