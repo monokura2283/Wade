@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 2423591525807991164}
   m_LocalRotation: {x: 0.70710576, y: 0.7071079, z: 0.000002026558, w: 0.0000020936131}
   m_LocalPosition: {x: -0.029, y: 0.34799996, z: 1.353}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_Children:
   - {fileID: 8377144033769698558}
   - {fileID: 9215291927588881525}
@@ -78,8 +78,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemRunningState: 4
+  movementControl: 1
+  itemHeight: 0
   massValue: 3
-  outWaterHeight: -1.26
+  swimInXSpeed: 1
+  swimYFactor: 0.2
+  swimTimer: 0
   _collider: {fileID: 2464849446971416560}
   isNotMoving: 0
 --- !u!1001 &8343799431432065813
