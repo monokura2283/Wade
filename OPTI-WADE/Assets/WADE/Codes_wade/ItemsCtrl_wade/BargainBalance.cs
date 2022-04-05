@@ -20,6 +20,15 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private float timer = 0;
 
         private bool isNeedUpdateBalance = false;
+
+        enum BalanceStatus
+        {
+            LeftDown,
+            RightDown,
+            Balanced
+        }
+
+        private BalanceStatus balanceStatus = BalanceStatus.RightDown;
         
         private void Start()
         {
@@ -50,20 +59,23 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             //var lower = lWeight >= rWeight ? leftHand : rightHand;
             //var higher = lower == leftHand ? rightHand : leftHand;
 
-            if (lWeight > rWeight)
+            if (lWeight > rWeight && balanceStatus!=BalanceStatus.LeftDown)
             {
                 leftHand.UpdateLocalPosition(minHeight);
                 rightHand.UpdateLocalPosition(maxHeight);
+                balanceStatus = BalanceStatus.LeftDown;
             }
-            else if (lWeight < rWeight)
+            else if (lWeight < rWeight&& balanceStatus!=BalanceStatus.RightDown)
             {
                 leftHand.UpdateLocalPosition(maxHeight);
                 rightHand.UpdateLocalPosition(minHeight);
+                balanceStatus = BalanceStatus.RightDown;
             }
-            else
+            else if(lWeight == rWeight && balanceStatus!=BalanceStatus.Balanced)
             {
                 leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
                 rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
+                balanceStatus = BalanceStatus.Balanced;
             }
 
             leftMass = lWeight;

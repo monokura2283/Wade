@@ -25,7 +25,9 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private int slotsMaxNumber = 5;
         public List<Transform> slotList;
         public Transform handsCenterMark;
-    
+        public Transform handsLeftMark;
+        public Transform handsRightMark;
+        
         private float seaPlaneY = -0.2f;
         private float extraHeightAboveTopFeather = 0.1f;
 
@@ -83,7 +85,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              var parent = transform.parent;
              var pos = parent.localPosition;
              pos.y = positionY;
-             parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack);
+             parent.DOLocalMoveY(positionY, 3f).SetEase(Ease.InOutCubic);
 
          }
         
@@ -133,7 +135,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              if (position.y < seaPlaneY) return false;
 
              //todo make dynamic change
-             if (position.y > (slotList[GetFeathersCount()].transform.position.y + extraHeightAboveTopFeather))
+             if (position.y > (slotList[GetFeathersCount()].transform.position.y - extraHeightAboveTopFeather))
                  return false;
              
              return hand == HandType.LEFT
@@ -156,7 +158,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              for (int i = 0; i < onHandFeathers.Count; i++)
              {
                      onHandFeathers[i].transform.parent = slotList[i];
-                     onHandFeathers[i].transform.DOLocalMove(Vector3.zero, 0.3f).SetEase(Ease.InCubic).OnComplete(() =>
+                     onHandFeathers[i].transform.DOLocalMove(Vector3.zero, 0.5f).SetEase(Ease.InOutCubic).OnComplete(() =>
                      {
                          _balance.UpdateBalance();
                      });
