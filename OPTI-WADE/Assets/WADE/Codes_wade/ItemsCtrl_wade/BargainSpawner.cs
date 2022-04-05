@@ -50,7 +50,7 @@ namespace WADE.Codes.ItemsCtrl
             for (int i = 0; i < _group.Count; i++)
             {
                 var item = _group[i];
-                if (item.gameObject.activeSelf && item.RunningState == ItemGameState.C_InWater)
+                if (item.gameObject.activeSelf)
                 {
                     // move out of screen
                     if (item.transform.position.x > screenBounds.x + 3)

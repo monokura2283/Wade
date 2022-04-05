@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using WADE.Codes.Helpers;
+using WADE.Codes_wade.Util_wade.Extents_wade;
 using Random = UnityEngine.Random;
 
 namespace WADE.Codes.ItemsCtrl
@@ -13,11 +14,19 @@ namespace WADE.Codes.ItemsCtrl
     /// </summary>
     public class BargainItemBaseCtrl : MonoBehaviour
     {
-        #region parameters
+     
         [Header("运行时状态")]
-        [SerializeField] private ItemGameState itemRunningState = ItemGameState.C_InWater;
+        [SerializeField] private ItemGameState itemRunningState = ItemGameState.C_FISH;
+        //status 
+        public ItemGameState RunningState => itemRunningState;
+        [SerializeField] private MovementControl movementControl = MovementControl.NONE;
+        [SerializeField] private ItemHeight itemHeight;
+        
+        #region parameters
         [Header("Mass Value")] public int massValue = 7;
         [Header("出水高度")] public float outWaterHeight = -1.26f;
+        [SerializeField] private float swimInXSpeed = 1f;
+        [SerializeField] private float swimTimer = 0f;
         #endregion
 
         #region component
@@ -39,10 +48,12 @@ namespace WADE.Codes.ItemsCtrl
 
         private Vector3 lastPosition;
         public bool isNotMoving = false;
-       
-        public ItemGameState RunningState => itemRunningState;
 
+        //cached        
         public Dragbody dragbody;
+       
+      
+        
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
@@ -69,13 +80,14 @@ namespace WADE.Codes.ItemsCtrl
             OutOfHand(null);
             _collider.isTrigger = true;
             _rigidbody.velocity = Vector3.zero;
-            itemRunningState = ItemGameState.C_Drag;
+            movementControl = MovementControl.SWIPE;
         }
         
         
         public void LoseDragging()
         {
-            FallOff();
+            movementControl =MovementControl.NONE;
+            DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
         }
 
         void FallOff()
@@ -166,12 +178,18 @@ namespace WADE.Codes.ItemsCtrl
             {
                 _rigidbody.AddForce(Physics.gravity*0.1f);
             }
-
-            if (itemRunningState == ItemGameState.C_InWater )
+            
+            
+            // in water swim
+            if (itemHeight == ItemHeight.InWater && movementControl != MovementControl.SWIPE )
             {
-                var vel = _rigidbody.velocity;
-                vel.x = 1;
-                _rigidbody.velocity = vel;
+                _rigidbody.SetVelX(1);
+            }
+            
+            // update dragging movement
+            if (movementControl == MovementControl.SWIPE)
+            {
+                _rigidbody.velocity = dragbody.velocity;
             }
         }
 
@@ -197,7 +215,7 @@ namespace WADE.Codes.ItemsCtrl
         public void Respawn()
         {
             isJumped = false;
-            itemRunningState = ItemGameState.C_InWater;
+            itemRunningState = ItemGameState.C_FISH;
             _rigidbody.velocity = Vector3.zero;
             _rigidbody.angularVelocity = Vector3.zero;
             transform.localEulerAngles = new Vector3(0, 180, 90);
@@ -249,7 +267,12 @@ namespace WADE.Codes.ItemsCtrl
                 timer = 0;
             }
             isNotMoving = Vector3.Distance(lastPosition, position) == 0;
+        }
 
+
+        private void Update()
+        {
+            swimTimer += Time.deltaTime;
         }
 
         private void OnDestroy()
@@ -294,24 +317,12 @@ namespace WADE.Codes.ItemsCtrl
                 _fixedJoint = null;
             }
         }
-        #region useless codes
-
-        private void RandomJump()
+        
+        private enum ItemHeight
         {
-            if (isJumped)
-            {
-                return;
-            }
-            
-            var rNum =  Random.Range(1, 10);
-            if (rNum <= 5)
-            {
-                _rigidbody.AddForce(Vector3.up * 10);
-                isJumped = true;
-            }
+            InWater,
+            Damped,
+            OutWater
         }
-
-        #endregion
-     
     }
 }

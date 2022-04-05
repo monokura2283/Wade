@@ -142,9 +142,5 @@ namespace WADE.Codes.ItemsCtrl
        
     }
     
-    public enum  MovementControl
-    {
-        SWIPE,
-        NONE
-    }
+  
 }

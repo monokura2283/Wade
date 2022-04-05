@@ -241,15 +241,17 @@ namespace WADE.Codes.ItemsCtrl
         }
 
         #endregion
+
+        private enum ItemHeight
+        {
+            InWater,
+            Damped,
+            OutWater
+        }
     }
     
     
-    public enum ItemHeight
-    {
-        InWater,
-        Damped,
-        OutWater
-    }
+  
 }
 
 

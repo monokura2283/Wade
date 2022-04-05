@@ -10,8 +10,7 @@ namespace WADE.Codes.ItemsCtrl
         B_Dead,
         
         // Bargain Item State
-        C_InWater,
-        C_Drag,
+        C_FISH,
         C_OnHand,
         C_Falling,
         C_Animating,
