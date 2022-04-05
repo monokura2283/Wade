@@ -1,24 +1,24 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes.ItemsCtrl;
 
-public class OutOfHandExit : MonoBehaviour
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
-    public BargainHand _hand;
-
-    public void Start()
+    public class OutOfHandExit : MonoBehaviour
     {
-        _hand._exitBox = this.transform;
-    }
+        public BargainHand _hand;
 
-    private void OnTriggerExit(Collider other)
-    {
-        var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
-        if (bargainItem != null && bargainItem.RunningState != ItemGameState.C_Animating)
+        public void Start()
         {
-            _hand?.RemovePool(bargainItem);
+            _hand._exitBox = this.transform;
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
+            if (bargainItem != null && bargainItem.RunningState != ItemGameState.C_Animating)
+            {
+                _hand?.RemovePool(bargainItem);
+            }
         }
     }
 }

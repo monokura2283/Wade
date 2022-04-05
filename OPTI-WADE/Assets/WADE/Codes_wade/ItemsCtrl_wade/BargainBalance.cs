@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using WADE.Codes.SoundSystem;
+using WADE.Codes_wade.ItemsCtrl_wade;
 
 namespace WADE.Codes.ItemsCtrl
 {
@@ -85,11 +86,21 @@ namespace WADE.Codes.ItemsCtrl
             isNeedUpdateBalance = false;
         }
 
-        private void BreaksAllJoints()
+
+        /// <summary>
+        ///   check if feather in the hand
+        /// </summary>
+        /// <param name="pos"></param>
+        /// <returns></returns>
+        public BargainHand IsInAnyHand(Vector3 pos)
         {
-            leftHand.BreakAllJoints();
-            rightHand.BreakAllJoints();
+            if (leftHand.IsInRange(pos))
+            {
+                return leftHand;
+            }
+            return rightHand.IsInRange(pos) ? rightHand : null;
         }
+
         
         private bool AllFeatherInJoints()
         {

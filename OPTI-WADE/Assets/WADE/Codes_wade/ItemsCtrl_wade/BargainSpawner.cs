@@ -26,13 +26,43 @@ namespace WADE.Codes.ItemsCtrl
 
         private List<int> massSet = new List<int>() {3, 7, 14, 17, 27};
 
+        private BargainBalance _balance;
         private void Update()
         {
             CheckBounds();
+            CheckInHandRange();
         }
 
+        
+        
+        /// <summary>
+        ///  determine if feather in any hand
+        /// </summary>
+        void CheckInHandRange()
+        {
+            
+            for (int i = 0; i < _group.Count; i++)
+            {
+                var item = _group[i];
+                if (item.gameObject.activeSelf)
+                {
+                    var inHand = _balance.IsInAnyHand(item.transform.position);
+                    if (inHand)
+                    {
+                        item.BeenCaught(inHand);
+                    }
+                }
+            }
+            
+        }
+        
+        
+        /// <summary>
+        ///  determine if fish out of screen
+        /// </summary>
         void CheckBounds()
         {
+            
             if (_wadeCamera == null)
             {
                 _wadeCamera = WADEGameMain.Instance.wadeCamera;
@@ -75,6 +105,11 @@ namespace WADE.Codes.ItemsCtrl
 
         public void StartSpawn()
         {
+            if (_balance == null)
+            {
+                _balance = FindObjectOfType<BargainBalance>();
+            }
+            
             isLoadedUp = true;
         }
         

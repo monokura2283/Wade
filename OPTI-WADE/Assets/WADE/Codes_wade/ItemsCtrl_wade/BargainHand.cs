@@ -1,18 +1,17 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Serialization;
+using WADE.Codes.ItemsCtrl;
 
-namespace WADE.Codes.ItemsCtrl
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
     public class BargainHand : MonoBehaviour
     {
         [Header("手类型")]
         public HandType hand;
 
-        public List<BargainItemBaseCtrl> onHandPool;
+         public List<BargainItemBaseCtrl> onHandFeathers;
         [Header("初始重量")][SerializeField] private int originalMass = 3;
         
         [Header("物品重量")]
@@ -25,7 +24,6 @@ namespace WADE.Codes.ItemsCtrl
         [Header("Slots Control")]
         private int slotsMaxNumber = 5;
         public List<Transform> slotList;
-        private List<GameObject> featherList;
         public Transform handsCenterMark;
     
         private float seaPlaneY = -0.2f;
@@ -33,7 +31,7 @@ namespace WADE.Codes.ItemsCtrl
         
         private void Start()
         {
-            onHandPool = new List<BargainItemBaseCtrl>();
+            onHandFeathers = new List<BargainItemBaseCtrl>();
             var parentRigidbody = transform.GetComponentInParent<Rigidbody>();
             _collider = transform.GetComponentInParent<BoxCollider>();
             if (parentRigidbody == null)
@@ -42,10 +40,13 @@ namespace WADE.Codes.ItemsCtrl
                 parentRigidbody.useGravity = false;
                 parentRigidbody.isKinematic = true;
             }
+
+            onHandFeathers = new List<BargainItemBaseCtrl>();
         }
 
         private void OnTriggerStay(Collider other)
         {
+            return;
             var bargainItem = other.GetComponent<BargainItemBaseCtrl>();
             if (bargainItem != null && bargainItem.RunningState == ItemGameState.C_Falling)
             {
@@ -55,19 +56,18 @@ namespace WADE.Codes.ItemsCtrl
 
         public void PushIntoPool(BargainItemBaseCtrl item)
         {
-            item.OnHandArea(this);
-            if (!onHandPool.Contains(item))
+            if (!onHandFeathers.Contains(item))
             {
-                onHandPool.Add(item);
+                onHandFeathers.Add(item);
                 UpdateBoxScale();
             }
         }
          public void RemovePool(BargainItemBaseCtrl item)
         {
-            if (onHandPool.Contains(item))
+            if (onHandFeathers.Contains(item))
             {
                 BreakAllJoints();
-                onHandPool.Remove(item);
+                onHandFeathers.Remove(item);
                 UpdateBoxScale();
             }
         }
@@ -75,7 +75,7 @@ namespace WADE.Codes.ItemsCtrl
          public int GetHandWeight()
          {
              totalMass = 0;
-             foreach (var itemBaseCtrl in onHandPool)
+             foreach (var itemBaseCtrl in onHandFeathers)
              {
                  totalMass += itemBaseCtrl.massValue;
              }
@@ -98,10 +98,10 @@ namespace WADE.Codes.ItemsCtrl
              parent.DOLocalMoveY(positionY, 1.5f).SetEase(Ease.OutBack).
                  OnStart(() =>
                  {
-                     onHandPool.ForEach(ctrl => ctrl.SwitchRunningState(ItemGameState.C_Animating));
+                     onHandFeathers.ForEach(ctrl => ctrl.SwitchRunningState(ItemGameState.C_Animating));
                  }).OnComplete(() =>
                  {
-                   onHandPool.ForEach(ctrl => ctrl.SwitchRunningState(ItemGameState.C_OnHand));  
+                   onHandFeathers.ForEach(ctrl => ctrl.SwitchRunningState(ItemGameState.C_OnHand));  
                  });
 
          }
@@ -112,10 +112,10 @@ namespace WADE.Codes.ItemsCtrl
          private void UpdateBoxScale()
          {
              float topY = 1;
-             if (onHandPool.Count > 0)
+             if (onHandFeathers.Count > 0)
              {
-                  topY = onHandPool[0].GetColliderHeight();
-                 foreach (var fishItem in onHandPool)
+                  topY = onHandFeathers[0].GetColliderHeight();
+                 foreach (var fishItem in onHandFeathers)
                  {
                      var itemHeight =fishItem.GetColliderHeight();
                      if (itemHeight < topY)
@@ -132,15 +132,12 @@ namespace WADE.Codes.ItemsCtrl
              var size = _collider.size;
              size.y = targetSize;
              _collider.size = size;
-             
-             // update exit box
 
-             _exitBox.GetComponent<BoxCollider>().size = _collider.size + Vector3.up * 0.11f;
          }
          
          public  bool AllInJoints()
          {
-             foreach (var bargainItemBaseCtrl in onHandPool)
+             foreach (var bargainItemBaseCtrl in onHandFeathers)
              {
                  if (!bargainItemBaseCtrl.GetComponent<FixedJoint>())
                  {
@@ -158,7 +155,7 @@ namespace WADE.Codes.ItemsCtrl
 
          public void BreakAllJoints()
          {
-             foreach (var bargainItemBaseCtrl in onHandPool)
+             foreach (var bargainItemBaseCtrl in onHandFeathers)
              {
                  // var offsetY = Mathf.Abs(bargainItemBaseCtrl.transform.position.y - this.transform.position.y);
                  // if (offsetY > 0.12f)
@@ -172,77 +169,54 @@ namespace WADE.Codes.ItemsCtrl
          /*start of slots*/
          int GetFeathersCount()
          {
-             int count = 0;
-             foreach (var child in featherList)
-             {
-                 if (child != null)
-                 {
-                     count++;
-                 }
-             }
-
-             return count;
+             return onHandFeathers.Count;
          }
          
          
          public bool IsInRange(Vector3 position)
          {
-             if (hand == HandType.LEFT)
-             {
-                 return (position.y > seaPlaneY) &&
-                        (position.y < (slotList[GetFeathersCount() - 1].transform.position.y + extraHeightAboveTopFeather)) &&
-                        (position.x > handsCenterMark.GetSiblingIndex());
-             }
-             else
-             {
-                 return (position.y > seaPlaneY) &&
-                        (position.y < (slotList[GetFeathersCount() - 1].transform.position.y + extraHeightAboveTopFeather)) &&
-                        (position.x < handsCenterMark.GetSiblingIndex());
-             }
+             if (position.y < seaPlaneY) return false;
+
+             //todo make dynamic change
+             if (position.y > (slotList[GetFeathersCount()].transform.position.y + extraHeightAboveTopFeather))
+                 return false;
+             
+             return hand == HandType.LEFT
+                 ? (position.x > handsCenterMark.GetSiblingIndex())
+                 : (position.x < handsCenterMark.GetSiblingIndex());
          }
          
-         public void CatchFeather(GameObject feather)
+         public void CatchFeather(BargainItemBaseCtrl feather)
          {
-             //todo: feather swing down animation
-             feather.transform.parent = slotList[GetFeathersCount()];
-             featherList[GetFeathersCount()] = feather;
-             feather.transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic).OnComplete(() =>
+             if (!onHandFeathers.Contains(feather))
              {
-                _balance.UpdateBalance();
-             });
+                 feather.transform.parent = slotList[GetFeathersCount()];
+                 onHandFeathers.Add(feather);
+                 feather.transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic).OnComplete(() =>
+                 {
+                     _balance.UpdateBalance();
+                 });
+             }
+             //todo: feather swing down animation
+           
          }
          
          
          void UpdateFeathersInSlots()
          {
-             for (int i = 0; i < featherList.Capacity; i++)
+             for (int i = 0; i < onHandFeathers.Count; i++)
              {
-                 if (featherList[i] == null && featherList[i+1] != null)
-                 {
-                     featherList[i] = featherList[i + 1];
-                     featherList[i + 1] = null;
-                 }
-             }
-        
-             for (int i = 0; i < featherList.Capacity; i++)
-             {
-                 if (featherList[i] != null)
-                 {
-                     featherList[i].transform.parent = slotList[i];
-                     featherList[i].transform.DOLocalMove(Vector3.zero, 0.3f).SetEase(Ease.InCubic);
-                 }
+                     onHandFeathers[i].transform.parent = slotList[i];
+                     onHandFeathers[i].transform.DOLocalMove(Vector3.zero, 0.3f).SetEase(Ease.InCubic);
              }
          }
          
          
-         public void RemoveFeather(GameObject feather)
+         public void RemoveFeather(BargainItemBaseCtrl feather)
          {
-             for (int i = 0; i < featherList.Capacity; i++)
+             if (onHandFeathers.Contains(feather))
              {
-                 if (featherList[i] == feather)
-                 {
-                     featherList[i] = null;
-                 }
+                 onHandFeathers.Remove(feather);
              }
              UpdateFeathersInSlots();
             _balance.UpdateBalance();
