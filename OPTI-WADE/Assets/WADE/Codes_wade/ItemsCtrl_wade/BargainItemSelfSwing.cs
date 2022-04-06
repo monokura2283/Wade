@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -45,9 +46,16 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public void StartSwing(float tweenTime)
         {
             isSwing = true;
+            swingPivot.transform.DOKill();
             swingTimeCount = 0;
             randomPhase = randomPhaseArray[Random.Range(0, randomPhaseArray.Length)] * Mathf.PI;
             swingMaxTime = tweenTime;
+        }
+
+        public void StopSwing(float tweenDuration)
+        {
+            swingPivot.transform.DOLocalRotate(Vector3.zero, tweenDuration);
+            isSwing = false;
         }
     }
 }
