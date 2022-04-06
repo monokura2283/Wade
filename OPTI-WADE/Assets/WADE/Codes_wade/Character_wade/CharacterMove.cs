@@ -313,18 +313,22 @@ namespace WADE.Codes.Character
 
         #region Tween Animation
         public void MoveForwardFailed(){
+            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             attachedJointGroup.DoJointPinAnimationMoveForwardFailed();
         }
         
         public void MoveBackwardFailed(){
+            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             attachedJointGroup.DoJointPinAnimationMoveBackwardFailed();
         }
         
         public void MoveForwardTrapped(){
+            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             attachedJointGroup.DoJointPinAnimationMoveForwardTrapped();
         }
         
         public void MoveBackwardTrapped(){
+            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             attachedJointGroup.DoJointPinAnimationMoveBackwardTrapped();
         }
         

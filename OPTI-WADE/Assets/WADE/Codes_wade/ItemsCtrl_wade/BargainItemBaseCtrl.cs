@@ -31,7 +31,7 @@ namespace WADE.Codes.ItemsCtrl
         
         #region parameters
         [Header("Mass Value")] public int massValue = 7;
-        [Header("入水高度")] private float inWaterHeight = 0f;
+         private float inWaterHeight = -.5f;
         [SerializeField] private float swimInXSpeed = 1f;
         [SerializeField] private float swimYFactor = .2f;
         [SerializeField] private float swimTimer = 0f;
@@ -155,7 +155,7 @@ namespace WADE.Codes.ItemsCtrl
                         _hand = null;
                         _collider.isTrigger = true;
                         _rigidbody.velocity = Vector3.zero;
-                         DOTween.Kill(transform,true);
+                         DOTween.Kill(transform);
                         break;
                     case MovementControl.TWEEN:
                         _rigidbody.velocity = Vector3.zero;
