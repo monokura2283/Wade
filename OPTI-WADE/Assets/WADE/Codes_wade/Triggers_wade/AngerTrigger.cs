@@ -2,6 +2,7 @@
 using System;
 using UnityEngine;
 using WADE.Codes.Character;
+using WADE.Codes_wade.Character_wade;
 
 namespace WADE.Codes.Triggers
 {

@@ -1,5 +1,6 @@
 using UnityEngine;
 using WADE.Codes.SoundSystem;
+using WADE.Codes_wade.SoundSystem_wade;
 
 namespace WADE.Codes.Triggers
 {

@@ -1,12 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
 using WADE.Codes.Core;
+using WADE.Codes.SoundSystem;
 
-namespace WADE.Codes.SoundSystem
+namespace WADE.Codes_wade.SoundSystem_wade
 {
     public class SoundManager : MonoBehaviourSingleton<SoundManager>
     {

@@ -1,7 +1,7 @@
-using System;
 using UnityEngine;
+using WADE.Codes;
 
-namespace WADE.Codes.InputMrg
+namespace WADE.Codes_wade.InputMrg_wade
 {
     public class InputVFX : MonoBehaviour
     {

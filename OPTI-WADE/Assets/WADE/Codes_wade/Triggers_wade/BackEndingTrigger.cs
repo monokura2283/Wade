@@ -4,6 +4,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 using WADE.Codes.Character;
+using WADE.Codes_wade.Character_wade;
 
 public class BackEndingTrigger : MonoBehaviour
 {

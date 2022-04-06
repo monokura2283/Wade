@@ -2,7 +2,7 @@
 using System.IO;
 using UnityEngine.SceneManagement;
 
-namespace WADE.Codes.Helpers
+namespace WADE.Codes_wade.Helpers_wade
 {
     public static class SceneHelpers
     {

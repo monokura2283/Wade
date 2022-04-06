@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
 using WADE.Codes.Core;
 
-namespace WADE.Codes.Helpers
+namespace WADE.Codes_wade.Helpers_wade
 {
     public class DragRigidbodyHelper : MonoBehaviourSingleton<DragRigidbodyHelper>
     {

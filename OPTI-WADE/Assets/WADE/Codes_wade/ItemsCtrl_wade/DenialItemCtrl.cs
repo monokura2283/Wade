@@ -1,11 +1,8 @@
-using System;
 using UnityEngine;
-using UnityEngine.Serialization;
-using WADE.Codes.Helpers;
 using WADE.Codes_wade.Floater_wade;
-using WADE.Codes_wade.ItemsCtrl_wade;
+using WADE.Codes_wade.Helpers_wade;
 
-namespace WADE.Codes.ItemsCtrl
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
     public class DenialItemCtrl : MonoBehaviour
     {

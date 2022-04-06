@@ -4,6 +4,7 @@ using DG.Tweening;
 using UnityEngine;
 using WADE.Codes;
 using WADE.Codes.Character;
+using WADE.Codes_wade.Character_wade;
 
 public class EndingTrigger : MonoBehaviour
 {

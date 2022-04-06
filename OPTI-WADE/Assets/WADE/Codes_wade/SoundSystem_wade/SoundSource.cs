@@ -1,6 +1,7 @@
 ﻿using System;
 using UnityEngine;
 using UnityEngine.Audio;
+using WADE.Codes_wade.SoundSystem_wade;
 
 namespace WADE.Codes.SoundSystem
 {
@@ -82,7 +83,10 @@ namespace WADE.Codes.SoundSystem
             {
                 if(value == null)
                 {
-                    sourceTransform = SoundManager.Instance.gameObject.transform;
+                    if (SoundManager.Instance != null)
+                    {
+                        sourceTransform = SoundManager.Instance.gameObject.transform;
+                    }
                 }
                 else
                 {

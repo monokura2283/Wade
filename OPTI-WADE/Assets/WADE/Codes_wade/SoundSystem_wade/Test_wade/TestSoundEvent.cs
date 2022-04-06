@@ -4,6 +4,7 @@ using DG.Tweening;
 using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
 using WADE.Codes.SoundSystem;
+using WADE.Codes_wade.SoundSystem_wade;
 
 public class TestSoundEvent : MonoBehaviour
 {

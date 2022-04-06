@@ -1,9 +1,10 @@
 using UnityEngine;
 using WADE.Codes;
-using WADE.Codes.Helpers;
 using WADE.Codes.ItemsCtrl;
 using WADE.Codes.SoundSystem;
 using WADE.Codes_wade.Floater_wade;
+using WADE.Codes_wade.Helpers_wade;
+using WADE.Codes_wade.SoundSystem_wade;
 
 namespace WADE.Codes_wade.ItemsCtrl_wade
 {

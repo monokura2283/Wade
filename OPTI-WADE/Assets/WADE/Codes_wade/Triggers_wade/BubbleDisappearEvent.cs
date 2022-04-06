@@ -5,8 +5,10 @@ using UnityEngine;
 using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
 using WADE.Codes.Triggers.WallTriggers;
+using WADE.Codes_wade.Character_wade;
 using WADE.Codes_wade.ItemsCtrl_wade;
 using WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade;
+using WADE.Codes_wade.Triggers_wade.WallTriggers_wade;
 
 namespace WADE.Codes.Triggers
 {

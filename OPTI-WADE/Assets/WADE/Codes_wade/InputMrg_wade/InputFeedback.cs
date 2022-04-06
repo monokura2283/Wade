@@ -1,4 +1,5 @@
 using UnityEngine;
+using WADE.Codes_wade.InputMrg_wade;
 
 namespace WADE.Codes.InputMrg
 {

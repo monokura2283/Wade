@@ -6,6 +6,7 @@ using WADE.Codes.Character;
 using WADE.Codes.Core;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.Gameplay;
+using WADE.Codes_wade.Character_wade;
 
 namespace WADE.Codes
 {

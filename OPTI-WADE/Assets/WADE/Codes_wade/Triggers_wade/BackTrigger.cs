@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes.Character;
+using WADE.Codes_wade.Character_wade;
 
 public class BackTrigger : MonoBehaviour
 {

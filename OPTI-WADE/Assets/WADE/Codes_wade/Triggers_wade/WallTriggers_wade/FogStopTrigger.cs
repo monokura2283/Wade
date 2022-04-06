@@ -1,15 +1,16 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using DG.Tweening;
 using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
+using WADE.Codes;
 using WADE.Codes.Character;
 using WADE.Codes.Gameplay;
 using WADE.Codes.InputMrg;
 using WADE.Codes.SoundSystem;
+using WADE.Codes_wade.Character_wade;
+using WADE.Codes_wade.SoundSystem_wade;
 
-namespace WADE.Codes.Triggers.WallTriggers
+namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
 {
     [RequireComponent(typeof(Collider))]
     public class FogStopTrigger : MonoBehaviour
@@ -33,12 +34,6 @@ namespace WADE.Codes.Triggers.WallTriggers
             _gameMain = WADEGameMain.Instance;
             // bind events
             InitializeEvent();
-        }
-
-
-        private void Update()
-        {
-           
         }
 
         private void OnTriggerEnter(Collider other)

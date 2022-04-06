@@ -1,16 +1,13 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using UnityEngine;
-using WADE.Codes.Helpers;
-using WADE.Codes_wade.ItemsCtrl_wade;
+using WADE.Codes_wade.Helpers_wade;
 using WADE.Codes_wade.Util_wade.Extents_wade;
 using Random = UnityEngine.Random;
 
-namespace WADE.Codes.ItemsCtrl
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
-    
     /// <summary>
     ///  fish item controller
     /// </summary>
@@ -59,7 +56,6 @@ namespace WADE.Codes.ItemsCtrl
         private BargainHand _hand;
         private BargainBalance _balance;
       
-        private List<int> tweenIds = new List<int>();
 
 
         #region Mono
@@ -161,12 +157,6 @@ namespace WADE.Codes.ItemsCtrl
                         _rigidbody.velocity = Vector3.zero;
                         break;
                 }
-
-                if (movementControl == MovementControl.TWEEN)
-                {
-                  
-                }
-                
                 movementControl = type;
             }
         }
@@ -241,7 +231,6 @@ namespace WADE.Codes.ItemsCtrl
                     transform.DOLocalMove(Vector3.zero, tweenTime).SetEase(Ease.InOutCubic).OnComplete(() =>
                     {
                         _balance.UpdateBalance();
-                        tweenIds.Clear();
                     }).OnStart(() => { ChangeMovementControl(MovementControl.TWEEN); });  
                 }
               

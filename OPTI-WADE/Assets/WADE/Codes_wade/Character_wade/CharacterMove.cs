@@ -1,15 +1,13 @@
-using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
+using WADE.Codes;
 using WADE.Codes.CameraMrg;
-using WADE.Codes.Helpers;
+using WADE.Codes.Character;
 using WADE.Codes.InputMrg;
-using WADE.Codes.SoundSystem;
-using WADE.Codes.Triggers.WallTriggers;
+using WADE.Codes_wade.Helpers_wade;
 
-namespace WADE.Codes.Character
+namespace WADE.Codes_wade.Character_wade
 {
     public class CharacterMove : MonoBehaviour
     {
@@ -282,7 +280,6 @@ namespace WADE.Codes.Character
                         _wadeCharacterController.CanManualMove = true;
                         walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                         UpdateWalingStatus(false, 0);
-                        Debug.Log("pop - 1");
                         RoatationCallBack?.Invoke(_wadeCharacterController);
                     }).OnStart(() =>
                     {
@@ -351,10 +348,6 @@ namespace WADE.Codes.Character
         #endregion
         
     }
-    
-    
-    
-    
     
     
     public enum WalkingAnimationStatus

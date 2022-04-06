@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using UnityEngine;
+using WADE.Codes.SoundSystem;
 
-namespace WADE.Codes.SoundSystem
+namespace WADE.Codes_wade.SoundSystem_wade
 {
     public class SoundBank
     {
