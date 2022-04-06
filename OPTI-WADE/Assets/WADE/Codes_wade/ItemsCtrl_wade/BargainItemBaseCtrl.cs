@@ -235,8 +235,10 @@ namespace WADE.Codes.ItemsCtrl
                 if (_hand != null)
                 {               
                     itemRunningState = ItemGameState.C_OnHand;
-                    _hand.CatchFeather(this);
-                    transform.DOLocalMove(Vector3.zero, 1f).SetEase(Ease.InCubic).OnComplete(() =>
+                    var dist = _hand.CatchFeather(this);
+                    var tweenTime = dist * 6f;
+                    transform.GetComponent<BargainItemSelfSwing>().StartSwing(tweenTime);
+                    transform.DOLocalMove(Vector3.zero, tweenTime).SetEase(Ease.InOutCubic).OnComplete(() =>
                     {
                         _balance.UpdateBalance();
                         tweenIds.Clear();

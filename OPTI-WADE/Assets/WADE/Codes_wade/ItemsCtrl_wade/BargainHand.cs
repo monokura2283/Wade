@@ -143,13 +143,15 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                  : (position.x < handsCenterMark.transform.position.x);
          }
          
-         public void CatchFeather(BargainItemBaseCtrl feather)
+         public float CatchFeather(BargainItemBaseCtrl feather)//return the distance between the feather and the slot
          {
              if (!onHandFeathers.Contains(feather))
              {
                  feather.transform.parent = slotList[GetFeathersCount()];
                  onHandFeathers.Add(feather);
+                 return feather.transform.localPosition.magnitude;
              }
+             return -1;
          }
          
          
