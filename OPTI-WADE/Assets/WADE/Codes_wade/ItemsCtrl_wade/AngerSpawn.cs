@@ -21,8 +21,12 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         public void RemoveItem(AngerItemBaseCtrl item)
         {
-            _obstacles.Remove(item);
-            showCount--;
+            if (_obstacles.Contains(item))
+            {
+                _obstacles.Remove(item);
+                showCount--;
+            }
+         
             if (IsAllCleared())
             {
                 MessageManager.SendMessage(FogEventName);

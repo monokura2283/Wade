@@ -106,6 +106,9 @@ namespace WADE.Codes.ItemsCtrl
                 GetComponent<Floater>().enabled = false;
                 //lose dragging
                 LoseDragging();
+               // REMOVE EVENT
+               var spawn = DenialSpawn.Instance;
+                spawn.RemoveItem(this);
                 //set min speedY when losing dragging
                 if (_rigidbody.velocity.y > -0.1f)
                 {
