@@ -1,12 +1,10 @@
-using System;
 using System.Collections.Generic;
 using Forrest.Codes.Util.MessageManager;
 using UnityEngine;
-using UnityEngine.Serialization;
 using WADE.Codes.Core;
-using WADE.Codes_wade.ItemsCtrl_wade;
+using WADE.Codes.ItemsCtrl;
 
-namespace WADE.Codes.ItemsCtrl
+namespace WADE.Codes_wade.ItemsCtrl_wade
 {
     public class DenialSpawn : MonoBehaviourSingleton<DenialSpawn>,IFogRemover
     {
