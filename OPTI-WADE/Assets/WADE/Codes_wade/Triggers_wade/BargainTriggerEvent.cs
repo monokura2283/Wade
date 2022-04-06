@@ -52,5 +52,7 @@ namespace WADE.Codes.Triggers
           )  + boxCollider.center;
           return boxCollider.transform.TransformPoint( point );
       }
+      
+      
     }
 }

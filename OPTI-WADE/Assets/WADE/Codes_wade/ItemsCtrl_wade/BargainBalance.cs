@@ -1,5 +1,7 @@
 using UnityEngine;
+using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
+using WADE.Codes.Triggers;
 
 namespace WADE.Codes_wade.ItemsCtrl_wade
 {
@@ -12,6 +14,9 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         [SerializeField] private SoundEventAsset switchHandSoundEvent;
 
+        [SerializeField] private BargainThrowStairsEvent bargainThrowStairsEvent;
+        [SerializeField] private BargainTriggerEvent bargainTriggerEvent;
+        
         private float maxHeight;
         private float minHeight;
 
@@ -20,6 +25,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private float timer = 0;
 
         private bool isNeedUpdateBalance = false;
+        public bool isActive = true;
 
         enum BalanceStatus
         {
@@ -52,7 +58,11 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         public void UpdateBalance()
         {
-         
+            if (!isActive)
+            {
+                return;
+            }
+
             var lWeight = leftHand.GetHandWeight();
             var rWeight = rightHand.GetHandWeight();
             //var absOffset = Mathf.Abs(lWeight - rWeight);
@@ -82,6 +92,22 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             rightMass = rWeight;
 
             isNeedUpdateBalance = false;
+
+
+            if (isActive &&
+                balanceStatus == BalanceStatus.Balanced &&
+                leftHand.transform.localPosition.y.Equals(rightHand.transform.localPosition.y))
+            {
+                isActive = false;
+                WADECharacterController.Instance.Mover.EnableMovement();
+                WADECharacterController.Instance.transform.parent = null;
+                //disable trigger
+                bargainThrowStairsEvent.gameObject.SetActive(false);
+                bargainTriggerEvent.gameObject.SetActive(false);
+                //todo: disable interaction with all feathers & change mat
+                //sfx
+            }
+            
         }
 
 

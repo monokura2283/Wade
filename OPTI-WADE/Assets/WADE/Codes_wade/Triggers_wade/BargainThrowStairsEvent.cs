@@ -90,11 +90,11 @@ namespace WADE.Codes.Triggers
               
               WADECharacterController.Instance.Mover.MoveToInX(destination.transform.position);
               
+              
           });//only used to delay the animator
           handsGroup.transform.DOMoveY(-0.2f, 3f).SetEase(Ease.OutBack).SetDelay(5.5f).OnComplete(() =>
           {
-              //bargainStageCamera.gameObject.SetActive(false);
-              
+              bargainStageCamera.gameObject.SetActive(false);
               WADECharacterController.Instance.transform.parent = hand0.transform;
           });
           
@@ -108,6 +108,7 @@ namespace WADE.Codes.Triggers
           AddSwipeEvents();
 
       }
+      
 
       
       

@@ -150678,6 +150678,9 @@ MonoBehaviour:
   leftHand: {fileID: 118684500}
   rightHand: {fileID: 1109506479}
   switchHandSoundEvent: {fileID: 0}
+  bargainThrowStairsEvent: {fileID: 1118931101}
+  bargainTriggerEvent: {fileID: 1181223640}
+  isActive: 1
 --- !u!1 &976925452
 GameObject:
   m_ObjectHideFlags: 0
