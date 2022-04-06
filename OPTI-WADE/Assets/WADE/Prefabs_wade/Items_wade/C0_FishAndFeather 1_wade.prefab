@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8199635641545075157}
   - component: {fileID: 2369133185507832551}
   - component: {fileID: 6761275162979130686}
+  - component: {fileID: 1369119304541055303}
   m_Layer: 0
   m_Name: C0_FishAndFeather 1_wade
   m_TagString: Untagged
@@ -101,6 +102,18 @@ MonoBehaviour:
   swingPivot: {fileID: 9061406490948267397}
   swingStrenth: 0
   swingMaxTime: 3
+--- !u!114 &1369119304541055303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2423591525807991164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca650d7e1b9e9fe48bba1327a3537b3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &9061406490948267397
 GameObject:
   m_ObjectHideFlags: 0

@@ -28,7 +28,8 @@ namespace WADE.Codes.Triggers
       public ParticleSystem waterSplashHandInParticles;
       public ParticleSystem waterSplashHandLeftParticles;
       public ParticleSystem waterSplashHandRightParticles;
-
+      public GameObject handWavesLeft;
+      public GameObject handWavesRight;
 
       public GameObject destination;
       
@@ -90,6 +91,8 @@ namespace WADE.Codes.Triggers
               
               WADECharacterController.Instance.Mover.MoveToInX(destination.transform.position);
               
+              handWavesLeft.SetActive(true);
+              handWavesRight.SetActive(true);
               
           });//only used to delay the animator
           handsGroup.transform.DOMoveY(-0.2f, 3f).SetEase(Ease.OutBack).SetDelay(5.5f).OnComplete(() =>

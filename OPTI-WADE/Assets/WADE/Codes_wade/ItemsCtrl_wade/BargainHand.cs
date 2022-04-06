@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Serialization;
+using WADE.Codes.Character;
 using WADE.Codes.ItemsCtrl;
 
 namespace WADE.Codes_wade.ItemsCtrl_wade
@@ -30,6 +31,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         
         private float seaPlaneY = -0.2f;
         private float extraHeightAboveTopFeather = 0.1f;
+
+        public BargainBalance bargainBalance;
 
         private void Start()
         {
@@ -80,12 +83,26 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              _balance = balance;
          }
 
-         public void UpdateLocalPosition(float positionY)
+         public void UpdateLocalPosition(float positionY, bool detachCharacter = false)
          {
              var parent = transform.parent;
              var pos = parent.localPosition;
              pos.y = positionY;
-             parent.DOLocalMoveY(positionY, 3f).SetEase(Ease.InOutCubic);
+             parent.DOKill();
+             parent.DOLocalMoveY(positionY, 3f).SetEase(Ease.InOutCubic).OnComplete(() =>
+             {
+                 if (detachCharacter)
+                 {
+                     WADECharacterController.Instance.Mover.EnableMovement();
+                     WADECharacterController.Instance.transform.parent = null;
+                     //disable trigger and balance
+                     bargainBalance.bargainThrowStairsEvent.gameObject.SetActive(false);
+                     bargainBalance.bargainTriggerEvent.gameObject.SetActive(false);
+                     bargainBalance.isActive = false;
+                     //todo: disable interaction with all feathers & change mat
+                     //sfx
+                 }
+             });
 
          }
         

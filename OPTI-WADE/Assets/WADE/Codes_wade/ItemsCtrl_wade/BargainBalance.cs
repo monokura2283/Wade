@@ -2,6 +2,7 @@ using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using WADE.Codes.Triggers;
+using WADE.Codes_wade.SoundSystem_wade;
 
 namespace WADE.Codes_wade.ItemsCtrl_wade
 {
@@ -14,8 +15,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         [SerializeField] private SoundEventAsset switchHandSoundEvent;
 
-        [SerializeField] private BargainThrowStairsEvent bargainThrowStairsEvent;
-        [SerializeField] private BargainTriggerEvent bargainTriggerEvent;
+        public BargainThrowStairsEvent bargainThrowStairsEvent;
+        public BargainTriggerEvent bargainTriggerEvent;
         
         private float maxHeight;
         private float minHeight;
@@ -24,7 +25,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private int rightMass;
         private float timer = 0;
 
-        private bool isNeedUpdateBalance = false;
+        //private bool isNeedUpdateBalance = false;
         public bool isActive = true;
 
         enum BalanceStatus
@@ -42,7 +43,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             maxHeight = rightHand.transform.parent.localPosition.y;
             leftHand.SetBalance(this);
             rightHand.SetBalance(this);
-            UpdateBalance();
+            UpdateBalance(true);
         }
 
         private void FixedUpdate()
@@ -56,7 +57,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             }
         }
 
-        public void UpdateBalance()
+        public void UpdateBalance(bool isInitialization = false)
         {
             if (!isActive)
             {
@@ -74,39 +75,41 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 leftHand.UpdateLocalPosition(minHeight);
                 rightHand.UpdateLocalPosition(maxHeight);
                 balanceStatus = BalanceStatus.LeftDown;
+                //sfx
+                if (!isInitialization)
+                {
+                    SoundManager.PlayAudio(switchHandSoundEvent);
+                }
+                
             }
             else if (lWeight < rWeight&& balanceStatus!=BalanceStatus.RightDown)
             {
                 leftHand.UpdateLocalPosition(maxHeight);
                 rightHand.UpdateLocalPosition(minHeight);
                 balanceStatus = BalanceStatus.RightDown;
+                //sfx
+                if (!isInitialization)
+                {
+                    SoundManager.PlayAudio(switchHandSoundEvent);
+                }
             }
             else if(lWeight == rWeight && balanceStatus!=BalanceStatus.Balanced)
             {
-                leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
+                leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f,true);//detach character
                 rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
                 balanceStatus = BalanceStatus.Balanced;
+                //sfx
+                if (!isInitialization)
+                {
+                    SoundManager.PlayAudio(switchHandSoundEvent);
+                }
             }
 
             leftMass = lWeight;
             rightMass = rWeight;
 
-            isNeedUpdateBalance = false;
+            //isNeedUpdateBalance = false;
 
-
-            if (isActive &&
-                balanceStatus == BalanceStatus.Balanced &&
-                leftHand.transform.localPosition.y.Equals(rightHand.transform.localPosition.y))
-            {
-                isActive = false;
-                WADECharacterController.Instance.Mover.EnableMovement();
-                WADECharacterController.Instance.transform.parent = null;
-                //disable trigger
-                bargainThrowStairsEvent.gameObject.SetActive(false);
-                bargainTriggerEvent.gameObject.SetActive(false);
-                //todo: disable interaction with all feathers & change mat
-                //sfx
-            }
             
         }
 
@@ -124,5 +127,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             }
             return rightHand.IsInRange(pos) ? rightHand : null;
         }
+        
+        
+        
+        //effect
+        
     }
 }
