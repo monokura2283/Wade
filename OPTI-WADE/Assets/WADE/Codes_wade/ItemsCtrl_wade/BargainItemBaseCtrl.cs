@@ -144,7 +144,11 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         public void SetDragging()
         {
-            if (_balance.IsBalanced()) return;
+            if (_balance.IsBalanced())
+            {
+                transform.DOShakeRotation(0.2f, 9f, 10);
+                return;
+            }
             transform.DOKill();
             
             _hand?.RemoveFeather(this);
