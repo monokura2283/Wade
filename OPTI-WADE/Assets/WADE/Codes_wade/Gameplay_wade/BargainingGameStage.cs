@@ -22,12 +22,9 @@ namespace WADE.Codes_wade.Gameplay_wade
         private bool isLoaded = false;
         #endregion
         // dragging
-  
-        
-        
         public BargainingGameStage()
         {
-            _stageName = "BargainingGameStage";
+            _stageType = GameStageType.C;
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
             _player = _gameMain.WadeCharacterController;

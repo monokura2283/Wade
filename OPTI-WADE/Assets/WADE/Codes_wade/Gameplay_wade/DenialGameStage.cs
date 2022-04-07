@@ -32,10 +32,9 @@ namespace WADE.Codes.Gameplay
 
         public DenialGameStage()
         {
-            _sceneName = "WadeNormal";
-            _stageName = "DenialGameStage";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
+            _stageType = GameStageType.A;
         }
 
         public override void InitializeStage()

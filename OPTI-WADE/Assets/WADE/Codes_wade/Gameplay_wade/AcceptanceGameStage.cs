@@ -31,10 +31,10 @@ namespace WADE.Codes.Gameplay
         private bool isLoaded;
         public AcceptanceGameStage()
         {
-            _stageName = "Acceptance";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
             _player = _gameMain.WadeCharacterController;
+            _stageType = GameStageType.E;            
             InitializeStage();
         }
 

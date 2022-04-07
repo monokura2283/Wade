@@ -21,10 +21,10 @@ namespace WADE.Codes.Gameplay
 
         public AngerGameStage()
         {
-            _stageName = "AngerStage";
             _sceneMrg = SceneMrg.Instance;
             _gameMain = WADEGameMain.Instance;
             _player = _gameMain.WadeCharacterController;
+            _stageType = GameStageType.B;
             InitializeStage();
         }
 

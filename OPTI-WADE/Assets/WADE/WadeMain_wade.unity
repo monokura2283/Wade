@@ -63033,9 +63033,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 387317882}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98f3d1ec4d25944429a3a112061174b0, type: 3}
+  m_Script: {fileID: 11500000, guid: ea1f6dbf15124b818cdbd05891455881, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ToEnterType: 4
 --- !u!65 &387317885
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -68321,9 +68322,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 419618431}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98f3d1ec4d25944429a3a112061174b0, type: 3}
+  m_Script: {fileID: 11500000, guid: ea1f6dbf15124b818cdbd05891455881, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ToEnterType: 3
 --- !u!65 &419618434
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -78971,9 +78973,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 478118926}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98f3d1ec4d25944429a3a112061174b0, type: 3}
+  m_Script: {fileID: 11500000, guid: ea1f6dbf15124b818cdbd05891455881, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ToEnterType: 5
 --- !u!65 &478118929
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -79348,8 +79351,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 505817115}
-  - component: {fileID: 505817117}
   - component: {fileID: 505817116}
+  - component: {fileID: 505817117}
   m_Layer: 2
   m_Name: DenialTrigger
   m_TagString: Untagged
@@ -79393,9 +79396,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 505817114}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 003ca55f9e2e67a49bc7a8a7cfdf5278, type: 3}
+  m_Script: {fileID: 11500000, guid: ea1f6dbf15124b818cdbd05891455881, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ToEnterType: 1
 --- !u!1 &507414000
 GameObject:
   m_ObjectHideFlags: 0
@@ -225600,7 +225604,7 @@ BoxCollider:
   m_GameObject: {fileID: 1685681017}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 1, y: 2.85, z: 3.4831238}
   m_Center: {x: 0, y: 0, z: 1.6097627}
@@ -225613,9 +225617,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1685681017}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98f3d1ec4d25944429a3a112061174b0, type: 3}
+  m_Script: {fileID: 11500000, guid: ea1f6dbf15124b818cdbd05891455881, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ToEnterType: 2
 --- !u!1 &1699082214
 GameObject:
   m_ObjectHideFlags: 0
