@@ -99,6 +99,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             // in water swim
             if (itemHeight == ItemHeight.InWater && movementControl == MovementControl.NONE )
             {
+              
                 _rigidbody.SetVelX(swimInXSpeed);
                 var newPosY = spawnPosition.y + swimYFactor * Mathf.Sin(swimTimer);
                 newPosY = Mathf.Clamp(newPosY, -1f, -0.3f);
@@ -130,6 +131,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             transform.name = $"fish_{massValue}";
             _collider.isTrigger = true;
             _balance = balance;
+            DOTween.To(x => swimInXSpeed = x, 0, 1, 0.5f).SetEase(Ease.Linear);
             gameObject.SetActive(true);
         }
 
@@ -180,6 +182,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             {
                 spawnPosition.y = transform.position.y;
                 swimTimer = Mathf.PI;
+                DOTween.To(x => swimInXSpeed = x, 0, 1, 0.5f).SetEase(Ease.Linear);
             }
         }
 
