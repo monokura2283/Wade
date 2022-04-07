@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
@@ -33,10 +34,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         
         private float seaPlaneY = -0.2f;
         private float extraHeightAboveTopFeather = 0.1f;
-
-        public BargainBalance bargainBalance;
-        
-        [SerializeField]private SoundEventAsset clearSoundEvent;
 
         private void Start()
         {
@@ -87,27 +84,13 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              _balance = balance;
          }
 
-         public void UpdateLocalPosition(float positionY)
+         public void UpdateLocalPosition(float positionY, Action onComplete = null)
          {
              var parent = transform.parent;
              var pos = parent.localPosition;
              pos.y = positionY;
              parent.DOKill();
-             parent.DOLocalMoveY(positionY, 3f).SetEase(Ease.InOutCubic).OnComplete(() =>
-             {
-                 // if (detachCharacter)
-                 // {
-                 //     WADECharacterController.Instance.Mover.EnableMovement();
-                 //     WADECharacterController.Instance.transform.parent = null;
-                 //     //disable trigger and balance
-                 //     bargainBalance.bargainThrowStairsEvent.gameObject.SetActive(false);
-                 //     bargainBalance.bargainTriggerEvent.gameObject.SetActive(false);
-                 //   //  bargainBalance.isActive = false;
-                 //     //todo: disable interaction with all feathers & change mat
-                 //     //sfx
-                 //     SoundManager.PlayAudio(clearSoundEvent);
-                 // }
-             });
+             parent.DOLocalMoveY(positionY, 3f).SetEase(Ease.InOutCubic).OnComplete(()=>onComplete?.Invoke());
 
          }
         

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using WADE.Codes.Triggers;
@@ -15,18 +16,17 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private BargainHand rightHand;
 
         [SerializeField] private SoundEventAsset switchHandSoundEvent;
-
+        //todo ...
         public BargainThrowStairsEvent bargainThrowStairsEvent;
         public BargainTriggerEvent bargainTriggerEvent;
-        
+        [SerializeField]private SoundEventAsset clearSoundEvent;
+
         private float maxHeight;
         private float minHeight;
 
         private int leftMass;
         private int rightMass;
         private float timer = 0;
-
-        
 
         enum BalanceStatus
         {
@@ -35,8 +35,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             Balanced
         }
 
-        private BalanceStatus balanceStatus = BalanceStatus.RightDown;
+        [SerializeField] private BalanceStatus balanceStatus = BalanceStatus.RightDown;
         
+        [SerializeField] private UnityEvent OnBalancedEvent = new UnityEvent();
+
         private void Start()
         {
             balanceStatus = BalanceStatus.LeftDown;
@@ -47,6 +49,26 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             UpdateBalance();
         }
 
+        public void BindEvent()
+        {
+            OnBalancedEvent.AddListener(()=>
+            {
+                var player = WADECharacterController.Instance;
+                player.Mover.EnableMovement();
+                player.transform.SetParent(null);
+                //disable trigger and balance
+                bargainThrowStairsEvent.gameObject.SetActive(false);
+                bargainTriggerEvent.gameObject.SetActive(false);
+                //todo: disable interaction with all feathers & change mat
+                //sfx
+                SoundManager.PlayAudio(clearSoundEvent);
+            });
+        }
+
+        public void ClearEvent()
+        {
+            OnBalancedEvent.RemoveAllListeners();
+        }
         private void FixedUpdate()
         {
             if (leftHand.onHandFeathers.Count == 0 && rightHand.onHandFeathers.Count == 0)
@@ -76,8 +98,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                     rightHand.UpdateLocalPosition(minHeight);
                     break;
                 case BalanceStatus.Balanced:
-                    leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f);//detach character
-                    rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
+                    leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f, ()=> OnBalancedEvent?.Invoke());
+                    rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f, ()=> OnBalancedEvent?.Invoke());
                     break;
             }
 
@@ -85,7 +107,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             {
                 SoundManager.PlayAudio(switchHandSoundEvent);
             }
-
+          
             balanceStatus = newBalanceStatus;
             leftMass = lWeight;
             rightMass = rWeight;

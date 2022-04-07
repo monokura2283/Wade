@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes;
+using WADE.Codes.Character;
 using WADE.Codes.Core;
 using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
@@ -25,6 +26,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private List<int> massSet = new List<int>() {3, 7, 14, 17, 27};
 
         private BargainBalance _balance;
+        private WADECharacterController _player;
         private void Update()
         {
             CheckBounds();
@@ -104,6 +106,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             if (_balance == null)
             {
                 _balance = FindObjectOfType<BargainBalance>();
+                _balance.BindEvent();
             }
             
             isLoadedUp = true;

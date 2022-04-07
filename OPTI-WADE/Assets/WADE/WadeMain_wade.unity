@@ -10771,8 +10771,6 @@ MonoBehaviour:
   handsCenterMark: {fileID: 1305480886}
   handsLeftMark: {fileID: 0}
   handsRightMark: {fileID: 0}
-  bargainBalance: {fileID: 964368346}
-  clearSoundEvent: {fileID: 11400000, guid: 302120b4c6b70304db89bb1f16497431, type: 2}
 --- !u!1 &121510612
 GameObject:
   m_ObjectHideFlags: 0
@@ -156483,7 +156481,11 @@ MonoBehaviour:
   switchHandSoundEvent: {fileID: 11400000, guid: d0a4605ca0f92c54a8dc2d60c19e99de, type: 2}
   bargainThrowStairsEvent: {fileID: 1118931101}
   bargainTriggerEvent: {fileID: 1181223640}
-  isActive: 1
+  clearSoundEvent: {fileID: 11400000, guid: 302120b4c6b70304db89bb1f16497431, type: 2}
+  balanceStatus: 1
+  OnBalancedEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &976925452
 GameObject:
   m_ObjectHideFlags: 0
@@ -167100,8 +167102,6 @@ MonoBehaviour:
   handsCenterMark: {fileID: 1305480886}
   handsLeftMark: {fileID: 0}
   handsRightMark: {fileID: 0}
-  bargainBalance: {fileID: 964368346}
-  clearSoundEvent: {fileID: 11400000, guid: 302120b4c6b70304db89bb1f16497431, type: 2}
 --- !u!65 &1109506480
 BoxCollider:
   m_ObjectHideFlags: 0
