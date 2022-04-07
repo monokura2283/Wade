@@ -192,7 +192,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
          {
              if (onHandFeathers.Contains(feather))
              {
-                 feather.GetComponent<BargainItemSelfSwing>().StopSwing(0.5f);
                  onHandFeathers.Remove(feather);
              }
              UpdateFeathersInSlots();

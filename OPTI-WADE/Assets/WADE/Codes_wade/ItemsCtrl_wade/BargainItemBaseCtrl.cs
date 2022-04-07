@@ -55,7 +55,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public Dragbody dragbody;
         private BargainHand _hand;
         private BargainBalance _balance;
-      
+        private float oriZ;
+        private float addZ = -0.3f;
 
 
         #region Mono
@@ -69,6 +70,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             swimTimer = Random.Range(1, 20);
             swimYFactor = Random.Range(0.1f, 0.25f);
             movementControl = MovementControl.NONE;
+            oriZ = transform.position.z;
         }
 
         private void Update()
@@ -85,16 +87,21 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             {
                 ChangeItemHeight(ItemHeight.OutWater);
             }
+            
+            if (itemHeight == ItemHeight.OutWater && RunningState != ItemGameState.C_OnHand && movementControl == MovementControl.NONE)
+            {
+                
+            }
         }
 
 
 
         private void FixedUpdate()
         {
-            if (itemHeight == ItemHeight.OutWater && RunningState != ItemGameState.C_OnHand && movementControl == MovementControl.NONE)
+/*            if (itemHeight == ItemHeight.OutWater && RunningState != ItemGameState.C_OnHand && movementControl == MovementControl.NONE)
             {
-                _rigidbody.velocity += Physics.gravity * Time.fixedDeltaTime;    
-            }
+                _rigidbody.velocity += Physics.gravity* 0.1f * Time.fixedDeltaTime;    
+            }*/
             
             // in water swim
             if (itemHeight == ItemHeight.InWater && movementControl == MovementControl.NONE )
@@ -138,9 +145,14 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public void SetDragging()
         {
             if (_balance.IsBalanced()) return;
+            transform.DOKill();
+            
             _hand?.RemoveFeather(this);
             _rigidbody.velocity = Vector3.zero;
+            GetComponent<BargainItemSelfSwing>().StopSwing(0.5f);
+            
             ChangeMovementControl(MovementControl.SWIPE);
+            transform.DOMoveZ(oriZ + addZ, 0.2f).SetEase(Ease.InOutCubic);
         }
 
         /// <summary>
@@ -173,12 +185,16 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public void LoseDragging()
         {
             if (_balance.IsBalanced()) return;
+            //transform.DOKill();
             
             _rigidbody.velocity = Vector3.zero;
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
             ChangeMovementControl(MovementControl.NONE);
             var hand =_balance.IsInAnyHand(transform.position);
             BeenCaught(hand);
+
+            
+            //transform.DOMoveZ(oriZ, 0.2f).SetEase(Ease.InOutCubic);
             
             // keep moving forward
             if (transform.position.y < seaPlaneY )
@@ -187,6 +203,13 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 swimTimer = Mathf.PI;
                 DOTween.To(x => swimInXSpeed = x, 0, 1, 0.5f).SetEase(Ease.Linear);
             }
+            else if (itemRunningState == ItemGameState.C_NotOnHand)
+            {
+                transform.DOMoveY(transform.position.y + 2f, 3.5f).SetEase(Ease.InCubic);
+                GetComponent<BargainItemSelfSwing>().StartSwing(3.5f);
+            }
+            
+            
         }
 
      

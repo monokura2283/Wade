@@ -54,6 +54,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         public void StopSwing(float tweenDuration)
         {
+            swingPivot.transform.DOKill();
             swingPivot.transform.DOLocalRotate(Vector3.zero, tweenDuration);
             isSwing = false;
         }
