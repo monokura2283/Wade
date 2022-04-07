@@ -22,7 +22,12 @@ public class EndingTrigger : MonoBehaviour
         {
             isTriggered = true;
             endingVCam.SetActive(true);
-            spaceBg.GetComponent<MeshRenderer>().material.DOFloat(1,"_Darken", 3f);
+            var _mr = spaceBg.GetComponentsInChildren<MeshRenderer>();
+            foreach (var child in _mr)
+            {
+                child.material.DOFloat(1,"_Darken", 3f);
+            }
+            
         }
     }
 }

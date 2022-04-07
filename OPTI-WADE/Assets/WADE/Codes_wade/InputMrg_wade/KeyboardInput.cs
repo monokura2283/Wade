@@ -41,6 +41,11 @@ namespace WADE.Codes.InputMrg
                 }
                 
             }
+
+            if (Input.GetKeyDown(KeyCode.C))
+            {
+                GameObject.Find("E_ChangeColor").GetComponent<ChangeColorEvent>().ChangeColor();
+            }
         }
     }
 }

@@ -39,28 +39,33 @@ public class ChangeColorEvent : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         var character =  other.GetComponent<WADECharacterController>();
-
-
-
         if (character != null)
         {
-            //change pp
-            ColorProcessingGlobal.SetActive(false);
-            BWProcessing.SetActive(true);
-            //change mat
-            Ocean_Plane.GetComponent<MeshRenderer>().material = Ocean_Plane_AfterMaterial;
-            Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_AfterMaterial;
-            //show space bg
-            SpaceBg.SetActive(true);
-            //sfx
-            SoundManager.PlayAudio(changeToSpaceSound, transform);
-            
-            //change light
-            lightOri.SetActive(false);
-            lightAfter.SetActive(true);
-            
-            gameObject.GetComponent<Collider>().enabled = false;
+            ChangeColor();
         }
         
+    }
+
+    public void ChangeColor()
+    {
+        //change pp
+        ColorProcessingGlobal.SetActive(false);
+        BWProcessing.SetActive(true);
+        //change fog
+        RenderSettings.fogColor = new Color(17f/255f,17f/255f,17f/255f,1f);
+        RenderSettings.fogDensity = 0.1f;
+        //change mat
+        Ocean_Plane.GetComponent<MeshRenderer>().material = Ocean_Plane_AfterMaterial;
+        Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_AfterMaterial;
+        //show space bg
+        SpaceBg.SetActive(true);
+        //sfx
+        SoundManager.PlayAudio(changeToSpaceSound, transform);
+            
+        //change light
+        lightOri.SetActive(false);
+        lightAfter.SetActive(true);
+            
+        gameObject.GetComponent<Collider>().enabled = false;
     }
 }

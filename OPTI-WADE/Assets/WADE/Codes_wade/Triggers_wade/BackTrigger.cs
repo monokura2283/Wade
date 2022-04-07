@@ -10,6 +10,9 @@ public class BackTrigger : MonoBehaviour
     private bool isTriggered = false;
 
     public Animator HandsAndStairAnimation;
+    public GameObject handGroup;
+    public GameObject handWavesLeft;
+    public GameObject handWavesRight;
 
     public GameObject upperTrigger2;
 
@@ -39,6 +42,10 @@ public class BackTrigger : MonoBehaviour
             HandsAndStairAnimation.Play("IDLE",0,0);
             upperTrigger2.SetActive(true);
             lowerTrigger2.SetActive(true);
+            
+            handGroup.SetActive(false);
+            handWavesRight.SetActive(false);
+            handWavesLeft.SetActive(false);
 
             WADECharacterController.Instance.CanManualTurn = true;
             print("can go back now");
