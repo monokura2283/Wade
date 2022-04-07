@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Hand_wade
-  m_Shader: {fileID: 4800000, guid: 26fbdd1d69db2754eb835a1f4ee32ef5, type: 3}
+  m_Shader: {fileID: 4800000, guid: e5e7469f15596ad48b8657fc4730fca6, type: 3}
   m_ShaderKeywords: _EMISSION _ISREVERSE_ON _METALLICGLOSSMAP _NORMALMAP _SPECGLOSSMAP
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
@@ -84,6 +84,7 @@ Material:
     - _GlossMapScale: 0.84
     - _Glossiness: 1
     - _GlossyReflections: 1
+    - _GreyTransition: 0
     - _IsReverse: 1
     - _Metallic: 0
     - _Mode: 0
@@ -96,6 +97,7 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     - __dirty: 0
+    - _frequncy: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0.08680432, g: 0.09528896, b: 0.103773594, a: 1}
