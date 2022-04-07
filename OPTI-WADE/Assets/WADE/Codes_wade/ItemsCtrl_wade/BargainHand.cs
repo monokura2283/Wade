@@ -165,6 +165,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
          
          void UpdateFeathersInSlots()
          {
+             int count = 0;
              for (int i = 0; i < onHandFeathers.Count; i++)
              {
                      onHandFeathers[i].DOKill();
@@ -172,7 +173,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                      var duration = onHandFeathers[i].transform.localPosition.magnitude * 6;
                      onHandFeathers[i].transform.DOLocalMove( slotList[i].position - slotList[0].position, duration).SetEase(Ease.InOutCubic).OnComplete(() =>
                      {
-                         if (i == onHandFeathers.Count )
+                         count++;
+                         if (count == onHandFeathers.Count )
                          {
                              _balance.UpdateBalance();
                          }
