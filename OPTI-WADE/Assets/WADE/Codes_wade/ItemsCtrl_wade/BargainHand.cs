@@ -33,7 +33,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public Transform handsRightMark;
         
         private float seaPlaneY = -0.2f;
-        private float extraHeightAboveTopFeather = 0.1f;
+        private float extraHeightAboveTopFeather = 0.01f;
 
         private void Start()
         {
