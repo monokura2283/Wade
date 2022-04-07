@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using WADE.Codes.Character;
 using WADE.Codes.ItemsCtrl;
+using WADE.Codes.SoundSystem;
+using WADE.Codes_wade.SoundSystem_wade;
 
 namespace WADE.Codes_wade.ItemsCtrl_wade
 {
@@ -33,6 +35,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private float extraHeightAboveTopFeather = 0.1f;
 
         public BargainBalance bargainBalance;
+        
+        [SerializeField]private SoundEventAsset clearSoundEvent;
 
         private void Start()
         {
@@ -101,6 +105,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                      bargainBalance.isActive = false;
                      //todo: disable interaction with all feathers & change mat
                      //sfx
+                     SoundManager.PlayAudio(clearSoundEvent);
                  }
              });
 

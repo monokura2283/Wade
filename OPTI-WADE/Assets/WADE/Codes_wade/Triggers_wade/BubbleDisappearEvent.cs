@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
+using WADE.Codes.SoundSystem;
 using WADE.Codes.Triggers.WallTriggers;
 using WADE.Codes_wade.Character_wade;
 using WADE.Codes_wade.ItemsCtrl_wade;
 using WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade;
+using WADE.Codes_wade.SoundSystem_wade;
 using WADE.Codes_wade.Triggers_wade.WallTriggers_wade;
 
 namespace WADE.Codes.Triggers
@@ -20,6 +22,7 @@ namespace WADE.Codes.Triggers
         public GameObject fishingNet;
         public GameObject backFog;
         public TrapStopTrigger trapStopTrigger;
+        [SerializeField]private SoundEventAsset clearSoundEvent;
 
 
         private bool isTriggered = false;
@@ -41,6 +44,8 @@ namespace WADE.Codes.Triggers
                 WADECharacterController.Instance.GetComponent<BubbleCharacter>().enabled = false;
                 //change camera back
                 VirtualCamCtrl.Instance.ChangeToRightOffsetCamera();
+                //sfx
+                SoundManager.PlayAudio(clearSoundEvent);
             }
             
         }

@@ -10772,6 +10772,7 @@ MonoBehaviour:
   handsLeftMark: {fileID: 0}
   handsRightMark: {fileID: 0}
   bargainBalance: {fileID: 964368346}
+  clearSoundEvent: {fileID: 11400000, guid: 302120b4c6b70304db89bb1f16497431, type: 2}
 --- !u!1 &121510612
 GameObject:
   m_ObjectHideFlags: 0
@@ -151422,7 +151423,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963674067}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: -21.269, y: -0.195, z: 3.339851}
+  m_LocalPosition: {x: -21.269, y: -0.19, z: 3.339851}
   m_LocalScale: {x: 0.5176403, y: 0.5176405, z: 0.5176403}
   m_Children: []
   m_Father: {fileID: 0}
@@ -166892,6 +166893,7 @@ MonoBehaviour:
   handsLeftMark: {fileID: 0}
   handsRightMark: {fileID: 0}
   bargainBalance: {fileID: 964368346}
+  clearSoundEvent: {fileID: 11400000, guid: 302120b4c6b70304db89bb1f16497431, type: 2}
 --- !u!65 &1109506480
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -351879,7 +351881,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4600021282055751178}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: -22.269, y: -0.195, z: 3.339851}
+  m_LocalPosition: {x: -22.269, y: -0.19, z: 3.339851}
   m_LocalScale: {x: 0.5176403, y: 0.5176405, z: 0.5176403}
   m_Children: []
   m_Father: {fileID: 0}

@@ -27,6 +27,8 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
         public Predicate<BaseGameStage> IsStageClear;
 
         private string eventName = string.Empty;
+
+        private bool hasDisappearred = false;
         private void Start()
         {
             //find the swipe controller
@@ -53,6 +55,12 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
 
         private void Disappear()
         {
+            if (hasDisappearred)
+            {
+                return;
+            }
+
+            hasDisappearred = true;
             //sfx
             SoundManager.PlayAudio(fogClearSoundEvent);
             //var emission = fogParticleSystem.emission;
