@@ -41,7 +41,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         #endregion
 
         #region variables
-        private float timer = 0;
         private float outWaterCounter = 0;
         private bool onHandMark = false;
    
@@ -136,6 +135,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public void SetDragging()
         {
             _hand?.RemoveFeather(this);
+            _rigidbody.velocity = Vector3.zero;
             ChangeMovementControl(MovementControl.SWIPE);
         }
 
@@ -168,10 +168,18 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         /// </summary>
         public void LoseDragging()
         {
+            _rigidbody.velocity = Vector3.zero;
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
             ChangeMovementControl(MovementControl.NONE);
             var hand =_balance.IsInAnyHand(transform.position);
             BeenCaught(hand);
+            
+            // keep moving forward
+            if (itemHeight == ItemHeight.InWater)
+            {
+                spawnPosition.y = transform.position.y;
+                swimTimer = Mathf.PI;
+            }
         }
 
      
