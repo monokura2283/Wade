@@ -140,7 +140,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              if (position.y < seaPlaneY) return false;
 
              //todo make dynamic change
-             if (position.y > (slotList[GetFeathersCount()].transform.position.y - extraHeightAboveTopFeather))
+             
+             var currentTop = slotList[GetFeathersCount()].transform.position.y - extraHeightAboveTopFeather;
+             Debug.Log($"fish {position} ____  currentTop {currentTop}");
+             if (position.y > currentTop)
                  return false;
              
              return hand == HandType.LEFT

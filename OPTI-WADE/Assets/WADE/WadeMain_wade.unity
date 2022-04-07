@@ -63044,7 +63044,7 @@ BoxCollider:
   m_GameObject: {fileID: 387317882}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 1, y: 2.85, z: 3.4831238}
   m_Center: {x: 0, y: 0, z: 1.6097627}
@@ -68333,7 +68333,7 @@ BoxCollider:
   m_GameObject: {fileID: 419618431}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 1, y: 2.85, z: 3.4831238}
   m_Center: {x: 0, y: 0, z: 1.6097627}
@@ -78984,7 +78984,7 @@ BoxCollider:
   m_GameObject: {fileID: 478118926}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 1, y: 2.85, z: 3.4831238}
   m_Center: {x: 0, y: 0, z: 1.6097627}
