@@ -28,7 +28,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         
         #region parameters
         [Header("Mass Value")] public int massValue = 7;
-         private float inWaterHeight = -.5f;
+         private float inWaterHeight = -.3f;
         [SerializeField] private float swimInXSpeed = 1f;
         [SerializeField] private float swimYFactor = .2f;
         [SerializeField] private float swimTimer = 0f;
@@ -67,7 +67,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             _collider = GetComponent<CapsuleCollider>();
             dragbody = new Dragbody(_rigidbody);
             swimTimer = Random.Range(1, 20);
-            swimYFactor = Random.Range(0.1f, 0.3f);
+            swimYFactor = Random.Range(0.1f, 0.25f);
             movementControl = MovementControl.NONE;
         }
 
@@ -100,7 +100,9 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             if (itemHeight == ItemHeight.InWater && movementControl == MovementControl.NONE )
             {
                 _rigidbody.SetVelX(swimInXSpeed);
-                transform.SetPosY(spawnPosition.y + swimYFactor *  Mathf.Sin(swimTimer));
+                var newPosY = spawnPosition.y + swimYFactor * Mathf.Sin(swimTimer);
+                newPosY = Mathf.Clamp(newPosY, -1f, inWaterHeight);
+                transform.SetPosY(newPosY);
             }
             
             // update dragging movement
@@ -202,6 +204,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             _rigidbody.angularVelocity = Vector3.zero;
             transform.localEulerAngles = new Vector3(0, 180, 90);
             transform.position = spawnPosition;
+            swimTimer = Random.Range(1, 20);
+            swimYFactor = Random.Range(0.1f, 0.25f);
             ChangeItemHeight(ItemHeight.InWater);
             ChangeMovementControl(MovementControl.NONE);
         }

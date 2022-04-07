@@ -169,15 +169,14 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         public void LoseDragging()
         {
-             movementControl =MovementControl.NONE;
             _rigidbody.drag = idleDrag;
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
-            
             // keep moving forward
             if (itemHeight == ItemHeight.InWater)
             {
                 spawnPosition.y = transform.position.y;
             }
+            movementControl =MovementControl.NONE;
         }
 
         #region MovingBack

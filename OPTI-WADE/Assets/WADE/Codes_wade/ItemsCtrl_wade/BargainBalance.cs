@@ -5,6 +5,7 @@ using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using WADE.Codes.Triggers;
 using WADE.Codes_wade.SoundSystem_wade;
+using WADE.Codes_wade.Triggers_wade;
 
 namespace WADE.Codes_wade.ItemsCtrl_wade
 {
