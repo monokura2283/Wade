@@ -84,7 +84,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         {
             var lWeight = leftHand.GetHandWeight();
             var rWeight = rightHand.GetHandWeight();
-            var newBalanceStatus = lWeight == rWeight ? BalanceStatus.RightDown :
+            var newBalanceStatus = lWeight == rWeight ? BalanceStatus.Balanced :
                 lWeight > rWeight ? BalanceStatus.LeftDown : BalanceStatus.RightDown;
 
             switch (newBalanceStatus)

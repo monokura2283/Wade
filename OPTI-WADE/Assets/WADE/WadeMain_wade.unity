@@ -73989,7 +73989,7 @@ MonoBehaviour:
   fishingNet: {fileID: 1814902182}
   backFog: {fileID: 1736539822}
   trapStopTrigger: {fileID: 393741958}
-  clearSoundEvent: {fileID: 0}
+  clearSoundEvent: {fileID: 11400000, guid: 302120b4c6b70304db89bb1f16497431, type: 2}
 --- !u!1 &469687136
 GameObject:
   m_ObjectHideFlags: 0
