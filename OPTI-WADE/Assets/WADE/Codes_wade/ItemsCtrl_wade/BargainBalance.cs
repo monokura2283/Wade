@@ -128,6 +128,11 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             }
             return rightHand.IsInRange(pos) ? rightHand : null;
         }
+
+        public bool IsBalanced()
+        {
+            return balanceStatus == BalanceStatus.Balanced;
+        }
         
         
         

@@ -28,7 +28,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         
         #region parameters
         [Header("Mass Value")] public int massValue = 7;
-         private float inWaterHeight = -.21f;
+         private float inWaterHeight = -.2f;
         [SerializeField] private float swimInXSpeed = 1f;
         [SerializeField] private float swimYFactor = .2f;
         [SerializeField] private float swimTimer = 0f;
@@ -137,6 +137,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         public void SetDragging()
         {
+            if (_balance.IsBalanced()) return;
             _hand?.RemoveFeather(this);
             _rigidbody.velocity = Vector3.zero;
             ChangeMovementControl(MovementControl.SWIPE);
@@ -171,6 +172,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         /// </summary>
         public void LoseDragging()
         {
+            if (_balance.IsBalanced()) return;
+            
             _rigidbody.velocity = Vector3.zero;
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
             ChangeMovementControl(MovementControl.NONE);
@@ -178,7 +181,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             BeenCaught(hand);
             
             // keep moving forward
-            if (itemHeight == ItemHeight.InWater || transform.position.y < seaPlaneY )
+            if (transform.position.y < seaPlaneY )
             {
                 spawnPosition.y = transform.position.y;
                 swimTimer = Mathf.PI;
@@ -206,7 +209,9 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         public void SetSpawnPosition(Vector3 spawnPos)
         {
+            spawnPos.y = Mathf.Clamp(spawnPos.y, -1, -0.21f);
             spawnPosition = spawnPos;
+            
         }
 
         public void Respawn()
