@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
@@ -25,8 +26,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private int rightMass;
         private float timer = 0;
 
-        //private bool isNeedUpdateBalance = false;
-        public bool isActive = true;
+        
 
         enum BalanceStatus
         {
@@ -39,11 +39,12 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         
         private void Start()
         {
+            balanceStatus = BalanceStatus.LeftDown;
             minHeight = leftHand.transform.parent.localPosition.y;
             maxHeight = rightHand.transform.parent.localPosition.y;
             leftHand.SetBalance(this);
             rightHand.SetBalance(this);
-            UpdateBalance(true);
+            UpdateBalance();
         }
 
         private void FixedUpdate()
@@ -57,60 +58,37 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             }
         }
 
-        public void UpdateBalance(bool isInitialization = false)
+        public void UpdateBalance()
         {
-            if (!isActive)
-            {
-                return;
-            }
-
             var lWeight = leftHand.GetHandWeight();
             var rWeight = rightHand.GetHandWeight();
-            //var absOffset = Mathf.Abs(lWeight - rWeight);
-            //var lower = lWeight >= rWeight ? leftHand : rightHand;
-            //var higher = lower == leftHand ? rightHand : leftHand;
+            var newBalanceStatus = lWeight == rWeight ? BalanceStatus.RightDown :
+                lWeight > rWeight ? BalanceStatus.LeftDown : BalanceStatus.RightDown;
 
-            if (lWeight > rWeight && balanceStatus!=BalanceStatus.LeftDown)
+            switch (newBalanceStatus)
             {
-                leftHand.UpdateLocalPosition(minHeight);
-                rightHand.UpdateLocalPosition(maxHeight);
-                balanceStatus = BalanceStatus.LeftDown;
-                //sfx
-                if (!isInitialization)
-                {
-                    SoundManager.PlayAudio(switchHandSoundEvent);
-                }
-                
-            }
-            else if (lWeight < rWeight&& balanceStatus!=BalanceStatus.RightDown)
-            {
-                leftHand.UpdateLocalPosition(maxHeight);
-                rightHand.UpdateLocalPosition(minHeight);
-                balanceStatus = BalanceStatus.RightDown;
-                //sfx
-                if (!isInitialization)
-                {
-                    SoundManager.PlayAudio(switchHandSoundEvent);
-                }
-            }
-            else if(lWeight == rWeight && balanceStatus!=BalanceStatus.Balanced)
-            {
-                leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f,true);//detach character
-                rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
-                balanceStatus = BalanceStatus.Balanced;
-                //sfx
-                if (!isInitialization)
-                {
-                    SoundManager.PlayAudio(switchHandSoundEvent);
-                }
+                case BalanceStatus.LeftDown:
+                    leftHand.UpdateLocalPosition(minHeight);
+                    rightHand.UpdateLocalPosition(maxHeight);
+                    break;
+                case BalanceStatus.RightDown:
+                    leftHand.UpdateLocalPosition(maxHeight);
+                    rightHand.UpdateLocalPosition(minHeight);
+                    break;
+                case BalanceStatus.Balanced:
+                    leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f);//detach character
+                    rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
+                    break;
             }
 
+            if (newBalanceStatus != balanceStatus)
+            {
+                SoundManager.PlayAudio(switchHandSoundEvent);
+            }
+
+            balanceStatus = newBalanceStatus;
             leftMass = lWeight;
             rightMass = rWeight;
-
-            //isNeedUpdateBalance = false;
-
-            
         }
 
 

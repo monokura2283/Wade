@@ -87,7 +87,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              _balance = balance;
          }
 
-         public void UpdateLocalPosition(float positionY, bool detachCharacter = false)
+         public void UpdateLocalPosition(float positionY)
          {
              var parent = transform.parent;
              var pos = parent.localPosition;
@@ -95,18 +95,18 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              parent.DOKill();
              parent.DOLocalMoveY(positionY, 3f).SetEase(Ease.InOutCubic).OnComplete(() =>
              {
-                 if (detachCharacter)
-                 {
-                     WADECharacterController.Instance.Mover.EnableMovement();
-                     WADECharacterController.Instance.transform.parent = null;
-                     //disable trigger and balance
-                     bargainBalance.bargainThrowStairsEvent.gameObject.SetActive(false);
-                     bargainBalance.bargainTriggerEvent.gameObject.SetActive(false);
-                     bargainBalance.isActive = false;
-                     //todo: disable interaction with all feathers & change mat
-                     //sfx
-                     SoundManager.PlayAudio(clearSoundEvent);
-                 }
+                 // if (detachCharacter)
+                 // {
+                 //     WADECharacterController.Instance.Mover.EnableMovement();
+                 //     WADECharacterController.Instance.transform.parent = null;
+                 //     //disable trigger and balance
+                 //     bargainBalance.bargainThrowStairsEvent.gameObject.SetActive(false);
+                 //     bargainBalance.bargainTriggerEvent.gameObject.SetActive(false);
+                 //   //  bargainBalance.isActive = false;
+                 //     //todo: disable interaction with all feathers & change mat
+                 //     //sfx
+                 //     SoundManager.PlayAudio(clearSoundEvent);
+                 // }
              });
 
          }
