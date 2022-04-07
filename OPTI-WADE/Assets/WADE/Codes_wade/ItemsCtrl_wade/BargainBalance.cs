@@ -61,6 +61,14 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 bargainThrowStairsEvent.gameObject.SetActive(false);
                 bargainTriggerEvent.gameObject.SetActive(false);
                 //todo: disable interaction with all feathers & change mat
+                foreach (var child in leftHand.onHandFeathers)
+                {
+                    child.GetComponent<BargainItemGreyOut>().GreyOut();
+                }
+                foreach (var child in rightHand.onHandFeathers)
+                {
+                    child.GetComponent<BargainItemGreyOut>().GreyOut();
+                }
                 //sfx
                 SoundManager.PlayAudio(clearSoundEvent);
             });
