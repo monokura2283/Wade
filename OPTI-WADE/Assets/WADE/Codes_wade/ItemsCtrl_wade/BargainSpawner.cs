@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using WADE.Codes;
 using WADE.Codes.Core;
-using WADE.Codes.ItemsCtrl;
 using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
@@ -38,7 +37,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         /// </summary>
         void CheckInHandRange()
         {
-            
             for (int i = 0; i < _group.Count; i++)
             {
                 var item = _group[i];
@@ -129,9 +127,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             {
                 if (index < _group.Count)
                 {
-                  var spawnMass = Random.Range(0, massSet.Count);
-                  _group[index++].WakeUp(_balance, massSet[spawnMass]);
-                  massSet.RemoveAt(spawnMass);
+                  _group[index++].WakeUp(_balance,-1);
                 }
                 else
                 {

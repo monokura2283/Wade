@@ -8,6 +8,7 @@ using WADE.Codes.Gameplay;
 using WADE.Codes.InputMrg;
 using WADE.Codes.SoundSystem;
 using WADE.Codes_wade.Character_wade;
+using WADE.Codes_wade.Gameplay_wade;
 using WADE.Codes_wade.SoundSystem_wade;
 
 namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade

@@ -1,4 +1,4 @@
-﻿namespace WADE.Codes.Gameplay
+﻿namespace WADE.Codes_wade.Gameplay_wade
 {
     public enum GameStageType
     {

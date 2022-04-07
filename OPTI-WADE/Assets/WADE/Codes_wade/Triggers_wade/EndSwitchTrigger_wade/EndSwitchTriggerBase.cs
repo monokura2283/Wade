@@ -2,6 +2,7 @@
 using WADE.Codes;
 using WADE.Codes.Gameplay;
 using WADE.Codes_wade.Character_wade;
+using WADE.Codes_wade.Gameplay_wade;
 
 namespace WADE.Codes_wade.Triggers_wade.EndSwitchTrigger_wade
 {

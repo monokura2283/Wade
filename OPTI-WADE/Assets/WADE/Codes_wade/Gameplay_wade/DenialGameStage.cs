@@ -6,6 +6,7 @@ using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.ItemsCtrl;
+using WADE.Codes_wade.Gameplay_wade;
 using WADE.Codes_wade.Helpers_wade;
 using WADE.Codes_wade.ItemsCtrl_wade;
 
