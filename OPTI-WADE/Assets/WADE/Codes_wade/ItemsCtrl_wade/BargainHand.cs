@@ -154,8 +154,9 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
          {
              if (!onHandFeathers.Contains(feather))
              {
-                 feather.transform.parent = slotList[GetFeathersCount()];
+                 feather.transform.parent = slotList[0];
                  onHandFeathers.Add(feather);
+                 UpdateFeathersInSlots();
                  return feather.transform.localPosition.magnitude;
              }
              return -1;
@@ -166,10 +167,15 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
          {
              for (int i = 0; i < onHandFeathers.Count; i++)
              {
-                     onHandFeathers[i].transform.parent = slotList[i];
-                     onHandFeathers[i].transform.DOLocalMove(Vector3.zero, 0.5f).SetEase(Ease.InOutCubic).OnComplete(() =>
+                     onHandFeathers[i].DOKill();
+                     onHandFeathers[i].transform.parent = slotList[0];
+                     var duration = onHandFeathers[i].transform.localPosition.magnitude * 6;
+                     onHandFeathers[i].transform.DOLocalMove( slotList[i].position - slotList[0].position, duration).SetEase(Ease.InOutCubic).OnComplete(() =>
                      {
-                         _balance.UpdateBalance();
+                         if (i == onHandFeathers.Count )
+                         {
+                             _balance.UpdateBalance();
+                         }
                      });
              }
 

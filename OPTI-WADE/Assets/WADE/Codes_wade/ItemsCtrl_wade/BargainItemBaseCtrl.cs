@@ -249,10 +249,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                     var dist = _hand.CatchFeather(this);
                     var tweenTime = dist * 6f;
                     transform.GetComponent<BargainItemSelfSwing>().StartSwing(tweenTime);
-                    transform.DOLocalMove(Vector3.zero, tweenTime).SetEase(Ease.InOutCubic).OnComplete(() =>
-                    {
-                        _balance.UpdateBalance();
-                    }).OnStart(() => { ChangeMovementControl(MovementControl.TWEEN); });  
+                    // transform.DOLocalMove(Vector3.zero, tweenTime).SetEase(Ease.InOutCubic).OnComplete(() =>
+                    // {
+                    //     _balance.UpdateBalance();
+                    // }).OnStart(() => { ChangeMovementControl(MovementControl.TWEEN); });  
                 }
               
             }
