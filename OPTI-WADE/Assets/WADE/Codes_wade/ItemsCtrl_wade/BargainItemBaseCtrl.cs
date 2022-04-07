@@ -28,10 +28,11 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         
         #region parameters
         [Header("Mass Value")] public int massValue = 7;
-         private float inWaterHeight = -.3f;
+         private float inWaterHeight = -.21f;
         [SerializeField] private float swimInXSpeed = 1f;
         [SerializeField] private float swimYFactor = .2f;
         [SerializeField] private float swimTimer = 0f;
+        private float seaPlaneY = -0.2f;
         #endregion
 
         #region component
@@ -100,7 +101,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             {
                 _rigidbody.SetVelX(swimInXSpeed);
                 var newPosY = spawnPosition.y + swimYFactor * Mathf.Sin(swimTimer);
-                newPosY = Mathf.Clamp(newPosY, -1f, inWaterHeight);
+                newPosY = Mathf.Clamp(newPosY, -1f, -0.3f);
                 transform.SetPosY(newPosY);
             }
             
@@ -175,7 +176,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             BeenCaught(hand);
             
             // keep moving forward
-            if (itemHeight == ItemHeight.InWater)
+            if (itemHeight == ItemHeight.InWater || transform.position.y < seaPlaneY )
             {
                 spawnPosition.y = transform.position.y;
                 swimTimer = Mathf.PI;

@@ -33,7 +33,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public Transform handsRightMark;
         
         private float seaPlaneY = -0.2f;
-        private float extraHeightAboveTopFeather = 0.01f;
+        private float extraHeightAboveTopFeather = -0.08f;
 
         private void Start()
         {
@@ -142,7 +142,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              //todo make dynamic change
              
              var currentTop = slotList[GetFeathersCount()].transform.position.y - extraHeightAboveTopFeather;
-             Debug.Log($"fish {position} ____  currentTop {currentTop}");
              if (position.y > currentTop)
                  return false;
              
