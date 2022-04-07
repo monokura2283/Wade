@@ -137,6 +137,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         public void SetDragging()
         {
+            if (_balance.IsBalanced()) return;
             _hand?.RemoveFeather(this);
             _rigidbody.velocity = Vector3.zero;
             ChangeMovementControl(MovementControl.SWIPE);
@@ -171,6 +172,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         /// </summary>
         public void LoseDragging()
         {
+            if (_balance.IsBalanced()) return;
+            
             _rigidbody.velocity = Vector3.zero;
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
             ChangeMovementControl(MovementControl.NONE);

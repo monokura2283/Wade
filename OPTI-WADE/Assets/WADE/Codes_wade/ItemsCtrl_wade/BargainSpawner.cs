@@ -139,5 +139,11 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 timerCounter = 0;
             }
         }
+        
+        
+        public bool IsAllCleared()
+        {
+            return _balance.IsBalanced();
+        }
     }
 }
