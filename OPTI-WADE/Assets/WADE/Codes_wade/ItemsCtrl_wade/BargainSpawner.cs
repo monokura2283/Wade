@@ -81,7 +81,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 if (item.gameObject.activeSelf)
                 {
                     // move out of screen
-                    if (item.transform.position.x > screenBounds.x + 3)
+                    if (item.transform.position.x > screenBounds.x + 4)
                     {
                         item.Respawn();
                     }

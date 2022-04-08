@@ -83,8 +83,10 @@ MonoBehaviour:
   movementControl: 1
   itemHeight: 0
   massValue: 7
-  swimInXSpeed: 1
-  swimYFactor: 0.2
+  swimInXSpeed: 0.95
+  swimYFactor: 0.0425
+  swimFrequency: 1.4
+  swimStartPhase: 1
   swimTimer: 0
   _collider: {fileID: 2464849446971416560}
   isNotMoving: 0
