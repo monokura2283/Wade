@@ -84,11 +84,12 @@ MonoBehaviour:
   itemHeight: 0
   massValue: 3
   swimInXSpeed: 1
-  swimYFactor: 0.2
+  swimYFactor: 0.05
+  swimFrequency: 1.2
+  swimStartPhase: 0
   swimTimer: 0
   _collider: {fileID: 2464849446971416560}
   isNotMoving: 0
-  featherParticles: {fileID: 0}
 --- !u!114 &7353649203448101393
 MonoBehaviour:
   m_ObjectHideFlags: 0

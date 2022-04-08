@@ -30,8 +30,11 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         [Header("Mass Value")] public int massValue = 7;
          private float inWaterHeight = -.2f;
         [SerializeField] private float swimInXSpeed = 1f;
-        [SerializeField] private float swimYFactor = .2f;
+        [SerializeField] private float swimYFactor = .05f;
+        [SerializeField] private float swimFrequency = 2f;
+        [SerializeField] private float swimStartPhase = 0f;
         [SerializeField] private float swimTimer = 0f;
+        private float swimYIntensity = 1f;
         private float seaPlaneY = -0.2f;
         #endregion
 
@@ -99,9 +102,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             if (itemHeight == ItemHeight.InWater )
             {
                 _rigidbody.SetVelX(swimInXSpeed);
-                var newPosY = spawnPosition.y + swimYFactor * Mathf.Sin(swimTimer);
-              
-                if(movementControl == MovementControl.NONE)  transform.SetPosY(newPosY);
+                var newPosY = spawnPosition.y + swimYIntensity * swimYFactor * Mathf.Sin(swimTimer*swimFrequency + swimStartPhase);
+
+                if (movementControl == MovementControl.NONE) transform.DOMoveY(newPosY, 1f);
+
             }
             
             // update dragging movement
@@ -196,12 +200,17 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             // in water : tween first 
             if (transform.position.y < seaPlaneY )
             {
-                spawnPosition.y = transform.position.y;
+                //spawnPosition.y = transform.position.y;
                 swimTimer = Mathf.PI;
                 ChangeMovementControl(MovementControl.TWEEN);
-                var  newPosY = Mathf.Clamp(transform.position.y, -1f, -0.3f);
-                transform.DOMoveY(newPosY, .5f).OnComplete(() => { ChangeMovementControl(MovementControl.NONE); });
-                DOTween.To(x => swimInXSpeed = x, 0, 1, 0.5f).SetEase(Ease.Linear);
+                var  newPosY = Mathf.Clamp(transform.position.y, -1f, -0.6f);
+                transform.DOMoveY(spawnPosition.y, 1f).OnComplete(() =>
+                {
+                    ChangeMovementControl(MovementControl.NONE);
+                    DOTween.To(x => swimYIntensity = x, 0, 1, 1f).SetEase(Ease.InOutCubic);
+                });
+                DOTween.To(x => swimInXSpeed = x, 0, 1, 1f).SetEase(Ease.InOutCubic);
+                
             }
             // below water falling by tween
             else if (itemRunningState == ItemGameState.C_NotOnHand)
