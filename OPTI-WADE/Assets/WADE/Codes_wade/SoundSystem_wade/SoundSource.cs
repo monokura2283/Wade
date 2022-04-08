@@ -69,6 +69,11 @@ namespace WADE.Codes.SoundSystem
         public float Volume { get; set; }
 
         /// <summary>
+        ///  control by pool 
+        /// </summary>
+        public bool NeedRemove { get;  set; }
+        
+        /// <summary>
         /// The audio source that is responsible for this audio. Do not modify the audiosource directly as it could result to unpredictable behaviour. Use the Audio class instead.
         /// </summary>
         public AudioSource AudioSource { get; private set; }
@@ -367,6 +372,7 @@ namespace WADE.Codes.SoundSystem
             IsPlaying = false;
             Paused = false;
             Activated = false;
+            NeedRemove = false;
         }
 
         #region Play Function

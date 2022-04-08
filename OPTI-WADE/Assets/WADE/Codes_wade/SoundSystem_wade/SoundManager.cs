@@ -44,7 +44,8 @@ namespace WADE.Codes_wade.SoundSystem_wade
         public static int PlayAudio(SoundEventAsset soundAsset,  Transform sourceTransform, float volume, float pitch, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds)
         {
             int audioID = PrepareSoundAudio(soundAsset,sourceTransform,volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds);
-         
+            // if failed return -1
+            if (audioID < 0) return audioID;
             
             if (volume >= 0 && pitch >= 0)
             {
@@ -224,6 +225,10 @@ namespace WADE.Codes_wade.SoundSystem_wade
 
         #region Update
 
+        /// <summary>
+        ///  mainly use for destroy audiosource
+        /// </summary>
+        /// <param name="soundSources"></param>
         private static void UpdateAllAudio(Dictionary<int, SoundSource> soundSources)
         {
             // Go through all audios and update them
@@ -232,9 +237,8 @@ namespace WADE.Codes_wade.SoundSystem_wade
             {
                 var sAsset = soundSources[key];
                 sAsset.Update();
-
                 // Remove it if it is no longer active (playing)
-                if (!sAsset.IsPlaying && !sAsset.Paused)
+                if (sAsset.NeedRemove  || ( !sAsset.IsPlaying && !sAsset.Paused))
                 {
                     Destroy(sAsset.AudioSource);
                     // // Add it to the audio pool in case it needs to be referenced in the future
