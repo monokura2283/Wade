@@ -88,6 +88,7 @@ MonoBehaviour:
   swimTimer: 0
   _collider: {fileID: 2464849446971416560}
   isNotMoving: 0
+  featherParticles: {fileID: 0}
 --- !u!114 &7353649203448101393
 MonoBehaviour:
   m_ObjectHideFlags: 0

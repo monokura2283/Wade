@@ -49,11 +49,11 @@ Shader "Custom/GradientBackground"
 }
 /*ASEBEGIN
 Version=18935
-122.6667;159.3333;1693.333;849;1215.99;290.832;1.406122;True;True
+102;93.33334;1693.333;783;1576.854;426.6766;1.706122;True;True
 Node;AmplifyShaderEditor.RangedFloatNode;6;-196.6671,-0.5;Inherit;False;Property;_Darken;Darken;3;0;Create;True;0;0;0;False;0;False;0;0;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.TextureCoordinatesNode;17;-703.4844,207.9405;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.ColorNode;28;-459.4964,78.9781;Inherit;False;Property;_TopColor;TopColor;1;0;Create;True;0;0;0;False;0;False;0.06666667,0.06666667,0.06666667,1;0.06666667,0.06666667,0.06666667,1;True;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.ColorNode;29;-462.3086,386.9188;Inherit;False;Property;_Down;Down;2;0;Create;True;0;0;0;False;0;False;0,0,0,1;0.06666667,0.06666667,0.06666667,1;True;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.TextureCoordinatesNode;17;-703.4844,207.9405;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.OneMinusNode;9;-44.66705,75.5;Inherit;False;1;0;FLOAT;0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.ColorNode;2;-290.6667,-167.5;Inherit;False;Property;_DarkenColor;DarkenColor;0;0;Create;True;0;0;0;False;0;False;0.06666667,0.06666667,0.06666667,1;0.06666667,0.06666667,0.06666667,1;True;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.LerpOp;30;-165.6169,249.1189;Inherit;False;3;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;COLOR;0
@@ -77,4 +77,4 @@ WireConnection;11;0;12;2
 WireConnection;14;2;5;0
 WireConnection;14;9;11;0
 ASEEND*/
-//CHKSM=241B8D062B73EB7DCF1EF338A1BED0E5FC32F639
+//CHKSM=0D95E2075FF6E68234AC7AFEE4BACF51C2806AF1

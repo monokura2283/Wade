@@ -55,6 +55,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public Dragbody dragbody;
         private BargainHand _hand;
         private BargainBalance _balance;
+        
         private float oriZ;
         private float addZ = -0.2f;
 
@@ -157,6 +158,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             
             ChangeMovementControl(MovementControl.SWIPE);
             transform.DOMoveZ(oriZ + addZ, 0.2f).SetEase(Ease.InOutCubic);
+
+
         }
 
         /// <summary>

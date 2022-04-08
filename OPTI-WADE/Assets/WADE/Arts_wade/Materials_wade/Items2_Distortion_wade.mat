@@ -84,6 +84,8 @@ Material:
     - _DstBlend: 0
     - _FadeToWhite: 0
     - _Frequency: 3
+    - _FresnelPower: 2.68
+    - _FresnelScale: 0.48
     - _GlossMapScale: 0.84
     - _Glossiness: 0.5
     - _GlossyReflections: 1
