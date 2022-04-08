@@ -4,6 +4,7 @@ using UnityEngine;
 using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
 using WADE.Codes.Core;
+using WADE.Codes.Triggers;
 using WADE.Codes_wade.Character_wade;
 
 namespace WADE.Codes.InputMrg
@@ -15,6 +16,7 @@ namespace WADE.Codes.InputMrg
     {
         public List<Transform> testSpawnPosition = new List<Transform>();
         private bool isRight = true;
+        private bool isColored = true;
         
         public int index = 0;
         private void Update()
@@ -44,7 +46,7 @@ namespace WADE.Codes.InputMrg
 
             if (Input.GetKeyDown(KeyCode.C))
             {
-                GameObject.Find("E_ChangeColor").GetComponent<ChangeColorEvent>().ChangeColor();
+                GameObject.Find("E_ChangeColor").GetComponent<ChangeColorEvent>().ChangeColor(isColored = !isColored);
             }
         }
     }
