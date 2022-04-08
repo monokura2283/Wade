@@ -56,7 +56,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private BargainHand _hand;
         private BargainBalance _balance;
         private float oriZ;
-        private float addZ = -0.3f;
+        private float addZ = -0.2f;
 
 
         #region Mono

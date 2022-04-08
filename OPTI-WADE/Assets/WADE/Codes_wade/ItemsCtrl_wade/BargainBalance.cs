@@ -89,6 +89,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             }
         }
 
+        private BalanceStatus oldBalanceStatus = BalanceStatus.RightDown;
         public void UpdateBalance()
         {
             var lWeight = leftHand.GetHandWeight();
@@ -96,21 +97,25 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             var newBalanceStatus = lWeight == rWeight ? BalanceStatus.Balanced :
                 lWeight > rWeight ? BalanceStatus.LeftDown : BalanceStatus.RightDown;
 
-            switch (newBalanceStatus)
+            if (newBalanceStatus != oldBalanceStatus)
             {
-                case BalanceStatus.LeftDown:
-                    leftHand.UpdateLocalPosition(minHeight);
-                    rightHand.UpdateLocalPosition(maxHeight);
-                    break;
-                case BalanceStatus.RightDown:
-                    leftHand.UpdateLocalPosition(maxHeight);
-                    rightHand.UpdateLocalPosition(minHeight);
-                    break;
-                case BalanceStatus.Balanced:
-                    leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f, ()=> OnBalancedEvent?.Invoke());
-                    rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f, ()=> OnBalancedEvent?.Invoke());
-                    break;
+                switch (newBalanceStatus)
+                {
+                    case BalanceStatus.LeftDown:
+                        leftHand.UpdateLocalPosition(minHeight);
+                        rightHand.UpdateLocalPosition(maxHeight);
+                        break;
+                    case BalanceStatus.RightDown:
+                        leftHand.UpdateLocalPosition(maxHeight);
+                        rightHand.UpdateLocalPosition(minHeight);
+                        break;
+                    case BalanceStatus.Balanced:
+                        leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f, ()=> OnBalancedEvent?.Invoke());
+                        rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f, ()=> OnBalancedEvent?.Invoke());
+                        break;
+                }
             }
+            
 
             if (newBalanceStatus != balanceStatus)
             {
@@ -120,6 +125,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             balanceStatus = newBalanceStatus;
             leftMass = lWeight;
             rightMass = rWeight;
+
+            oldBalanceStatus = newBalanceStatus;
         }
 
 
