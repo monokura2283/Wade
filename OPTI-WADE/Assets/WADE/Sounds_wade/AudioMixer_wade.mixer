@@ -134,6 +134,7 @@ AudioMixerGroupController:
   m_Pitch: a8c7d1be1c511064a8a93a0dc1765aa0
   m_Send: 00000000000000000000000000000000
   m_Effects:
+  - {fileID: -543246167887640526}
   - {fileID: -3702569569809792507}
   m_UserColorIndex: 0
   m_Mute: 0
@@ -202,6 +203,24 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!244 &-543246167887640526
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 20c63cbc2527698408a893ee34ca7a6d
+  m_EffectName: Lowpass
+  m_MixLevel: 48df5cd123778ee408f9c4adaca19ab2
+  m_Parameters:
+  - m_ParameterName: Cutoff freq
+    m_GUID: cc6c170471e9a3d4fb8849fcbdb6b98b
+  - m_ParameterName: Resonance
+    m_GUID: 4721ce2d3cc9b644ca50fcaf4f37e363
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!241 &24100000
 AudioMixerController:
   m_ObjectHideFlags: 0
@@ -218,12 +237,10 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
-  - guid: 360976ea9e586ef4ba328d95115b99f0
-    name: Volume_HeartBeat
-  - guid: 0590a742e4bf9bc41b687a3eec34044a
-    name: Volume_Ocean
-  - guid: 7e8cc5150cbb0984ba7b3ced9413e1ba
-    name: MyExposedParam 2
+  - guid: cc6c170471e9a3d4fb8849fcbdb6b98b
+    name: ItemSfx_Lowpass_CutoffFreq
+  - guid: 4721ce2d3cc9b644ca50fcaf4f37e363
+    name: ItemSfx_Lowpass_Resonance
   - guid: fea7d209d3cf1ed4db5c78ef7edf9181
     name: Walking_Lowpass_CutoffFreq
   m_AudioMixerGroupViews:
@@ -289,6 +306,7 @@ AudioMixerSnapshotController:
     b7ef790288416ea4ea40ec1f7ad7ceac: -5.3230715
     0590a742e4bf9bc41b687a3eec34044a: 0.13552584
     5efbc252228f207428cf8139b3f08ef2: 6.1
+    cc6c170471e9a3d4fb8849fcbdb6b98b: 10000
     9ded76a444c9ca148a8a2f8bf51e9316: 0.875
     7e8cc5150cbb0984ba7b3ced9413e1ba: 20
     dfe0cf256be7be0438d930b3a409196a: -0.025776725
@@ -311,6 +329,7 @@ AudioMixerSnapshotController:
     23c92a0c58346a14b904c5364d392dfd: 1
     922e101d380fd7647b579ce6a5d0f109: 1065
     741ec12d8ec425247915a8d65b03863d: 86
+    4721ce2d3cc9b644ca50fcaf4f37e363: 1
     9a3ebaae49b2c694fa502b03891b81b1: -80
     a8c7d1be1c511064a8a93a0dc1765aa0: 1
     8e0b6dbefb3193e41b97c680738ce854: 0

@@ -21,8 +21,8 @@ MonoBehaviour:
   randomVolumeRange: {x: 0.8, y: 0.8}
   randomPitchRange: {x: 0.8, y: 1.2}
   randomPlayType: 1
-  limitInsertWay: 1
-  maxInstancesCount: 1
+  limitInsertWay: 0
+  maxInstancesCount: 5
   soundRandomProp:
     isRandomVolume: 1
     isRandomPitch: 1
@@ -34,7 +34,7 @@ MonoBehaviour:
     loop: 0
     mute: 0
     priority: 128
-    pitch: 0.98614407
+    pitch: 1.1214105
     stereoPan: 0
     spatialBlend: 0
     reverbZoneMix: 1

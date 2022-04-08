@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fileName: crack-bone_wade
   clipList:
-  - {fileID: 8300000, guid: 87e39e32aace94c4fa685e193d49daec, type: 3}
   - {fileID: 8300000, guid: 87a92b9ba46237c47883860d687da338, type: 3}
+  - {fileID: 8300000, guid: 87e39e32aace94c4fa685e193d49daec, type: 3}
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 1
   isRandomPitch: 1
   randomVolumeRange: {x: 1.1, y: 1.1}
   randomPitchRange: {x: 0.8, y: 1.2}
   randomPlayType: 1
-  limitInsertWay: 0
-  maxInstancesCount: 5
+  limitInsertWay: 1
+  maxInstancesCount: 1
   soundRandomProp:
     isRandomVolume: 1
     isRandomPitch: 1
-    randomVolumeRange: {x: 1, y: 1}
+    randomVolumeRange: {x: 1.1, y: 1.1}
     randomPitchRange: {x: 0.8, y: 1.2}
     randomPlayType: 1
   _soundSource:
@@ -35,7 +35,7 @@ MonoBehaviour:
     loop: 0
     mute: 0
     priority: 128
-    pitch: 1.1068226
+    pitch: 1.116277
     stereoPan: 0
     spatialBlend: 0
     reverbZoneMix: 1
@@ -49,8 +49,8 @@ MonoBehaviour:
     initTargetVolume: -1
     tempFadeSeconds: -1
     fadeInterpolater: 0
-    onFadeStartVolume: 1
+    onFadeStartVolume: 1.1
     sourceTransform: {fileID: 0}
-    clip: {fileID: 8300000, guid: ff6b998a874df26468f0678b0054e00f, type: 3}
+    clip: {fileID: 8300000, guid: 87a92b9ba46237c47883860d687da338, type: 3}
     mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
-    belongAsset: {fileID: 0}
+    belongAsset: {fileID: 11400000}
