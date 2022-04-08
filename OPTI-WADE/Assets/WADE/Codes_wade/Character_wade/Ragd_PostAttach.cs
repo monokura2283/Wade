@@ -11,10 +11,12 @@ namespace WADE.Codes.Character
         private Transform tr;
         public Vector3 oriPos;
         public Vector3 targetPos;
+        public Vector3 oriRot;
 
         void Awake()
         {
             targetPos = oriPos = transform.localPosition;
+            oriRot = transform.localRotation.eulerAngles;
             if (joint == null) joint = GetComponentInChildren<Joint>();
 
             if (joint.connectedBody != null)
@@ -29,6 +31,7 @@ namespace WADE.Codes.Character
         private void FixedUpdate()
         {
             transform.localPosition = targetPos;
+            transform.localRotation = Quaternion.Euler(oriRot);
         }
 
         IEnumerator DelayedStart()
