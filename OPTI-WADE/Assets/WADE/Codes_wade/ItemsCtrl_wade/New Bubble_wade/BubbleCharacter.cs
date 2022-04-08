@@ -53,7 +53,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
             if (other.name == "LeftSoftWallForCharacter")
             {
                 var rb = GetComponent<Rigidbody>();
-                rb.AddForce(new Vector3(-5f,0,0));
+                rb.AddForce(new Vector3(-30f,0,0));
             }
         }
 
