@@ -83,35 +83,25 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             {
                 ChangeItemHeight(ItemHeight.InWater);
             }
-           
             if (transform.position.y > inWaterHeight)
             {
                 ChangeItemHeight(ItemHeight.OutWater);
             }
-            
-            if (itemHeight == ItemHeight.OutWater && RunningState != ItemGameState.C_OnHand && movementControl == MovementControl.NONE)
-            {
-                
-            }
+
         }
 
 
 
         private void FixedUpdate()
         {
-/*            if (itemHeight == ItemHeight.OutWater && RunningState != ItemGameState.C_OnHand && movementControl == MovementControl.NONE)
-            {
-                _rigidbody.velocity += Physics.gravity* 0.1f * Time.fixedDeltaTime;    
-            }*/
-            
+
             // in water swim
-            if (itemHeight == ItemHeight.InWater && movementControl == MovementControl.NONE )
+            if (itemHeight == ItemHeight.InWater )
             {
-              
                 _rigidbody.SetVelX(swimInXSpeed);
                 var newPosY = spawnPosition.y + swimYFactor * Mathf.Sin(swimTimer);
-                newPosY = Mathf.Clamp(newPosY, -1f, -0.3f);
-                transform.SetPosY(newPosY);
+              
+                if(movementControl == MovementControl.NONE)  transform.SetPosY(newPosY);
             }
             
             // update dragging movement
@@ -192,34 +182,34 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public void LoseDragging()
         {
             if (_balance.IsBalanced()) return;
-            //transform.DOKill();
-            
             _rigidbody.velocity = Vector3.zero;
             DragRigidbodyHelper.Instance.RemoveRigidbody(_rigidbody);
             ChangeMovementControl(MovementControl.NONE);
             var hand =_balance.IsInAnyHand(transform.position);
             BeenCaught(hand);
+            LetFishGo();
+        }
 
-            
-            //transform.DOMoveZ(oriZ, 0.2f).SetEase(Ease.InOutCubic);
-            
-            // keep moving forward
+
+        private void LetFishGo()
+        {
+            // in water : tween first 
             if (transform.position.y < seaPlaneY )
             {
                 spawnPosition.y = transform.position.y;
                 swimTimer = Mathf.PI;
+                ChangeMovementControl(MovementControl.TWEEN);
+                var  newPosY = Mathf.Clamp(transform.position.y, -1f, -0.3f);
+                transform.DOMoveY(newPosY, .5f).OnComplete(() => { ChangeMovementControl(MovementControl.NONE); });
                 DOTween.To(x => swimInXSpeed = x, 0, 1, 0.5f).SetEase(Ease.Linear);
             }
+            // below water falling by tween
             else if (itemRunningState == ItemGameState.C_NotOnHand)
             {
                 transform.DOMoveY(transform.position.y + 2f, 3.5f).SetEase(Ease.InCubic);
                 GetComponent<BargainItemSelfSwing>().StartSwing(3.5f);
             }
-            
-            
         }
-
-     
 
         private void ChangeItemHeight(ItemHeight type)
         {
@@ -279,12 +269,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                     var dist = _hand.CatchFeather(this);
                     var tweenTime = dist * 6f;
                     transform.GetComponent<BargainItemSelfSwing>().StartSwing(tweenTime);
-                    // transform.DOLocalMove(Vector3.zero, tweenTime).SetEase(Ease.InOutCubic).OnComplete(() =>
-                    // {
-                    //     _balance.UpdateBalance();
-                    // }).OnStart(() => { ChangeMovementControl(MovementControl.TWEEN); });  
                 }
-              
             }
         }
 

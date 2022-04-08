@@ -2,11 +2,7 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Serialization;
-using WADE.Codes.Character;
-using WADE.Codes.ItemsCtrl;
-using WADE.Codes.SoundSystem;
-using WADE.Codes_wade.SoundSystem_wade;
+
 
 namespace WADE.Codes_wade.ItemsCtrl_wade
 {
@@ -50,23 +46,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             onHandFeathers = new List<BargainItemBaseCtrl>();
         }
 
-        public void PushIntoPool(BargainItemBaseCtrl item)
-        {
-            if (!onHandFeathers.Contains(item))
-            {
-                onHandFeathers.Add(item);
-                UpdateBoxScale();
-            }
-        }
-         public void RemovePool(BargainItemBaseCtrl item)
-        {
-            if (onHandFeathers.Contains(item))
-            {
-                onHandFeathers.Remove(item);
-                UpdateBoxScale();
-            }
-        }
-
          public int GetHandWeight()
          {
              totalMass = 0;
@@ -94,36 +73,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
          }
         
-         /// <summary>
-         ///  update the exit box position in y 
-         /// </summary>
-         private void UpdateBoxScale()
-         {
-             float topY = 1;
-             if (onHandFeathers.Count > 0)
-             {
-                  topY = onHandFeathers[0].GetColliderHeight();
-                 foreach (var fishItem in onHandFeathers)
-                 {
-                     var itemHeight =fishItem.GetColliderHeight();
-                     if (itemHeight < topY)
-                     {
-                         topY = itemHeight;
-                     }
-                 }
-             }
-          
-            // update enter box
-             var platformYMin = transform.position.y - _collider.center.y -0.1f / 2;
-             topY = topY < platformYMin ? topY : platformYMin;
-             var targetSize = Mathf.Abs(topY - transform.position.y) * 2;
-             var size = _collider.size;
-             size.y = targetSize;
-             _collider.size = size;
-
-         }
-         
-       
+    
 
        
          
@@ -138,9 +88,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
          public bool IsInRange(Vector3 position)
          {
              if (position.y < seaPlaneY) return false;
-
-             //todo make dynamic change
-             
              var currentTop = slotList[GetFeathersCount()].transform.position.y - extraHeightAboveTopFeather;
              if (position.y > currentTop)
                  return false;
@@ -154,7 +101,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
          {
              if (!onHandFeathers.Contains(feather))
              {
-                 feather.transform.parent = slotList[0];
                  onHandFeathers.Add(feather);
                  UpdateFeathersInSlots();
                  return feather.transform.localPosition.magnitude;
@@ -162,9 +108,34 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
              return -1;
          }
          
-         
+                  
+         public void RemoveFeather(BargainItemBaseCtrl feather)
+         {
+             if (onHandFeathers.Contains(feather))
+             {
+                 onHandFeathers.Remove(feather);
+             }
+             UpdateFeathersInSlots();
+         }
+
+         /// <summary>
+         /// 
+         /// </summary>
          void UpdateFeathersInSlots()
          {
+             onHandFeathers.Sort((a,b) =>
+             {
+                 var yOffset = a.transform.position.y - b.transform.position.y;
+                 if (yOffset < 0)
+                 {
+                     return 1;
+                 }
+                 if (yOffset > 0)
+                 {
+                     return -1;
+                 }
+                 return 0;
+             });
              int count = 0;
              for (int i = 0; i < onHandFeathers.Count; i++)
              {
@@ -186,16 +157,58 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                  _balance.UpdateBalance();
              }
          }
-         
-         
-         public void RemoveFeather(BargainItemBaseCtrl feather)
+
+
+         #region keep for good
+         public void PushIntoPool(BargainItemBaseCtrl item)
          {
-             if (onHandFeathers.Contains(feather))
+             if (!onHandFeathers.Contains(item))
              {
-                 onHandFeathers.Remove(feather);
+                 onHandFeathers.Add(item);
+                 UpdateBoxScale();
              }
-             UpdateFeathersInSlots();
          }
+         public void RemovePool(BargainItemBaseCtrl item)
+         {
+             if (onHandFeathers.Contains(item))
+             {
+                 onHandFeathers.Remove(item);
+                 UpdateBoxScale();
+             }
+         }
+         
+         /// <summary>
+         ///  update the exit box position in y 
+         /// </summary>
+         private void UpdateBoxScale()
+         {
+             float topY = 1;
+             if (onHandFeathers.Count > 0)
+             {
+                 topY = onHandFeathers[0].GetColliderHeight();
+                 foreach (var fishItem in onHandFeathers)
+                 {
+                     var itemHeight =fishItem.GetColliderHeight();
+                     if (itemHeight < topY)
+                     {
+                         topY = itemHeight;
+                     }
+                 }
+             }
+          
+             // update enter box
+             var platformYMin = transform.position.y - _collider.center.y -0.1f / 2;
+             topY = topY < platformYMin ? topY : platformYMin;
+             var targetSize = Mathf.Abs(topY - transform.position.y) * 2;
+             var size = _collider.size;
+             size.y = targetSize;
+             _collider.size = size;
+
+         }
+
+
+
+         #endregion         
          
          /*end of slots*/
         public enum HandType
