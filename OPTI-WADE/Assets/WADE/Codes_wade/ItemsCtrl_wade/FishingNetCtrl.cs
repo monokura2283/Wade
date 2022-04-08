@@ -54,7 +54,11 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         public void Disappear()
         {
             trackCharacterY = false;
-            transform.DOMoveY(3f, 2f);
+            transform.DOMoveY(3f, 2f).OnComplete(() =>
+            {
+                trackCharacterX = false;
+                gameObject.SetActive(false);
+            });
         }
     }
 }
