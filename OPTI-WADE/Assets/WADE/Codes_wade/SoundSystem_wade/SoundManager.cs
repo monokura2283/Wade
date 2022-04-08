@@ -235,16 +235,19 @@ namespace WADE.Codes_wade.SoundSystem_wade
             List<int> keys = new List<int>(soundSources.Keys);
             foreach (int key in keys)
             {
-                var sAsset = soundSources[key];
-                sAsset.Update();
+                var soundSource = soundSources[key];
+                soundSource.Update();
                 // Remove it if it is no longer active (playing)
-                if (sAsset.NeedRemove  || ( !sAsset.IsPlaying && !sAsset.Paused))
+                if (soundSource.NeedRemove  || ( !soundSource.IsPlaying && !soundSource.Paused))
                 {
-                    Destroy(sAsset.AudioSource);
+                    Debug.Log($"current assets :{soundSource.belongAsset.currentCount}");
+                    soundSource.RemoveInstanceFromAsset();
+                    Destroy(soundSource.AudioSource);
+                    soundSource.NeedRemove = false;
                     // // Add it to the audio pool in case it needs to be referenced in the future
                     // audioPool.Add(key, sAsset);
                     // sAsset.Pooled = true;
-                    // _audioDict.Remove(key);
+                    _audioDict.Remove(key);
                 }
             }
         }

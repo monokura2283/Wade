@@ -36,7 +36,7 @@ namespace WADE.Codes.SoundSystem
         [Header("自动初始值")]
         public SoundSource _soundSource;
         // cache
-        private Dictionary<int, SoundSource> _soundSources = new Dictionary<int, SoundSource>();
+        public Dictionary<int, SoundSource> _soundSources = new Dictionary<int, SoundSource>();
         
         #region API
 
@@ -194,13 +194,13 @@ namespace WADE.Codes.SoundSystem
                             _soundSources[tail].NeedRemove = true;
                             _soundSources.Remove(tail);
                         }
-                        _soundSources.Remove(keys.Last());
+                        _soundSources.Remove(tail);
                         break;
                 }
             }
             
             // add new audio into queue
-            _soundSource = new SoundSource(loop, persist, volume, fadeInValue, fadeOutValue, sourceTransform);
+            _soundSource = new SoundSource(loop, persist, volume, fadeInValue, fadeOutValue, sourceTransform,this);
             _soundSources[_soundSource.AudioID] = _soundSource;
             return _soundSource.AudioID;
         }

@@ -30,6 +30,7 @@ namespace WADE.Codes.SoundSystem
         [SerializeField] private Transform sourceTransform;
         [SerializeField] private AudioClip clip;
         [SerializeField] private AudioMixerGroup mixerGroup;
+        [SerializeField] public SoundEventAsset belongAsset;
         #region Properties
          public int AudioID { get; private set; }
 
@@ -341,12 +342,13 @@ namespace WADE.Codes.SoundSystem
         private static int audioCounter = 0;
 
         public SoundSource(bool loop, bool persist, float volume, float fadeInValue,
-            float fadeOutValue, Transform sourceTransform)
+            float fadeOutValue, Transform sourceTransform, SoundEventAsset asset)
         {
             //auto increase id
             AudioID = audioCounter;
             audioCounter++;
             this.SourceTransform = sourceTransform;
+            this.belongAsset = asset;
             this.Loop = loop;
             this.Persist = persist;
             this.targetVolume = volume;
@@ -354,10 +356,9 @@ namespace WADE.Codes.SoundSystem
             this.tempFadeSeconds = -1;
             this.FadeInSeconds = fadeInValue;
             this.FadeOutSeconds = fadeOutValue;
-
+            
             Volume = 0f;
             Pooled = false;
-
             Mute = false;
             Priority = 128;
             Pitch = 1;
@@ -368,7 +369,6 @@ namespace WADE.Codes.SoundSystem
             RolloffMode = AudioRolloffMode.Logarithmic;
             Min3DDistance = 1;
             Max3DDistance = 500;
-
             IsPlaying = false;
             Paused = false;
             Activated = false;
@@ -401,7 +401,9 @@ namespace WADE.Codes.SoundSystem
 
         #endregion
    
-        
+        /// <summary>
+        ///  audio source component
+        /// </summary>
         public void CreateAudioSource()
         {
             AudioSource = SourceTransform.gameObject.AddComponent<AudioSource>() as AudioSource;
@@ -471,7 +473,17 @@ namespace WADE.Codes.SoundSystem
                 IsPlaying = AudioSource.isPlaying;
             }
         }
-        
-    
+
+          /// <summary>
+          ///  remove instance from asset
+          /// </summary>
+          public void RemoveInstanceFromAsset()
+          {
+              if (belongAsset != null)
+              {
+                  Debug.Log( belongAsset._soundSources.Count);
+                  belongAsset._soundSources.Remove(AudioID);
+              }
+          }
     }
 }
