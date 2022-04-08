@@ -134,11 +134,13 @@ MonoBehaviour:
   draggingDrag: 0
   idleDrag: 0.5
   itemRunningState: 0
+  itemHeight: 0
   _shatterredPrefab: {fileID: 5024039210308459995, guid: a4cb79ae74e4d814cb91160c8f2ac9db, type: 3}
   _crackeddMaterial: {fileID: 2100000, guid: 0a755b27622c02245988abd8bbf361c7, type: 2}
   _shatterredMaterial: {fileID: 2100000, guid: 83bc1cc8c1aa51443a6cb813e304f005, type: 2}
   _crackedSound: {fileID: 11400000, guid: 724ffe63ab88ed44781ff877e1dff53c, type: 2}
   _shatterredSound: {fileID: 11400000, guid: 8b1c909050996dd45923e0a918f1004e, type: 2}
+  movementControl: 2
 --- !u!114 &2351794430295090909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,4 +201,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundPriority: -25
   onCollisionSound: {fileID: 11400000, guid: bbb5271823b7f614b8089956a309c5e2, type: 2}
-  speedLimit: 0.1
+  speedLimit: 0.4

@@ -200,10 +200,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             // in water : tween first 
             if (transform.position.y < seaPlaneY )
             {
-                //spawnPosition.y = transform.position.y;
+                spawnPosition.y = Mathf.Clamp(transform.position.y, -0.8f, -0.6f);
                 swimTimer = Mathf.PI;
                 ChangeMovementControl(MovementControl.TWEEN);
-                var  newPosY = Mathf.Clamp(transform.position.y, -1f, -0.6f);
+                //var  newPosY = Mathf.Clamp(transform.position.y, -1f, -0.6f);
                 transform.DOMoveY(spawnPosition.y, 1f).OnComplete(() =>
                 {
                     ChangeMovementControl(MovementControl.NONE);
