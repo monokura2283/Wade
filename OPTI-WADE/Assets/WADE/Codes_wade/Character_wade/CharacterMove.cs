@@ -79,10 +79,19 @@ namespace WADE.Codes_wade.Character_wade
 
             if (_isWalking)
             {
-                walkingSoundAudioSource.volume = Mathf.Lerp(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
+                if (outWaterHeight < transform.position.y)//stop sound if out of water
+                {
+                    walkingSoundAudioSource.volume = Mathf.Lerp(walkingSoundAudioSource.volume, 0, 0.1f);
+                }
+                else
+                {
+                    walkingSoundAudioSource.volume = Mathf.Lerp(walkingSoundAudioSource.volume, _isWalking ? 1 : 0, 0.1f);
+                }
+                
                 //vfx
                 if (outWaterHeight >= transform.position.y)
                 {
+                    
                     if (!characterWave.isPlaying)
                     {
                         characterWave.Play();
