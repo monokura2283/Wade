@@ -84562,7 +84562,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 518757039}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.692, y: 0.1965, z: -0.3101425}
+  m_LocalPosition: {x: 1.743, y: 0.193, z: -0.3101425}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 335750545}
@@ -199850,6 +199850,7 @@ MonoBehaviour:
   handGroup: {fileID: 964368344}
   handWavesLeft: {fileID: 963674067}
   handWavesRight: {fileID: 4600021282055751178}
+  depression: {fileID: 58793602}
   upperTrigger2: {fileID: 1562813778}
   lowerTrigger2: {fileID: 458851498}
 --- !u!54 &1352581364

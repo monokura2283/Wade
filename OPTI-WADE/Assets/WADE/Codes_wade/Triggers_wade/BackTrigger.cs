@@ -13,7 +13,7 @@ public class BackTrigger : MonoBehaviour
     public GameObject handGroup;
     public GameObject handWavesLeft;
     public GameObject handWavesRight;
-
+    public GameObject depression;
     public GameObject upperTrigger2;
 
     public GameObject lowerTrigger2;
@@ -46,6 +46,8 @@ public class BackTrigger : MonoBehaviour
             handGroup.SetActive(false);
             handWavesRight.SetActive(false);
             handWavesLeft.SetActive(false);
+            
+            depression.SetActive(false);
 
             WADECharacterController.Instance.CanManualTurn = true;
             print("can go back now");

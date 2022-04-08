@@ -49,6 +49,11 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
         //todo: need to be called when stage is cleared
         public void ResumePlayer()
         {
+            // first set not moving
+            if (_player == null)
+            {
+                _player = WADEGameMain.Instance.WadeCharacterController;
+            }
             //resume player 
             _player.Mover.EnableMovement();
             Destroy(gameObject);
