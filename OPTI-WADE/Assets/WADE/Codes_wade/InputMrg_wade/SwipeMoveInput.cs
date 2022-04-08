@@ -1,17 +1,25 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.Events;
 using Vector2 = UnityEngine.Vector2;
 
-namespace WADE.Codes.InputMrg
+namespace WADE.Codes_wade.InputMrg_wade
 {
     public class SwipeMoveInput : MonoBehaviour {
 
         private Vector2 startTouchPosition, swipeDelta;
         private bool tap , swipeLeft, swipeRight = false;
-        [SerializeField] private float DeadzoneRange = 125f;
+        private float DeadzoneRange = 125f;
         public bool isDragging { get; set; }
         public UnityEvent SwipeLeftEvent = new UnityEvent();
         public UnityEvent SwipeRightEvent = new UnityEvent();
+
+
+        private void Start()
+        {
+            
+        }
+
 
         // Update is called once per frame
         private void Update()
@@ -60,7 +68,7 @@ namespace WADE.Codes.InputMrg
                     swipeDelta = (Vector2) Input.mousePosition - startTouchPosition;
                 }
             }
-
+            Debug.Log(swipeDelta.magnitude);
             if (swipeDelta.magnitude > DeadzoneRange)
             {
                 float x = swipeDelta.x;
@@ -68,7 +76,6 @@ namespace WADE.Codes.InputMrg
                     if (x < 0)
                     {
                         swipeLeft = true;
-                        Debug.Log("Swipe Left"); 
                         SwipeLeftEvent.Invoke();
                     }
                     else

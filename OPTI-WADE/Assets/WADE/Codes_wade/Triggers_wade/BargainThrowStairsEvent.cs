@@ -10,6 +10,7 @@ using WADE.Codes.Gameplay;
 using WADE.Codes.InputMrg;
 using WADE.Codes.SoundSystem;
 using WADE.Codes_wade.Gameplay_wade;
+using WADE.Codes_wade.InputMrg_wade;
 using WADE.Codes_wade.SoundSystem_wade;
 
 namespace WADE.Codes.Triggers
