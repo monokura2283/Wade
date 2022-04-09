@@ -18,6 +18,12 @@ namespace WADE.Codes_wade.Character_wade
             transform.localPosition = Vector3.zero;
             transform.localRotation = Quaternion.identity;
         }
+        
+        void FixedUpdate()
+        {
+            transform.localPosition = Vector3.zero;
+            transform.localRotation = Quaternion.identity;
+        }
     }
 }
 
