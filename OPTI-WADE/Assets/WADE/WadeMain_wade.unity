@@ -251231,6 +251231,14 @@ PrefabInstance:
       propertyPath: ColorModule.gradient.maxGradient.m_NumAlphaKeys
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 4582784555501605056, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: _EditorDrawSetup
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5737756252585542307, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
+      propertyPath: m_AngularZLimit.limit
+      value: 14.449943
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3a11a6a21372874ba71a9c1a63d73f3, type: 3}
 --- !u!114 &1633058232 stripped
