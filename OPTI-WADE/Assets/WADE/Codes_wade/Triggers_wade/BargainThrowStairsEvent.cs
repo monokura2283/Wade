@@ -9,6 +9,7 @@ using WADE.Codes.Character;
 using WADE.Codes.Gameplay;
 using WADE.Codes.InputMrg;
 using WADE.Codes.SoundSystem;
+using WADE.Codes_wade.Character_wade;
 using WADE.Codes_wade.Gameplay_wade;
 using WADE.Codes_wade.InputMrg_wade;
 using WADE.Codes_wade.SoundSystem_wade;
@@ -100,7 +101,8 @@ namespace WADE.Codes.Triggers
           handsGroup.transform.DOMoveY(-0.2f, 3f).SetEase(Ease.OutBack).SetDelay(5.5f).OnComplete(() =>
           {
               bargainStageCamera.gameObject.SetActive(false);
-              WADECharacterController.Instance.transform.parent = hand0.transform;
+              //WADECharacterController.Instance.transform.parent = hand0.transform;
+              WADECharacterController.Instance.GetComponent<OnHandCharacter>().EnableSyncWithHand();
           });
           
           // first set not moving

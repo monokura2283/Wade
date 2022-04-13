@@ -4,6 +4,7 @@ using UnityEngine.Events;
 using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using WADE.Codes.Triggers;
+using WADE.Codes_wade.Character_wade;
 using WADE.Codes_wade.SoundSystem_wade;
 using WADE.Codes_wade.Triggers_wade;
 
@@ -56,7 +57,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             {
                 var player = WADECharacterController.Instance;
                 player.Mover.EnableMovement();
-                player.transform.SetParent(null);
+                //player.transform.SetParent(null);
+                player.GetComponent<OnHandCharacter>().DisableSyncWithHand();
                 //disable trigger and balance
                 bargainThrowStairsEvent.gameObject.SetActive(false);
                 bargainTriggerEvent.gameObject.SetActive(false);
