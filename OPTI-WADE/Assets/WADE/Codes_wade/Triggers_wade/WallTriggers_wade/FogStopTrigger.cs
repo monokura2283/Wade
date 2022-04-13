@@ -89,6 +89,7 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
             {
                 _player.Mover.MoveForwardFailed();
             }
+            print(111);
         } 
         
         private void OnSwipeLEvent()
@@ -146,7 +147,7 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
         void CleanAllEvents()
         {
             _swipe.SwipeRightEvent.RemoveListener(OnSwipeREvent);
-            _swipe.SwipeRightEvent.RemoveListener(OnSwipeLEvent);
+            _swipe.SwipeLeftEvent.RemoveListener(OnSwipeLEvent);
             MessageManager.RemoveListener(eventName,ClearFogMessage);
         }
 

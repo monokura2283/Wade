@@ -60,7 +60,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 //player.transform.SetParent(null);
                 player.GetComponent<OnHandCharacter>().DisableSyncWithHand();
                 //disable trigger and balance
-                bargainThrowStairsEvent.gameObject.SetActive(false);
+                Destroy(bargainThrowStairsEvent.gameObject);
                 bargainTriggerEvent.gameObject.SetActive(false);
                 //todo: disable interaction with all feathers & change mat
                 foreach (var child in leftHand.onHandFeathers)
@@ -113,7 +113,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                         break;
                     case BalanceStatus.Balanced:
                         leftHand.UpdateLocalPosition((maxHeight + minHeight)/2f, ()=> OnBalancedEvent?.Invoke());
-                        rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f, ()=> OnBalancedEvent?.Invoke());
+                        rightHand.UpdateLocalPosition((maxHeight + minHeight)/2f);
                         break;
                 }
             }

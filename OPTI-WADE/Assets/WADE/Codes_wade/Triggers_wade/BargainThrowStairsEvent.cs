@@ -113,7 +113,7 @@ namespace WADE.Codes.Triggers
 
           _player.Mover.DisableMovement();
           AddSwipeEvents();
-
+          
       }
       
 
@@ -124,6 +124,7 @@ namespace WADE.Codes.Triggers
       private void OnSwipeREvent()
       {
           _player.Mover.MoveForwardFailed();
+          print(1000);
       } 
         
       private void OnSwipeLEvent()
@@ -174,7 +175,7 @@ namespace WADE.Codes.Triggers
       void CleanAllEvents()
       {
           _swipe.SwipeRightEvent.RemoveListener(OnSwipeREvent);
-          _swipe.SwipeRightEvent.RemoveListener(OnSwipeLEvent);
+          _swipe.SwipeLeftEvent.RemoveListener(OnSwipeLEvent);
       }
 
       #endregion

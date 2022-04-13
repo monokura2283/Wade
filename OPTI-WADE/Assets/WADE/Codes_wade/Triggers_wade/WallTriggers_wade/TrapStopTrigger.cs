@@ -114,7 +114,7 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
         void CleanAllEvents()
         {
             _swipe.SwipeRightEvent.RemoveListener(OnSwipeREvent);
-            _swipe.SwipeRightEvent.RemoveListener(OnSwipeLEvent);
+            _swipe.SwipeLeftEvent.RemoveListener(OnSwipeLEvent);
         }
 
         #endregion
