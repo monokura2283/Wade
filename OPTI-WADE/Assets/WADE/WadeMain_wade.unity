@@ -57189,6 +57189,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioMixer: {fileID: 24100000, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
+  sampleDataLength: 64
+  loudnessMultiply: 10
 --- !u!82 &329150433
 AudioSource:
   m_ObjectHideFlags: 0
@@ -140300,8 +140302,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feac45fc153d6f8428d07e884278dd23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  heartBeatIntensity: 0
   pushBackPositionMark: {fileID: 274459905}
   absorbParticles: {fileID: 407257755}
+  bgsControl: {fileID: 329150432}
   pushBackSoundEvent: {fileID: 11400000, guid: a66e521c779f3f74593301878b8a1e17, type: 2}
   holdingSoundEvent: {fileID: 11400000, guid: 301b71a19bdc4df4dadb7dd2f2caa6d2, type: 2}
   distortionOri: 0
@@ -165878,8 +165882,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feac45fc153d6f8428d07e884278dd23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  heartBeatIntensity: 0
   pushBackPositionMark: {fileID: 1571258416}
   absorbParticles: {fileID: 1925545976}
+  bgsControl: {fileID: 329150432}
   pushBackSoundEvent: {fileID: 11400000, guid: a66e521c779f3f74593301878b8a1e17, type: 2}
   holdingSoundEvent: {fileID: 11400000, guid: 301b71a19bdc4df4dadb7dd2f2caa6d2, type: 2}
   distortionOri: 0
@@ -312143,8 +312149,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feac45fc153d6f8428d07e884278dd23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  heartBeatIntensity: 0
   pushBackPositionMark: {fileID: 1933544193}
   absorbParticles: {fileID: 1102472374}
+  bgsControl: {fileID: 329150432}
   pushBackSoundEvent: {fileID: 11400000, guid: a66e521c779f3f74593301878b8a1e17, type: 2}
   holdingSoundEvent: {fileID: 11400000, guid: 301b71a19bdc4df4dadb7dd2f2caa6d2, type: 2}
   distortionOri: 0
@@ -385995,8 +386003,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feac45fc153d6f8428d07e884278dd23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  heartBeatIntensity: 0
   pushBackPositionMark: {fileID: 1363367204}
   absorbParticles: {fileID: 1998006238}
+  bgsControl: {fileID: 329150432}
   pushBackSoundEvent: {fileID: 11400000, guid: a66e521c779f3f74593301878b8a1e17, type: 2}
   holdingSoundEvent: {fileID: 11400000, guid: 301b71a19bdc4df4dadb7dd2f2caa6d2, type: 2}
   distortionOri: 0
@@ -386199,8 +386209,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feac45fc153d6f8428d07e884278dd23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  heartBeatIntensity: 0
   pushBackPositionMark: {fileID: 479434800}
   absorbParticles: {fileID: 1031288107}
+  bgsControl: {fileID: 329150432}
   pushBackSoundEvent: {fileID: 11400000, guid: a66e521c779f3f74593301878b8a1e17, type: 2}
   holdingSoundEvent: {fileID: 11400000, guid: 301b71a19bdc4df4dadb7dd2f2caa6d2, type: 2}
   distortionOri: 0

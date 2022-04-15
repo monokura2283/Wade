@@ -14,6 +14,21 @@ namespace WADE.Codes.SoundCtrl
 
         private WADEGameMain _gameMain;
         private bool isLoaded;
+        
+        
+        
+        
+
+        public int sampleDataLength = 1024;
+        public float loudnessMultiply = 10f;
+        
+        private float currentUpdateTime = 0f;
+ 
+        private float clipLoudness;
+        private float clipLoudness_lastframe;
+        private float[] clipSampleData;
+        
+        
         // Start is called before the first frame update
         void Start()
         {
@@ -24,11 +39,14 @@ namespace WADE.Codes.SoundCtrl
             spaceAudioSource = audioSources[3];
             _gameMain = WADEGameMain.Instance;
             isLoaded = true;
+            
+            clipSampleData = new float[sampleDataLength];
         }
 
         void Update()
         {
             UpdateCharacterSound();
+            print(GetHeartBeatLoudness());
         }
 
         
@@ -50,6 +68,31 @@ namespace WADE.Codes.SoundCtrl
                 heartbeatAudioSource.volume = Mathf.Lerp(heartbeatAudioSource.volume, 1f, 0.8f);
                 underwaterAudioSource.volume = Mathf.Lerp(underwaterAudioSource.volume, 1f, 0.8f);
             }
+        }
+
+
+        private float attenuation = 0.95f;
+        public float GetHeartBeatLoudness()
+        {
+            clipLoudness_lastframe = clipLoudness;
+            currentUpdateTime = 0f;
+            heartbeatAudioSource.clip.GetData(clipSampleData,
+                heartbeatAudioSource
+                    .timeSamples); //I read 1024 samples, which is about 80 ms on a 44khz stereo clip, beginning at the current sample position of the clip.
+            clipLoudness = 0f;
+            foreach (var sample in clipSampleData)
+            {
+                clipLoudness += Mathf.Abs(sample);
+            }
+
+            clipLoudness /= sampleDataLength; //clipLoudness is what you are looking for
+
+            if (clipLoudness < clipLoudness_lastframe)
+            {
+                clipLoudness = Mathf.Max(clipLoudness, clipLoudness_lastframe * attenuation);
+            }
+            
+            return clipLoudness * loudnessMultiply;
         }
     }
 }

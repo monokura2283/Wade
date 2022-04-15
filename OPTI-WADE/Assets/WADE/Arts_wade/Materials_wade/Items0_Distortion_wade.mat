@@ -84,10 +84,13 @@ Material:
     - _DstBlend: 0
     - _FadeToWhite: 0
     - _Frequency: 3
+    - _FresnelPower: 0
+    - _FresnelScale: 0
     - _GlossMapScale: 0.84
     - _Glossiness: 0.5
     - _GlossyReflections: 1
     - _HeartBeatDistortion: 0.04
+    - _HeartBeatIntensity: 0
     - _Metallic: 0
     - _Mode: 0
     - _NoiseScale: 10

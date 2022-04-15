@@ -4,12 +4,16 @@ using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using DG.Tweening;
 using WADE.Codes.Gameplay;
+using WADE.Codes.SoundCtrl;
 using WADE.Codes_wade.SoundSystem_wade;
 
 namespace WADE.Codes.ItemsCtrl.Accept
 {
     public class AcceptanceItemBodyCtrl : MonoBehaviour
     {
+        [SerializeField]
+        public float heartBeatIntensity = 0;
+        
         #region component
         private Rigidbody _rigidbody;
         private Collider _collider;
@@ -20,6 +24,7 @@ namespace WADE.Codes.ItemsCtrl.Accept
         #region attached component
         [SerializeField] private Transform pushBackPositionMark;
         [SerializeField] private ParticleSystem absorbParticles;
+        [SerializeField] private BgsControl bgsControl;
         #endregion
         
         #region sfx
@@ -69,6 +74,16 @@ namespace WADE.Codes.ItemsCtrl.Accept
             _meshRenderer.material.SetFloat("_Dithering", calculatedDithering);
             _meshRenderer.material.SetFloat("_FadeToWhite", calculatedFadeToWhite);
             _meshRenderer.material.SetFloat("_HeartBeatDistortion", 0.04f);
+            heartBeatIntensity = bgsControl.GetHeartBeatLoudness();
+            if (heartBeatIntensity < 0.3f)
+            {
+                heartBeatIntensity = 0;
+            }
+            else
+            {
+                heartBeatIntensity = 1;
+            }
+            _meshRenderer.material.SetFloat("_HeartBeatIntensity", heartBeatIntensity);
         }
 
         private bool absorbing_thisframe = false;
