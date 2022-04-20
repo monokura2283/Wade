@@ -46,7 +46,7 @@ namespace WADE.Codes.SoundCtrl
         void Update()
         {
             UpdateCharacterSound();
-            print(GetHeartBeatLoudness());
+            //print(GetHeartBeatLoudness());
         }
 
         
