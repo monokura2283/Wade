@@ -158,11 +158,11 @@ MonoBehaviour:
     value: 1
   ldrLut:
     overrideState: 1
-    value: {fileID: 2800000, guid: 84b28107eddcb4e478af7ca9f7154f7b, type: 3}
+    value: {fileID: 2800000, guid: d6ce6f8289836bb4d912f0c770f83f2c, type: 3}
     defaultState: 4
   ldrLutContribution:
     overrideState: 1
-    value: 0.56
+    value: 0.3
   temperature:
     overrideState: 0
     value: 0
