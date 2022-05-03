@@ -43,7 +43,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         {
             itemRunningState = ItemGameState.Normal;
             _rigidbody = GetComponent<Rigidbody>();
-            _rigidbody.maxAngularVelocity = 2;
+            _rigidbody.maxAngularVelocity = 3.5f;
             _collider = GetComponent<Collider>();
             _floater = GetComponent<Floater>();
             dragbody = new Dragbody(_rigidbody);

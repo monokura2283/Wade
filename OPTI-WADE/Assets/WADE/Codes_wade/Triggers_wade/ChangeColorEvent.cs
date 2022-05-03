@@ -6,6 +6,7 @@ using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using WADE.Codes_wade.Character_wade;
 using WADE.Codes_wade.SoundSystem_wade;
+using Random = UnityEngine.Random;
 
 namespace WADE.Codes.Triggers
 {
@@ -31,6 +32,17 @@ namespace WADE.Codes.Triggers
 
         [SerializeField] private SoundEventAsset changeToSpaceSound;
         [SerializeField] private SoundEventAsset changeBackSound;
+
+        [SerializeField] private CameraFilterPack_NewGlitch3 _glitch1;
+
+
+        private float glitchCount = 0;
+        private float glitchCountLimitCurrent = 1f;
+        private float glitchCountLimitMax = 15f;
+        private float glitchCountLimitMin = 5f;
+        private float glitchPeriodMax = 0.8f;
+        private float glitchPeriodMin = 0.2f;
+        
         // Start is called before the first frame update
         void Start()
         {
@@ -40,7 +52,16 @@ namespace WADE.Codes.Triggers
         // Update is called once per frame
         void Update()
         {
-        
+            if (glitchCount < glitchCountLimitCurrent)
+            {
+                glitchCount += Time.deltaTime;
+            }
+            else
+            {
+                glitchCount = 0;
+                ShowGlitch(Random.Range(glitchPeriodMin,glitchPeriodMax));
+                glitchCountLimitCurrent = Random.Range(glitchCountLimitMin, glitchCountLimitMax);
+            }
         }
 
         private void OnTriggerEnter(Collider other)
@@ -67,49 +88,85 @@ namespace WADE.Codes.Triggers
             isColored = _isColored;
             if (_isColored)
             {
-                //change pp
-                ColorProcessingGlobal.SetActive(true);
-                BWProcessing.SetActive(false);
-                //change fog
-                RenderSettings.fogColor = new Color(121f/255f,147f/255f,173f/255f,1f);
-                RenderSettings.fogDensity = 0.05f;
-                //change mat
-                Ocean_Plane.GetComponent<MeshRenderer>().material = Ocean_Plane_Material;
-                Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_Material;
-                //hide space bg
-                SpaceBg.SetActive(false);
+                ChangePostProcessingAndMaterial();
                 //sfx
                 SoundManager.PlayAudio(changeBackSound, transform);
                 
-                //change light
-                lightOri.SetActive(true);
-                lightAfter.SetActive(false);
+                
             }
             else
             {
-                //change pp
-                ColorProcessingGlobal.SetActive(false);
-                BWProcessing.SetActive(true);
-                //change fog
-                RenderSettings.fogColor = new Color(17f/255f,17f/255f,17f/255f,1f);
-                RenderSettings.fogDensity = 0.1f;
-                //change mat
-                Ocean_Plane.GetComponent<MeshRenderer>().material = Ocean_Plane_AfterMaterial;
-                Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_AfterMaterial;
-                //show space bg
-                SpaceBg.SetActive(true);
+                ChangeBackPostProcessingAndMaterial();
                 //sfx
                 SoundManager.PlayAudio(changeToSpaceSound, transform);
-            
-                //change light
-                lightOri.SetActive(false);
-                lightAfter.SetActive(true);
-            
-                //gameObject.GetComponent<Collider>().enabled = false;
+
             }
+        }
+
+        void ChangePostProcessingAndMaterial()
+        {
+            //change pp
+            ColorProcessingGlobal.SetActive(true);
+            BWProcessing.SetActive(false);
+            //change fog
+            RenderSettings.fogColor = new Color(121f/255f,147f/255f,173f/255f,1f);
+            RenderSettings.fogDensity = 0.05f;
+            //change mat
+            Ocean_Plane.GetComponent<MeshRenderer>().material = Ocean_Plane_Material;
+            Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_Material;
+            //hide space bg
+            SpaceBg.SetActive(false);
+            //change light
+            lightOri.SetActive(true);
+            lightAfter.SetActive(false);
+        }
+
+        void ChangeBackPostProcessingAndMaterial()
+        {
+            //change pp
+            ColorProcessingGlobal.SetActive(false);
+            BWProcessing.SetActive(true);
+            //change fog
+            RenderSettings.fogColor = new Color(17f/255f,17f/255f,17f/255f,1f);
+            RenderSettings.fogDensity = 0.1f;
+            //change mat
+            Ocean_Plane.GetComponent<MeshRenderer>().material = Ocean_Plane_AfterMaterial;
+            Ocean_Upper.GetComponent<MeshRenderer>().material = Ocean_Upper_AfterMaterial;
+            //show space bg
+            SpaceBg.SetActive(true);
+                        
+            //change light
+            lightOri.SetActive(false);
+            lightAfter.SetActive(true);
             
+            //gameObject.GetComponent<Collider>().enabled = false;
+        }
+
+        public void ShowGlitch(float time)
+        {
+            if(!isColored)return;
             
+            //todo: show space suit
+            _glitch1.enabled = true;
+            //ChangeBackPostProcessingAndMaterial();
+
+            StartCoroutine(DelayToEndGlitch(time));
+        }
+
+        public void HideGlith()
+        {
+            if(!isColored)return;
             
+            //todo: hide space suit
+            _glitch1.enabled = false;
+            //ChangePostProcessingAndMaterial();
+        }
+
+        IEnumerator DelayToEndGlitch(float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            HideGlith();
+
         }
     }
 }

@@ -9,7 +9,7 @@ namespace WADE.Codes_wade.InputMrg_wade
 
         private Vector2 startTouchPosition, swipeDelta;
         private bool tap , swipeLeft, swipeRight = false;
-        private float DeadzoneRange = 50f;
+        private float DeadzoneRange = 10f;
         public bool isDragging { get; set; }
         public UnityEvent SwipeLeftEvent = new UnityEvent();
         public UnityEvent SwipeRightEvent = new UnityEvent();
