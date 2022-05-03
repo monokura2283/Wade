@@ -312829,6 +312829,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SCShader: {fileID: 4800000, guid: c02e11c746346e0468f8a717d460ba5f, type: 3}
+  TimeX: 2.183305
   __Speed: 1
   _RedFade: 1
 --- !u!114 &155313218028100233
