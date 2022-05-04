@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Vendara
+  m_Name: Vendara_wade
   m_Shader: {fileID: 4800000, guid: a65d9b2fb82f9c94c84d73a487cf0613, type: 3}
   m_ShaderKeywords: _ENABLEATMOSPHERE_ON _ENABLECITIES_ON _ENABLECLOUDS_ON _ENABLEWATER_ON
   m_LightmapFlags: 4

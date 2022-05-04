@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Teratoma Atmosphere
+  m_Name: Tokcitee Atmosphere_wade
   m_Shader: {fileID: 4800000, guid: f10d4a409c3ad3841834bf3c21c673ea, type: 3}
   m_ShaderKeywords: _BLENDMODE_ADD _DISABLE_SSR _ENABLEATMOSPHERE1_ON _ENABLEATMOSPHERE_ON
     _ENABLECITIES1_ON _ENABLECITIES_ON _ENABLECLOUDS1_ON _ENABLECLOUDS_ON _ENABLEWATER1_ON
@@ -206,7 +206,7 @@ Material:
     - _ZTestTransparent: 4
     - _ZWrite: 1
     m_Colors:
-    - _AtmosphereColor: {r: 3.5086007, g: 1.4473493, b: 0.9184818, a: 0}
+    - _AtmosphereColor: {r: 0.04019608, g: 0.04117647, b: 0.043137256, a: 1}
     - _AtmosphereColor1: {r: 0.3764706, g: 1.027451, b: 1.498039, a: 0}
     - _BaseColormodifier: {r: 1, g: 1, b: 1, a: 0}
     - _BaseColormodifier1: {r: 1, g: 1, b: 1, a: 0}
@@ -227,3 +227,4 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _WaterColor: {r: 0.14470401, g: 0.22769603, b: 0.266, a: 0.18039216}
     - _WaterColor1: {r: 0.28235298, g: 0.44313726, b: 0.517647, a: 0}
+  m_BuildTextureStacks: []

@@ -7,9 +7,9 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Teratoma
+  m_Name: Tokcity_wade
   m_Shader: {fileID: 4800000, guid: a65d9b2fb82f9c94c84d73a487cf0613, type: 3}
-  m_ShaderKeywords: _ENABLEATMOSPHERE_ON _ENABLECLOUDS_ON _ENABLEWATER_ON
+  m_ShaderKeywords: _ENABLEATMOSPHERE_ON _ENABLECITIES_ON _ENABLECLOUDS_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -40,7 +40,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ColorTexture:
-        m_Texture: {fileID: 2800000, guid: 4aefb4ae25ad36044b51cf60e0679329, type: 3}
+        m_Texture: {fileID: 2800000, guid: 53991c0a8e2772149a1bb3115cd55f78, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -80,11 +80,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NecessaryWaterMask:
-        m_Texture: {fileID: 2800000, guid: 7cf225258879cb44ead89cbe51d10201, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9f853deac76cb8f44b1335b0e49f08b5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Normals:
-        m_Texture: {fileID: 2800000, guid: 37320dea29dca3f48b6cba00c6a12528, type: 3}
+        m_Texture: {fileID: 2800000, guid: 211ca7646669c754883f92a8c7fcbed7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -119,7 +119,7 @@ Material:
     - _AlphaSrcBlend: 1
     - _BlendMode: 1
     - _BumpScale: 1
-    - _CitiesDetail: 1.3
+    - _CitiesDetail: 6.5
     - _CitiesSharpness: 1
     - _Citiesoffset: 0
     - _CloudSpeed: 2
@@ -132,15 +132,15 @@ Material:
     - _DoubleSidedNormalMode: 2
     - _DstBlend: 0
     - _EnableAtmosphere: 1
-    - _EnableCities: 0
+    - _EnableCities: 1
     - _EnableClouds: 1
     - _EnableLandLava: 0
-    - _EnableWater: 1
+    - _EnableWater: 0
     - _EnumFloat: 1
     - _ExteriorIntensity: 0.38
-    - _ExteriorSize: 0.25
-    - _FadeEndValue: -0.2
-    - _FadeStartValue: 7
+    - _ExteriorSize: 0.254
+    - _FadeEndValue: 1.84
+    - _FadeStartValue: 8.3
     - _Float10: 1
     - _ForceExterior: 0
     - _GlossMapScale: 1
@@ -150,27 +150,27 @@ Material:
     - _IlluminationBoost: 1
     - _IlluminationSmoothness: 4
     - _InteriorIntensity: 1
-    - _InteriorSize: -1.05
+    - _InteriorSize: -1.64
     - _Metallic: 0
     - _Mode: 0
     - _NormalsIntensity: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
     - _ReceivesSSR: 0
-    - _ReliefIntensity: 0.29
-    - _ReliefSmoothness: 2.11
+    - _ReliefIntensity: 0.3
+    - _ReliefSmoothness: 2.24
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
     - _ShadowMatteFilter: 2.006836
     - _ShadowsIntensity: 1
     - _ShadowsOffset: 0.0008
-    - _ShadowsSharpness: 0
+    - _ShadowsSharpness: 3.95
     - _ShadowsXOffset: -0.001
     - _ShadowsYOffset: 0.0084
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
-    - _SpecularIntensity: 0
-    - _SpecularSharpness: 0.518
+    - _SpecularIntensity: 0.475
+    - _SpecularSharpness: 1
     - _SpecularSize: 1
     - _SrcBlend: 1
     - _StencilRef: 0
@@ -194,25 +194,25 @@ Material:
     - _ZTestTransparent: 4
     - _ZWrite: 1
     m_Colors:
-    - _AtmosphereColor: {r: 0.65882355, g: 0.3840377, b: 0.32216474, a: 0}
+    - _AtmosphereColor: {r: 0.41099998, g: 0.41099998, b: 0.41099998, a: 0}
     - _BaseColormodifier: {r: 1, g: 1, b: 1, a: 0}
-    - _Citiescolor: {r: 0, g: 0, b: 0, a: 0}
+    - _Citiescolor: {r: 6.8676443, g: 3.3032987, b: 2.259455, a: 0}
     - _CloudShadowColor: {r: 0, g: 0.07058821, b: 0.3137255, a: 0}
     - _CloudShadows: {r: 0.05732999, g: 0.1026346, b: 0.315, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorA: {r: 8, g: 5.3193717, b: 3.7277489, a: 0.105882354}
+    - _ColorA: {r: 3.031433, g: 3.031433, b: 3.031433, a: 1}
     - _ColorTransparency: {r: 3.4808812, g: 3.4808812, b: 3.4808812, a: 0.39607844}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _EvenigColor: {r: 0.29799998, g: 0.10836363, b: 0, a: 0}
     - _FadeColor: {r: 0.4745098, g: 0.5764706, b: 0.6784314, a: 1}
     - _FogColor: {r: 0.4745098, g: 0.5764706, b: 0.6784314, a: 1}
-    - _IlluminationAmbient: {r: 0.19107352, g: 0.213, b: 0.16288234, a: 0}
+    - _IlluminationAmbient: {r: 0.098000005, g: 0.07494118, b: 0.06725491, a: 0}
     - _LightSource: {r: 0, g: 100, b: 0, a: 0}
     - _ShadowColor: {r: 0.07063498, g: 0.10829547, b: 0.255, a: 1}
-    - _ShadowColorA: {r: 0.525, g: 0.2672913, b: 0, a: 1}
+    - _ShadowColorA: {r: 0, g: 0, b: 0, a: 0.34117648}
     - _ShadowsColorIntensity: {r: 0.30828, g: 0.62634665, b: 0.734, a: 1}
-    - _SkyblendA: {r: 0.35686275, g: 0.4392157, b: 0.5294118, a: 0.69411767}
+    - _SkyblendA: {r: 0.35585618, g: 0.4388856, b: 0.5283019, a: 0.73333335}
     - _SunsetColor: {r: 0.3685, g: 0.55275, b: 0.737, a: 0}
-    - _WaterColor: {r: 0.7490196, g: 0.47749004, b: 0.34529802, a: 0}
+    - _WaterColor: {r: 0.53900003, g: 0.8605266, b: 1, a: 0}
   m_BuildTextureStacks: []
