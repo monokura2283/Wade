@@ -45,7 +45,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MainWave:
         m_Texture: {fileID: 2800000, guid: e1103212268844d48a9a8792bff138b2, type: 3}
-        m_Scale: {x: 9.82, y: 6.86}
+        m_Scale: {x: 2, y: 2}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
@@ -74,17 +74,17 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
-    - _MainWaveBumpScale: 2
+    - _MainWaveBumpScale: 0
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
     - _Roughness: 0.278
-    - _SSRIntensity: 1
-    - _SSRMaxSampleCount: 12
+    - _SSRIntensity: 0.58
+    - _SSRMaxSampleCount: 30
     - _SSRMaxSampleDistance: 12
-    - _SSRSampleStep: 20
-    - _SecondWaveBumpScale: 2
+    - _SSRSampleStep: 4
+    - _SecondWaveBumpScale: 0.19
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SpecularIntensity: 2.98
@@ -99,9 +99,9 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _MainWaveTilingOffset: {r: 6, g: 6, b: 1.76, a: 0.5}
-    - _SecondWaveTilingOffset: {r: 24, g: 24, b: -1, a: 1.22}
-    - _ThirdWaveTilingOffset: {r: 12, g: 12, b: -2, a: -2.25}
-    - _WaterBaseColor: {r: 0.1802539, g: 0.40281242, b: 0.5849056, a: 1}
+    - _MainWaveTilingOffset: {r: 2, g: 2, b: 10, a: 1}
+    - _SecondWaveTilingOffset: {r: 3, g: 0.31, b: 1, a: 1}
+    - _ThirdWaveTilingOffset: {r: 5, g: 0.2, b: 4, a: 1}
+    - _WaterBaseColor: {r: 0.3490566, g: 0.19593272, b: 0.23049049, a: 1}
     - _WaterMuddyColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

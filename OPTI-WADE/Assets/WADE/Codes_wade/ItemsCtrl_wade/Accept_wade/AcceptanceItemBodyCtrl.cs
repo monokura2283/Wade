@@ -3,6 +3,7 @@ using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using DG.Tweening;
+using MoreMountains.NiceVibrations;
 using WADE.Codes.Gameplay;
 using WADE.Codes.SoundCtrl;
 using WADE.Codes_wade.SoundSystem_wade;
@@ -187,7 +188,9 @@ namespace WADE.Codes.ItemsCtrl.Accept
                 StartCoroutine(DelayToEnableCollision(0.4f));
                 WADECharacterController.Instance.Mover.PushBack(pushBackPositionMark.position.x);
                 //sfx
-                SoundManager.PlayAudio(pushBackSoundEvent);
+                SoundManager.PlayAudio(pushBackSoundEvent, 4f);
+                //VIB
+                MMVibrationManager.Haptic(HapticTypes.HeavyImpact);
             }
         }
 

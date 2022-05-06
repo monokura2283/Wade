@@ -104,7 +104,9 @@ Shader "Hovl/Particles/Add_CenterGlow"
 					#endif
 					o.color = v.color;
 					o.texcoord = v.texcoord;
+
 					UNITY_TRANSFER_FOG(o,o.vertex);
+					
 					return o;
 				}
 
@@ -141,7 +143,9 @@ Shader "Hovl/Particles/Add_CenterGlow"
 					float4 clampResult40 = clamp( ( tex2DNode33 * clampResult38 ) , float4( 0,0,0,0 ) , float4( 1,1,1,1 ) );		
 
 					fixed4 col = ( lerp(temp_output_30_0,( temp_output_30_0 * clampResult40 ),_Usecenterglow) * _Emission );
-					UNITY_APPLY_FOG_COLOR(i.fogCoord, col, fixed4(0,0,0,1));
+					float3 worldPos = mul (unity_ObjectToWorld, i.vertex).xyz;
+					//col.a = ( worldPos.y - 0.0 > -0.2 ? col.a : 0.0 );
+					//UNITY_APPLY_FOG_COLOR(i.fogCoord, col, fixed4(0,0,0,1));
 					return col;
 				}
 				ENDCG 
