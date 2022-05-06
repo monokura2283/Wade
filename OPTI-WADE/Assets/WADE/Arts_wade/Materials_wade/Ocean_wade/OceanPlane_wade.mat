@@ -102,6 +102,6 @@ Material:
     - _MainWaveTilingOffset: {r: 2, g: 2, b: 10, a: 1}
     - _SecondWaveTilingOffset: {r: 3, g: 0.31, b: 1, a: 1}
     - _ThirdWaveTilingOffset: {r: 5, g: 0.2, b: 4, a: 1}
-    - _WaterBaseColor: {r: 0.3490566, g: 0.19593272, b: 0.23049049, a: 1}
+    - _WaterBaseColor: {r: 0.22160201, g: 0.045923818, b: 0.2264151, a: 1}
     - _WaterMuddyColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

@@ -150,6 +150,6 @@ Material:
     - _WaterDeepColor: {r: 0, g: 0, b: 0, a: 1}
     - _WaterFoamColor: {r: 0.08271034, g: 0.11258228, b: 0.16037738, a: 1}
     - _WaterMuddyColor: {r: 1, g: 1, b: 1, a: 1}
-    - _WaterShallowColor: {r: 0.3490566, g: 0.12019401, b: 0.21173918, a: 1}
+    - _WaterShallowColor: {r: 0.2830189, g: 0.009344969, b: 0.1178708, a: 1}
     - _WaveDirection: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
