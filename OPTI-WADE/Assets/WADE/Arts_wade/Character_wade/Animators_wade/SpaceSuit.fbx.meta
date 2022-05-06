@@ -1,8 +1,11 @@
 fileFormatVersion: 2
 guid: 362b9ae3d2f6bbb44b08b2d07ef2448c
 ModelImporter:
-  serializedVersion: 20200
-  internalIDToNameTable: []
+  serializedVersion: 21202
+  internalIDToNameTable:
+  - first:
+      74: 1827226128182048838
+    second: Take 001
   externalObjects: {}
   materials:
     materialImportMode: 2
@@ -14,9 +17,16 @@ ModelImporter:
     bakeSimulation: 0
     resampleCurves: 1
     optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
     motionNodeName: 
     rigImportErrors: 
-    rigImportWarnings: 
+    rigImportWarnings: "Copied Avatar Rig Configuration mis-match. Bone length in
+      copied configuration does not match position in animation file:\n\t'joint4'
+      : position error = 2.399018 mm\n\t'joint8' : position error = 2.640339 mm\n\t'joint9'
+      : position error = 1.262780 mm\n\t'joint12' : position error = 1.808984 mm\n\t'joint17'
+      : position error = 2.043103 mm\n\t'joint23' : position error = 1.956079 mm\n\t'joint27'
+      : position error = 2.139826 mm\n\t'joint28' : position error = 2.070057 mm\n\t'joint31'
+      : position error = 1.230667 mm\n\t'joint32' : position error = 1.124418 mm\n"
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -43,6 +53,7 @@ ModelImporter:
     importBlendShapes: 1
     importCameras: 1
     importLights: 1
+    nodeNameCollisionStrategy: 0
     fileIdsGeneration: 2
     swapUVChannels: 0
     generateSecondaryUV: 0
@@ -54,6 +65,7 @@ ModelImporter:
     skinWeightsMode: 0
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
+    optimizeBones: 1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
