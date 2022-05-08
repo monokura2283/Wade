@@ -35,6 +35,9 @@ namespace WADE.Codes.Triggers
 
         [SerializeField] private CameraFilterPack_NewGlitch3 _glitch1;
 
+        [SerializeField] private GameObject humanMesh;
+        [SerializeField] private GameObject spacesuitMesh;
+        [SerializeField] private GameObject spacesuitBackpackMesh;
 
         private float glitchCount = 0;
         private float glitchCountLimitCurrent = 1f;
@@ -85,7 +88,9 @@ namespace WADE.Codes.Triggers
         public void ChangeColor(bool _isColored)
         {
             if (_isColored == isColored) return;
+            HideGlith();
             isColored = _isColored;
+            HideGlith();
             if (_isColored)
             {
                 ChangePostProcessingAndMaterial();
@@ -105,6 +110,7 @@ namespace WADE.Codes.Triggers
 
         void ChangePostProcessingAndMaterial()
         {
+            
             //change pp
             ColorProcessingGlobal.SetActive(true);
             BWProcessing.SetActive(false);
@@ -119,6 +125,8 @@ namespace WADE.Codes.Triggers
             //change light
             lightOri.SetActive(true);
             lightAfter.SetActive(false);
+            
+            
         }
 
         void ChangeBackPostProcessingAndMaterial()
@@ -138,7 +146,7 @@ namespace WADE.Codes.Triggers
             //change light
             lightOri.SetActive(false);
             lightAfter.SetActive(true);
-            
+
             //gameObject.GetComponent<Collider>().enabled = false;
         }
 
@@ -147,7 +155,12 @@ namespace WADE.Codes.Triggers
             if(!isColored)return;
             
             //todo: show space suit
+            humanMesh.SetActive(true);
+            spacesuitMesh.SetActive(false);
+            spacesuitBackpackMesh.SetActive(false);
+            
             _glitch1.enabled = true;
+
             //ChangeBackPostProcessingAndMaterial();
 
             StartCoroutine(DelayToEndGlitch(time));
@@ -158,6 +171,10 @@ namespace WADE.Codes.Triggers
             if(!isColored)return;
             
             //todo: hide space suit
+            humanMesh.SetActive(false);
+            spacesuitMesh.SetActive(true);
+            spacesuitBackpackMesh.SetActive(true);
+            
             _glitch1.enabled = false;
             //ChangePostProcessingAndMaterial();
         }
