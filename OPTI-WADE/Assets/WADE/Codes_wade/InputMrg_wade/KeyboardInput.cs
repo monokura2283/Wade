@@ -48,6 +48,11 @@ namespace WADE.Codes.InputMrg
             {
                 GameObject.Find("E_ChangeColor").GetComponent<ChangeColorEvent>().ChangeColor(isColored = !isColored);
             }
+            
+            if (Input.GetKeyDown(KeyCode.P))
+            {
+                ScreenCapture.CaptureScreenshot("wade_screenshot_0.png",2);
+            }
         }
     }
 }
