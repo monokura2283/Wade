@@ -45,11 +45,12 @@ namespace WADE.Codes.Triggers
         private float glitchCountLimitMin = 5f;
         private float glitchPeriodMax = 0.8f;
         private float glitchPeriodMin = 0.2f;
-        
+
+        private AudioSource noiseAudioSource;
         // Start is called before the first frame update
         void Start()
         {
-        
+            noiseAudioSource = GetComponent<AudioSource>();
         }
 
         // Update is called once per frame
@@ -97,6 +98,11 @@ namespace WADE.Codes.Triggers
                 //sfx
                 SoundManager.PlayAudio(changeBackSound, transform);
                 
+                humanMesh.SetActive(true);
+                spacesuitMesh.SetActive(false);
+                spacesuitBackpackMesh.SetActive(false);
+
+                
                 
             }
             else
@@ -104,6 +110,10 @@ namespace WADE.Codes.Triggers
                 ChangeBackPostProcessingAndMaterial();
                 //sfx
                 SoundManager.PlayAudio(changeToSpaceSound, transform);
+                
+                humanMesh.SetActive(false);
+                spacesuitMesh.SetActive(true);
+                spacesuitBackpackMesh.SetActive(true);
 
             }
         }
@@ -155,13 +165,16 @@ namespace WADE.Codes.Triggers
             if(!isColored)return;
             
             //todo: show space suit
-            humanMesh.SetActive(true);
-            spacesuitMesh.SetActive(false);
-            spacesuitBackpackMesh.SetActive(false);
+            humanMesh.SetActive(false);
+            spacesuitMesh.SetActive(true);
+            spacesuitBackpackMesh.SetActive(true);
+            
             
             _glitch1.enabled = true;
 
             //ChangeBackPostProcessingAndMaterial();
+            noiseAudioSource.pitch = Random.Range(0.85f, 1f);
+            noiseAudioSource.volume = 0.3f;
 
             StartCoroutine(DelayToEndGlitch(time));
         }
@@ -171,9 +184,11 @@ namespace WADE.Codes.Triggers
             if(!isColored)return;
             
             //todo: hide space suit
-            humanMesh.SetActive(false);
-            spacesuitMesh.SetActive(true);
-            spacesuitBackpackMesh.SetActive(true);
+            humanMesh.SetActive(true);
+            spacesuitMesh.SetActive(false);
+            spacesuitBackpackMesh.SetActive(false);
+
+            noiseAudioSource.volume = 0;
             
             _glitch1.enabled = false;
             //ChangePostProcessingAndMaterial();

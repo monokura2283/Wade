@@ -18,15 +18,15 @@ MonoBehaviour:
   mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
   isRandomVolume: 0
   isRandomPitch: 1
-  randomVolumeRange: {x: 1, y: 1}
-  randomPitchRange: {x: 1, y: 1}
+  randomVolumeRange: {x: 0.4, y: 0.4}
+  randomPitchRange: {x: 0.8, y: 1.2}
   randomPlayType: 1
   limitInsertWay: 0
   maxInstancesCount: 5
   soundRandomProp:
-    isRandomVolume: 1
+    isRandomVolume: 0
     isRandomPitch: 1
-    randomVolumeRange: {x: 3, y: 3}
+    randomVolumeRange: {x: 1, y: 1}
     randomPitchRange: {x: 1, y: 1}
     randomPlayType: 1
   _soundSource:
@@ -44,11 +44,11 @@ MonoBehaviour:
     audioMixer: {fileID: 0}
     max3DDistance: 500
     min3DDistance: 1
-    targetVolume: 3
-    initTargetVolume: 3
+    targetVolume: 4
+    initTargetVolume: 4
     tempFadeSeconds: -1
     fadeInterpolater: 0
-    onFadeStartVolume: 3
+    onFadeStartVolume: 4
     sourceTransform: {fileID: 0}
     clip: {fileID: 8300000, guid: 5ca60e5f85747ba46abc29579dbf7b3b, type: 3}
     mixerGroup: {fileID: -4149222954978829152, guid: 7a864d7bd87b49347b88c7a09e41de09, type: 2}
