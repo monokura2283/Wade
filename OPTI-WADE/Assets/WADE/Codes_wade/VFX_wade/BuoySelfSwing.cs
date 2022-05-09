@@ -14,9 +14,9 @@ namespace WADE.Codes.VFX
         private Vector3 oriRot;
 
         private float timePosCount = 0;
-        private float timePosStep = 0.01f;
+        private float timePosStep = 2f;
         private float timeRotCount = 0;
-        private float timeRotStep = 0.01f;
+        private float timeRotStep = 2f;
 
         // Start is called before the first frame update
         void Start()
@@ -32,8 +32,8 @@ namespace WADE.Codes.VFX
         {
             transform.position = new Vector3(transform.position.x, -Mathf.Cos(timePosCount)*swingPosIntensity+oriPos.y, transform.position.z);
             transform.rotation = Quaternion.Euler(transform.rotation.x, transform.rotation.y, Mathf.Sin(timeRotCount)*swingRotIntensity + oriRot.z);
-            timePosCount += timePosStep;
-            timeRotCount += timeRotStep;
+            timePosCount += timePosStep*Time.deltaTime;
+            timeRotCount += timeRotStep*Time.deltaTime;
         }
     }
 
