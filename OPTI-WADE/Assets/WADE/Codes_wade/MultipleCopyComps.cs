@@ -16,6 +16,7 @@ namespace WADE.Codes_wade.Util_wade
         
         public  void CopyComponents(GameObject s, GameObject d)
         {
+#if UNITY_EDITOR
             var components = s.GetComponents<Component>();
             for (int i = 0; i < components.Length; i++)
             {
@@ -31,7 +32,9 @@ namespace WADE.Codes_wade.Util_wade
                 {
                     CopyComponents(sc.gameObject, dc.gameObject);
                 }
-            }
+            }     
+#endif
+         
         }
     }
 }
