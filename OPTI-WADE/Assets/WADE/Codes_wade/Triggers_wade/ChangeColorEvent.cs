@@ -12,7 +12,7 @@ namespace WADE.Codes.Triggers
 {
     public class ChangeColorEvent : MonoBehaviour
     {
-        private bool isColored = true;
+        [SerializeField]private bool isColored = true;
         [SerializeField]private GameObject ColorProcessingGlobal;
 
         [SerializeField]private GameObject BWProcessing;
@@ -164,6 +164,8 @@ namespace WADE.Codes.Triggers
         {
             if(!isColored)return;
             
+            print(time);
+            
             //todo: show space suit
             humanMesh.SetActive(false);
             spacesuitMesh.SetActive(true);
@@ -176,7 +178,9 @@ namespace WADE.Codes.Triggers
             noiseAudioSource.pitch = Random.Range(0.85f, 1f);
             noiseAudioSource.volume = 0.3f;
 
+
             StartCoroutine(DelayToEndGlitch(time));
+            
         }
 
         public void HideGlith()
@@ -196,6 +200,7 @@ namespace WADE.Codes.Triggers
 
         IEnumerator DelayToEndGlitch(float delay)
         {
+
             yield return new WaitForSeconds(delay);
             HideGlith();
 
