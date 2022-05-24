@@ -248380,7 +248380,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 2.5489442, y: 1}
+    m_SensorSize: {x: 0.5625, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0
@@ -412368,7 +412368,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.32523727, y: 0.13611777, z: -0.16664165}
+  m_Size: {x: 0.32523727, y: 0.13611777, z: 0.1666417}
   m_Center: {x: 0.04833138, y: 0, z: 0.0024420368}
 --- !u!4 &7935809965039530952
 Transform:
@@ -413026,7 +413026,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: -0.28, y: -0.13611759, z: 0.12}
+  m_Size: {x: 0.28, y: 0.1361176, z: 0.12}
   m_Center: {x: -0.048331343, y: 0, z: -0.0024420547}
 --- !u!1 &8781163400885749087
 GameObject:
