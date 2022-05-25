@@ -9,7 +9,6 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
 {
     public class BubbleItemBase : MonoBehaviour
     {
-    
         private float size = 1;
         private Vector3 originalScale;
         [SerializeField] private GameObject bubbleExplosionParticlePrefab;
@@ -17,21 +16,19 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
 
         [SerializeField] private SoundEventAsset bubbleGrowSoundEvent;
         [SerializeField] private SoundEventAsset bubblePopSoundEvent;
+
+        private Rigidbody _rigidbody;
         // Start is called before the first frame update
         void Start()
         {
             originalScale = transform.localScale;
+            _rigidbody = GetComponent<Rigidbody>();
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
-
+      
         private void FixedUpdate()
         {
-            GetComponent<Rigidbody>().AddForce(new Vector3(0,-0.5f,0));
+           _rigidbody.AddForce(new Vector3(0,-0.5f,0));
         }
 
         public void TouchBubble()
@@ -79,15 +76,15 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
         {
             if (other.gameObject.name == "LeftSoftWall")
             {
-                GetComponent<Rigidbody>().AddForce(new Vector3(-1,0,0));
+                _rigidbody.AddForce(new Vector3(-1,0,0));
             }
             else if (other.gameObject.name == "RightSoftWall")
             {
-                GetComponent<Rigidbody>().AddForce(new Vector3(1,0,0));
+                _rigidbody.AddForce(new Vector3(1,0,0));
             }
             else if (other.gameObject.name == "TopSoftWall")
             {
-                GetComponent<Rigidbody>().AddForce(new Vector3(0,5,0));
+                _rigidbody.AddForce(new Vector3(0,5,0));
             }
         }
 

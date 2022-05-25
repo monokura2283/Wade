@@ -1,3 +1,5 @@
+using System;
+using Lean.Touch;
 using UnityEngine;
 using WADE.Codes;
 
@@ -5,50 +7,45 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
 {
     public class BubbleStage : MonoBehaviour
     {
-        // Start is called before the first frame update
-        void Start()
+        private void OnEnable()
         {
-        
+            LeanTouch.OnFingerDown += OnFingerDown;
         }
 
-        // Update is called once per frame
-        void Update()
+        private void OnFingerDown(LeanFinger obj)
         {
-            if (Input.GetMouseButtonDown(0))
+            var selectObject =   GetObjectFromMouseClick(obj);
+            var selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
+            if (selectedRigidbody)
             {
-                //Check if we are hovering over Rigidbody, if so, select it
-                var selectObject =   GetObjectFromMouseClick();
-                var selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-                if (selectedRigidbody)
+                var depressionItem = selectedRigidbody.GetComponent<BubbleItemBase>();
+                if (depressionItem != null ) 
                 {
-                    var depressionItem = selectedRigidbody.GetComponent<BubbleItemBase>();
-                    if (depressionItem != null ) 
-                    {
-                        depressionItem.TouchBubble();
-                    }
+                    depressionItem.TouchBubble();
                 }
             }
         }
+
+        private void OnDisable()
+        {
+            LeanTouch.OnFingerDown -= OnFingerDown;
+        }
+
     
-        public GameObject GetObjectFromMouseClick()
+        public GameObject GetObjectFromMouseClick(LeanFinger obj)
         {
             RaycastHit hitInfo = new RaycastHit();
-            Ray ray = WADEGameMain.Instance.wadeCamera.ScreenPointToRay(Input.mousePosition);
+            
+            Ray ray = WADEGameMain.Instance.wadeCamera.ScreenPointToRay(obj.ScreenPosition);
             bool hit = Physics.Raycast(ray, out hitInfo);
             if (hit)
             {
                 if (hitInfo.collider.gameObject)
                 {
-                    var selectionDistance = Vector3.Distance(ray.origin, hitInfo.point);
-                    var originalScreenTargetPosition = WADEGameMain.Instance.wadeCamera.
-                        ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, selectionDistance));
-                    var originalRigidbodyPos = hitInfo.collider.transform.position;
                     return hitInfo.collider.gameObject;
                 }
             }
             return null;
         }
-
-
     }
 }
