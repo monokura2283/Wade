@@ -95,9 +95,14 @@ namespace WADE.Codes
 
         public void SwitchStage(BaseGameStage gameStage)
         {
+            if (currentStage != null)
+            {
+                currentStage.OnDisable();
+            }
             currentStage = gameStage;
             currentStageName = gameStage.StageName;
             gameStage.InitializeStage();
+            gameStage.OnEnable();
         }
 
         public void SwitchNext()

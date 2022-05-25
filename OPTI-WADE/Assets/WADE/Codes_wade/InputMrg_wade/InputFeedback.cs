@@ -15,11 +15,11 @@ namespace WADE.Codes.InputMrg
         protected virtual void OnEnable()
         {
             // Hook into the events we need
-            LeanTouch.OnFingerDown  += OnFingerTap;
-            LeanTouch.OnFingerUp  += OnFigerUp;
+            LeanTouch.OnFingerDown  += OnFingerDown;
+            LeanTouch.OnFingerUp  += OnFingerUp;
         }
 
-        private void OnFigerUp(LeanFinger obj)
+        private void OnFingerUp(LeanFinger obj)
         {
             if (currentholdingVFX != null)
             {
@@ -30,15 +30,14 @@ namespace WADE.Codes.InputMrg
         protected virtual void OnDisable()
         {
             // Unhook the events
-            LeanTouch.OnFingerDown  -= OnFingerTap;
-            LeanTouch.OnFingerUp  += OnFigerUp;
+            LeanTouch.OnFingerDown  -= OnFingerDown;
+            LeanTouch.OnFingerUp  += OnFingerUp;
         }
 
-        private void OnFingerTap(LeanFinger finger)
+        private void OnFingerDown(LeanFinger finger)
         {
-            if (finger.IsActive)
             {
-                Vector3 screenPoint = Input.mousePosition;
+                Vector3 screenPoint = finger.ScreenPosition;
                 screenPoint.z = canvasDist; //distance of the plane from the camera
                 var pos = WADEGameMain.Instance.wadeCamera.ScreenToWorldPoint(screenPoint);
                 if (currentholdingVFX == null)

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Lean.Touch;
+using UnityEngine;
 using WADE.Codes;
 using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
@@ -33,7 +34,6 @@ namespace WADE.Codes_wade.Gameplay_wade
         public override void Update()
         {
             base.Update();
-            DetectDraggingObject();
         }
       
         public override void SwitchNext()
@@ -49,42 +49,59 @@ namespace WADE.Codes_wade.Gameplay_wade
         }
         
         
-        void DetectDraggingObject()
+        public override void OnEnable()
+        {
+            // Hook into the events we need
+            LeanTouch.OnFingerDown  += OnFingerDown;
+            LeanTouch.OnFingerUp  += OnFingerUp;
+        }
+
+        private void OnFingerUp(LeanFinger obj)
         {
             if (!isLoaded)
             {
                 return;
             }
-            
-            if (Input.GetMouseButtonDown(0))
+            if (selectedRigidbody)
             {
-                var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
-                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-                
-                if (selectedRigidbody)
-                {
-                    var bargainItem = selectedRigidbody.GetComponent<BargainItemBaseCtrl>();
-                    if (bargainItem != null ) // todo not in water
-                    {  
-                        StartDrag(bargainItem.dragbody);
-                        bargainItem.SetDragging();
-                        _player.CanManualMove = false;
-                    }
-                }
+                var angerItemBase = selectedRigidbody.GetComponent<BargainItemBaseCtrl>();
+                angerItemBase?.LoseDragging();
+                RemoveSelectBody();
+                selectedRigidbody = null;
+                _player.CanManualMove = true;
             }
-            if (Input.GetMouseButtonUp(0))
-            {
-                if (selectedRigidbody)
-                {
-                    var angerItemBase = selectedRigidbody.GetComponent<BargainItemBaseCtrl>();
-                    angerItemBase?.LoseDragging();
-                    RemoveSelectBody();
-                    selectedRigidbody = null;
-                    _player.CanManualMove = true;
-                }
-            }
-            
         }
+
+        private void OnFingerDown(LeanFinger obj)
+        {
+            if (!isLoaded)
+            {
+                return;
+            }
+            var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick(obj);
+            selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
+                
+            if (selectedRigidbody)
+            {
+                var bargainItem = selectedRigidbody.GetComponent<BargainItemBaseCtrl>();
+                if (bargainItem != null ) // todo not in water
+                {  
+                    StartDrag(bargainItem.dragbody);
+                    bargainItem.SetDragging();
+                    _player.CanManualMove = false;
+                }
+            }
+        }
+
+
+        public override void OnDisable()
+        {
+            // Unhook the events
+            LeanTouch.OnFingerDown  -= OnFingerDown;
+            LeanTouch.OnFingerUp  -= OnFingerUp;
+        }
+        
+    
         
         private void StartDrag(Dragbody rigidbody)
         {

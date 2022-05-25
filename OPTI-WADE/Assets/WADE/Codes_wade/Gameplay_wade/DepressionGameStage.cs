@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Lean.Touch;
+using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.ItemsCtrl;
@@ -37,46 +38,50 @@ namespace WADE.Codes.Gameplay
         public override void Update()
         {
             base.Update();
-            DetectDraggingObject();
         }
 
-        void DetectDraggingObject()
-        {
-         
-            if (Input.GetMouseButtonDown(0))
-            {
-                //Check if we are hovering over Rigidbody, if so, select it
-                var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
-                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-                if (selectedRigidbody)
-                {
-                    var depressionItem = selectedRigidbody.GetComponent<DepressionItemBaseCtrl>();
-                    if (depressionItem != null ) 
-                    {
-                        depressionItem.ToucheBubble();
-                        _player.CanManualMove = false;
-                    }
-                }
-            }
-            if (Input.GetMouseButtonUp(0))
-            {
-                if (selectedRigidbody)
-                {
-                    selectedRigidbody = null;
-               
-                }
-                _player.CanManualMove = true;
-            }
-        }
-
-        void DetectCharacterMove()
-        {
-            if (Input.GetMouseButtonUp(0))
-            {
-                _player.CanManualMove= true;
-            }
-        }
         
+        public override void OnEnable()
+        {
+            // Hook into the events we need
+            LeanTouch.OnFingerDown  += OnFingerDown;
+            LeanTouch.OnFingerUp  += OnFingerUp;
+        }
+
+        private void OnFingerUp(LeanFinger obj)
+        {
+            if (selectedRigidbody)                 
+            {                                      
+                selectedRigidbody = null;          
+            }                                      
+            _player.CanManualMove = true;          
+        }
+
+        private void OnFingerDown(LeanFinger obj)
+        {
+            //Check if we are hovering over Rigidbody, if so, select it
+            var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick(obj);
+            selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
+            if (selectedRigidbody)
+            {
+                var depressionItem = selectedRigidbody.GetComponent<DepressionItemBaseCtrl>();
+                if (depressionItem != null ) 
+                {
+                    depressionItem.ToucheBubble();
+                    _player.CanManualMove = false;
+                }
+            }
+        }
+
+
+        public override void OnDisable()
+        {
+            // Unhook the events
+            LeanTouch.OnFingerDown  -= OnFingerDown;
+            LeanTouch.OnFingerUp  -= OnFingerUp;
+        }
+
+    
         public override void SwitchNext()
         {
             base.SwitchNext();

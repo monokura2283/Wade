@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Lean.Touch;
 using UnityEngine;
 using WADE.Codes.Core;
 
@@ -61,10 +62,10 @@ namespace WADE.Codes_wade.Helpers_wade
         ///  raycast object from camera
         /// </summary>
         /// <returns></returns>
-        public GameObject GetObjectFromMouseClick()
+        public GameObject GetObjectFromMouseClick(LeanFinger finger)
         {
             RaycastHit hitInfo = new RaycastHit();
-            Ray ray = targetCamera.ScreenPointToRay(Input.mousePosition);
+            Ray ray = targetCamera.ScreenPointToRay(finger.ScreenPosition);
             bool hit = Physics.Raycast(ray, out hitInfo);
             if (hit)
             {

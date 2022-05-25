@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Lean.Touch;
+using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.ItemsCtrl;
@@ -32,7 +33,6 @@ namespace WADE.Codes.Gameplay
         public override void Update()
         {
             base.Update();
-            DetectDraggingObject();
         }
       
         public override void SwitchNext()
@@ -57,43 +57,63 @@ namespace WADE.Codes.Gameplay
 
         #endregion
 
-        #region dragging logic
+        public override void OnEnable()
+        {
+            // Hook into the events we need
+            LeanTouch.OnFingerDown  += OnFingerDown;
+            LeanTouch.OnFingerUp  += OnFingerUp;
+        }
 
-        void DetectDraggingObject()
+
+        public override void OnDisable()
+        {
+            // Unhook the events
+            LeanTouch.OnFingerDown  -= OnFingerDown;
+            LeanTouch.OnFingerUp  -= OnFingerUp;
+        }
+        
+        
+        private void OnFingerDown(LeanFinger obj)
         {
             if (!isLoaded)
             {
                 return;
             }
-            
-            if (Input.GetMouseButtonDown(0))
+            //Check if we are hovering over Rigidbody, if so, select it
+            var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick(obj);
+            selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
+            if (selectedRigidbody)
             {
-                //Check if we are hovering over Rigidbody, if so, select it
-                var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
-                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-                if (selectedRigidbody)
+                var angerItem = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
+                if (angerItem != null && !angerItem.IsDead())
                 {
-                    var angerItem = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
-                    if (angerItem != null && !angerItem.IsDead())
-                    {
-                        StartDrag(angerItem.dragbody);
-                        angerItem.SetDragging();
-                        _player.CanManualMove = false;
-                    }
-                }
-            }
-            if (Input.GetMouseButtonUp(0))
-            {
-                if (selectedRigidbody)
-                {
-                    var angerItemBase = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
-                    angerItemBase?.LoseDragging();
-                    RemoveSelectBody();
-                    _player.CanManualMove = true;
-                    selectedRigidbody = null;
+                    StartDrag(angerItem.dragbody);
+                    angerItem.SetDragging();
+                    _player.CanManualMove = false;
                 }
             }
         }
+
+        private void OnFingerUp(LeanFinger obj)
+        {
+            if (!isLoaded)
+            {
+                return;
+            }
+            if (selectedRigidbody)
+            {
+                var angerItemBase = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
+                angerItemBase?.LoseDragging();
+                RemoveSelectBody();
+                _player.CanManualMove = true;
+                selectedRigidbody = null;
+            }
+        }
+
+        
+        #region dragging logic
+
+       
 
 
         #endregion

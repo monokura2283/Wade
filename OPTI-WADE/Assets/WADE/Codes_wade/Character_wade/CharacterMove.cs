@@ -1,4 +1,6 @@
 using DG.Tweening;
+using Lean.Touch;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using WADE.Codes;
@@ -28,6 +30,8 @@ namespace WADE.Codes_wade.Character_wade
         public AttachedJointGroup attachedJointGroup;
 
         private float outWaterHeight = 1.8f;
+
+        public TextMeshProUGUI text;
         
         /// <summary>
         ///  whether can move
@@ -68,7 +72,6 @@ namespace WADE.Codes_wade.Character_wade
         {
             CharacterMovement();
             CharacterStatusAnimation();
-            MoveSwipeValidate();
         }
 
         private void CharacterStatusAnimation()
@@ -135,25 +138,37 @@ namespace WADE.Codes_wade.Character_wade
             }
         }
         
-        /// <summary>
-        ///  mouse event controller
-        /// </summary>
-        private void MoveSwipeValidate()
+        
+        protected virtual void OnEnable()
         {
-            if (Input.GetMouseButtonDown(0))
-            {
-                var selected =  DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
-                if (selected != null)
-                {
-                    validSwipe = true;
-                }
-            }
+            // Hook into the events we need
+            LeanTouch.OnFingerDown  += OnFingerDown;
+            LeanTouch.OnFingerUp  += OnFingerUp;
+        }
 
-            if (Input.GetMouseButtonUp(0))
+        private void OnFingerDown(LeanFinger obj)
+        {
+            var selected =  DragRigidbodyHelper.Instance.GetObjectFromMouseClick(obj);
+            if (selected != null)
             {
-                validSwipe = false;
+                validSwipe = true;
             }
         }
+
+        private void OnFingerUp(LeanFinger obj)
+        {
+            validSwipe = false;
+        }
+
+        protected virtual void OnDisable()
+        {
+            // Unhook the events
+            LeanTouch.OnFingerDown  -= OnFingerDown;
+            LeanTouch.OnFingerUp  += OnFingerUp;
+        }
+
+        
+       
     
         
         /// <summary>
@@ -221,6 +236,7 @@ namespace WADE.Codes_wade.Character_wade
         /// </summary>
         void OnMoveRight()
         {
+            // text.text = $"left: valid : {validSwipe} manual : {CanManualMove}  _ {walkingAnimationStatus.ToString()}";
             if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)

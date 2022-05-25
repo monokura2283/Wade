@@ -38,6 +38,16 @@ namespace WADE.Codes.Gameplay
             
         }
 
+        public virtual void OnEnable()
+        {
+            
+        }
+        
+        public virtual void OnDisable()
+        {
+            
+        }
+
         public virtual void SwitchNext()
         {
         }

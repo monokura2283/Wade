@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Lean.Touch;
 using UnityEngine;
 using UnityEngine.Events;
 using WADE.Codes.CameraMrg;
@@ -57,7 +58,6 @@ namespace WADE.Codes.Gameplay
         public override void Update()
         {
             base.Update();
-            DetectDraggingObject();
         }
 
         public override void FixedUpdate()
@@ -91,43 +91,58 @@ namespace WADE.Codes.Gameplay
             _player.UpdateLastPosition();
         }
 
-        
-        void DetectDraggingObject()
+        public override void OnEnable()
+        {
+            // Hook into the events we need
+            LeanTouch.OnFingerDown  += OnFingerDown;
+            LeanTouch.OnFingerUp  += OnFingerUp;
+        }
+
+        private void OnFingerUp(LeanFinger obj)
         {
             if (!isLoaded)
             {
                 return;
             }
-            
-            if (Input.GetMouseButtonDown(0))
+            if (selectedRigidbody)
             {
-                //Check if we are hovering over Rigidbody, if so, select it
-                var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick();
-                selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-                if (selectedRigidbody)
-                {
-                    var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
-                    if (denialCtrl != null && !denialCtrl.waitToClean)
-                    {
-                        StartDrag(denialCtrl.dragbody);
-                        denialCtrl.SetDragging();
-                        _player.CanManualMove = false;
-                    }
-                }
+                var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
+                denialCtrl?.LoseDragging();
+                RemoveSelectBody();
+                selectedRigidbody = null;
+                _player.CanManualMove = true;
             }
-            if (Input.GetMouseButtonUp(0))
+        }
+
+        private void OnFingerDown(LeanFinger obj)
+        {
+            if (!isLoaded)
             {
-                //Release selected Rigidbody if there any
-                if (selectedRigidbody)
+                return;
+            }
+            var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick(obj);
+            selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
+            if (selectedRigidbody)
+            {
+                var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
+                if (denialCtrl != null && !denialCtrl.waitToClean)
                 {
-                    var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
-                    denialCtrl?.LoseDragging();
-                    RemoveSelectBody();
-                    selectedRigidbody = null;
-                    _player.CanManualMove = true;
+                    StartDrag(denialCtrl.dragbody);
+                    denialCtrl.SetDragging();
+                    _player.CanManualMove = false;
                 }
             }
         }
+
+
+        public override void OnDisable()
+        {
+            // Unhook the events
+            LeanTouch.OnFingerDown  -= OnFingerDown;
+            LeanTouch.OnFingerUp  -= OnFingerUp;
+        }
+        
+
         
         private void StartDrag(Dragbody rigidbody)
         {

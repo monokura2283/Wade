@@ -321608,6 +321608,7 @@ MonoBehaviour:
   characterWave: {fileID: 4520746190710350955}
   walkingSoundAudioSource: {fileID: 3656597261017325704}
   attachedJointGroup: {fileID: 0}
+  text: {fileID: 0}
   validSwipe: 0
   RoatationCallBack:
     m_PersistentCalls:
@@ -391132,6 +391133,10 @@ PrefabInstance:
       propertyPath: testSpawnPosition.Array.data[3]
       value: 
       objectReference: {fileID: 222789580537748184}
+    - target: {fileID: 4111443254555794935, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
+      propertyPath: text
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4111443255015936808, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: m_Name
       value: WadeGameMain
