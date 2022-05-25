@@ -164,7 +164,6 @@ namespace WADE.Codes.Triggers
         {
             if(!isColored)return;
             
-            print(time);
             
             //todo: show space suit
             humanMesh.SetActive(false);

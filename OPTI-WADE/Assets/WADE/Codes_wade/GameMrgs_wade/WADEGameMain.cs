@@ -119,7 +119,7 @@ namespace WADE.Codes
         {
             _settingManager = new SettingManager(_WADESetting);
             _settingManager.BuildSetting();
-            Debug.unityLogger.logEnabled = false;
+            // Debug.unityLogger.logEnabled = false;
         }
 
         #endregion

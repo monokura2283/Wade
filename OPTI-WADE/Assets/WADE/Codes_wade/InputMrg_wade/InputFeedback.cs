@@ -1,3 +1,4 @@
+using Lean.Touch;
 using UnityEngine;
 using WADE.Codes_wade.InputMrg_wade;
 
@@ -5,20 +6,38 @@ namespace WADE.Codes.InputMrg
 {
     public class InputFeedback : MonoBehaviour
     {
-        public bool isHolding;
         public GameObject holdingVFXPrefab;
         private InputVFX currentholdingVFX;
         private float canvasDist = 1f;
         
-
-        // Update is called once per frame
-        void Update()
+    
+        
+        protected virtual void OnEnable()
         {
-            #region Standalone Inputs
+            // Hook into the events we need
+            LeanTouch.OnFingerDown  += OnFingerTap;
+            LeanTouch.OnFingerUp  += OnFigerUp;
+        }
 
-            if (Input.GetMouseButtonDown(0))
+        private void OnFigerUp(LeanFinger obj)
+        {
+            if (currentholdingVFX != null)
             {
-                isHolding = true;
+                currentholdingVFX.Disappear();
+            }
+        }
+
+        protected virtual void OnDisable()
+        {
+            // Unhook the events
+            LeanTouch.OnFingerDown  -= OnFingerTap;
+            LeanTouch.OnFingerUp  += OnFigerUp;
+        }
+
+        private void OnFingerTap(LeanFinger finger)
+        {
+            if (finger.IsActive)
+            {
                 Vector3 screenPoint = Input.mousePosition;
                 screenPoint.z = canvasDist; //distance of the plane from the camera
                 var pos = WADEGameMain.Instance.wadeCamera.ScreenToWorldPoint(screenPoint);
@@ -33,29 +52,8 @@ namespace WADE.Codes.InputMrg
                     currentholdingVFX.Show();
                 }
             }
-            else if (Input.GetMouseButtonUp(0))
-            {
-                isHolding = false;
-                if (currentholdingVFX != null)
-                {
-                    currentholdingVFX.Disappear();
-                }
-            }
-
-            #endregion
-        
-            #region Touch Input
-            if (Input.touchCount > 0)
-            {
-                if (Input.touches[0].phase == TouchPhase.Began)
-                {
-                    isHolding = true;
-                }else if (Input.touches[0].phase == TouchPhase.Ended || Input.touches[0].phase == TouchPhase.Canceled)
-                {
-                    isHolding = false;
-                }
-            }
-            #endregion
+          
         }
+    
     }
 }
