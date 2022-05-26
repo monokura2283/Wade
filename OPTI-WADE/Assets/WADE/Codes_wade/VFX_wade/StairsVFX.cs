@@ -1,11 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using WADE.Codes.Character;
-using DG.Tweening;
 
-
-namespace WADE.Codes.VFX
+namespace WADE.Codes_wade.VFX_wade
 {
     public class StairsVFX : MonoBehaviour
     {

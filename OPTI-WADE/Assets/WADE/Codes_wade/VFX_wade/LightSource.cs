@@ -1,10 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEditor;
+﻿using UnityEngine;
 
-
-namespace WADE.Codes.VFX
+namespace WADE.Codes_wade.VFX_wade
 {
 	[ExecuteInEditMode]
     public class LightSource : MonoBehaviour
@@ -26,31 +22,17 @@ namespace WADE.Codes.VFX
         public GameObject Sun;
 		
         public void Start ()
-
         {
             Celestial = this.gameObject;
-		
-       
-		
-		
-		
             Planet = transform.Find("Planet").gameObject;
             PlanetM = Planet.GetComponent<Renderer>();
-		
-	
-	
             Atmosphere = transform.Find("Atmosphere").gameObject;
             AtmosphereM = Atmosphere.GetComponent<Renderer>();
-		
-			
             Rings = transform.Find("Rings").gameObject;
             RingsM = Rings.GetComponent<Renderer>();
-		
-
         }
 
         public void Update()
-
         {
             if (Sun != null)
             {

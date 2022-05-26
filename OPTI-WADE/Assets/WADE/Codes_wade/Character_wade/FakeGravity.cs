@@ -1,22 +1,23 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class FakeGravity : MonoBehaviour
+namespace WADE.Codes_wade.Character_wade
 {
-    // Start is called before the first frame update
-    void Start()
+    public class FakeGravity : MonoBehaviour
     {
-        
-    }
+        Rigidbody rb;
 
-    // Update is called once per frame
-    void FixedUpdate()
-    {
-        var rb = GetComponent<Rigidbody>();
-        if (rb != null)
+        void Start()
         {
-            rb.AddForce(new Vector3(0,9.81f,0));
+            rb = GetComponent<Rigidbody>();
+        }
+
+        // Update is called once per frame
+        void FixedUpdate()
+        {
+            if (rb != null)
+            {
+                rb.AddForce(new Vector3(0,9.81f,0));
+            }
         }
     }
 }

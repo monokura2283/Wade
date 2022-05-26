@@ -1,8 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-namespace WADE.Codes.VFX
+namespace WADE.Codes_wade.VFX_wade
 {
     public class BuoySelfSwing : MonoBehaviour
     {

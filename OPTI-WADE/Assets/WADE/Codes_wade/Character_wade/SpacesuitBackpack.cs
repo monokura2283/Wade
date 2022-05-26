@@ -20,12 +20,6 @@ namespace WADE.Codes.Character
             }
         
         }
-
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
     }
 }
 
