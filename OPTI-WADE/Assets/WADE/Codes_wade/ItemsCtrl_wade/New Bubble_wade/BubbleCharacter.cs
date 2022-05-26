@@ -10,56 +10,51 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
         private float maxHeight = 0.5f;
 
         private float minHeight = 0f;
-        
 
+        private Rigidbody rb;
         // Start is called before the first frame update
         void Start()
         {
-        
+            rb =   GetComponent<Rigidbody>();
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
+       
 
         private void FixedUpdate()
         {
-            var rb = GetComponent<Rigidbody>();
-            rb.AddForce(0,0.5f,0);
-            var v = rb.velocity;
-            var pos = transform.position;
-            if (pos.y < minHeight && rb.velocity.y<0)
+            if (rb != null)
             {
-                v.y = 0;
-                pos.y = minHeight;
-                transform.position = pos;
+                rb.AddForce(0,0.5f,0);
+                var v = rb.velocity;
+                var pos = transform.position;
+                if (pos.y < minHeight && rb.velocity.y<0)
+                {
+                    v.y = 0;
+                    pos.y = minHeight;
+                    transform.position = pos;
+                }
+                if (pos.y > maxHeight&& rb.velocity.y>0)
+                {
+                    v.y = 0;
+                    pos.y = maxHeight;
+                    transform.position = pos;
+                }
+                v.x *= 0.6f;//x damp
+                rb.velocity = v;  
             }
-            if (pos.y > maxHeight&& rb.velocity.y>0)
-            {
-                v.y = 0;
-                pos.y = maxHeight;
-                transform.position = pos;
-            }
-
-        
-            v.x *= 0.6f;//x damp
-            rb.velocity = v;
         }
 
         private void OnTriggerEnter(Collider other)
         {
             if (other.name == "LeftSoftWallForCharacter")
             {
-                var rb = GetComponent<Rigidbody>();
                 rb.AddForce(new Vector3(-30f,0,0));
             }
         }
 
         private void OnDisable()
         {
-            GetComponent<Rigidbody>().velocity = Vector3.zero;
+            rb.velocity = Vector3.zero;
             WADECharacterController.Instance.transform.DOMoveY(maxHeight, 0.5f);
         }
     }
