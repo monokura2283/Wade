@@ -7,7 +7,7 @@ namespace WADE.Codes.GameMrgs
     {
         // wade setting
         private EnvironmentSetting _environment;
-        // main project setting
+        
         private EnvironmentSetting _cachedDefaultSetting;
         
         public SettingManager(EnvironmentSetting setting)
@@ -15,12 +15,18 @@ namespace WADE.Codes.GameMrgs
             _environment = setting;
         }
 
+        /// <summary>
+        ///  dynamic change setting in runtime for WADE project
+        /// </summary>
         public void BuildSetting()
         {
             BuildPhysicsSetting();
             BuildEnvironmentLighting();
         }
 
+        /// <summary>
+        ///  set lighting parameters for WADE project
+        /// </summary>
         private void BuildEnvironmentLighting()
         {
             
@@ -37,6 +43,11 @@ namespace WADE.Codes.GameMrgs
 
         }
 
+        /// <summary>
+        ///  set gravity to default value
+        ///  set collision matrix to default value - enable every layers
+        ///  set lighting to last cached values
+        /// </summary>
         public  void ResetDefault()
         {
             //physics
