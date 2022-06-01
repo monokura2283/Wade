@@ -89,7 +89,7 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
             {
                 _player.Mover.MoveForwardFailed();
             }
-            print(111);
+            //print(111);
         } 
         
         private void OnSwipeLEvent()
