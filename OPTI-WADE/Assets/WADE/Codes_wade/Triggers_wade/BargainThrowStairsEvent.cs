@@ -5,6 +5,7 @@ using Cinemachine;
 using UnityEngine;
 using WADE.Codes.ItemsCtrl;
 using DG.Tweening;
+using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
 using WADE.Codes.Gameplay;
 using WADE.Codes.InputMrg;
@@ -103,6 +104,7 @@ namespace WADE.Codes.Triggers
               bargainStageCamera.gameObject.SetActive(false);
               //WADECharacterController.Instance.transform.parent = hand0.transform;
               WADECharacterController.Instance.GetComponent<OnHandCharacter>().EnableSyncWithHand();
+              VirtualCamCtrl.Instance.ChangeToHandCamera();
           });
           
           // first set not moving

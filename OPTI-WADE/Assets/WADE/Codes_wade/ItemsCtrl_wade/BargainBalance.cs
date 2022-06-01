@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
 using WADE.Codes.SoundSystem;
 using WADE.Codes.Triggers;
@@ -73,6 +74,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 }
                 //sfx
                 SoundManager.PlayAudio(clearSoundEvent);
+                //camera
+                VirtualCamCtrl.Instance.ChangeToRightOffsetCamera();
             });
         }
 
