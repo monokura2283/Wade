@@ -15,7 +15,7 @@ namespace WADE.Codes_wade.InputMrg_wade
         
         private Vector2 delta = Vector2.zero;
         public TextMeshProUGUI text;
-        private bool canInvoke = true;
+        private bool canInvoke = false;
         public  void OnEnable()
         {
             // Hook into the events we need
