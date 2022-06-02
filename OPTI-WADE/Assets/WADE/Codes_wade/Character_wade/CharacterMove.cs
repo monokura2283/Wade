@@ -62,7 +62,7 @@ namespace WADE.Codes_wade.Character_wade
             _wadeCharacterController.Mover = this;
             _swipeMoveInput = WADEGameMain.Instance.GetComponent<SwipeMoveInput>();
             attachedJointGroup = GetComponent<AttachedJointGroup>();
-
+            CanManualMove = true;
             // bind move event
             _swipeMoveInput.SwipeLeftEvent.AddListener(OnMoveLeft);
             _swipeMoveInput.SwipeRightEvent.AddListener(OnMoveRight);

@@ -31,7 +31,7 @@ namespace WADE.Codes_wade.InputMrg_wade
         {
             // Unhook the events
             LeanTouch.OnFingerDown  -= OnFingerDown;
-            LeanTouch.OnFingerUpdate += OnFingerUpdate;
+            LeanTouch.OnFingerUpdate -= OnFingerUpdate;
             LeanTouch.OnFingerUp  -= OnFingerUp;
         }
 
