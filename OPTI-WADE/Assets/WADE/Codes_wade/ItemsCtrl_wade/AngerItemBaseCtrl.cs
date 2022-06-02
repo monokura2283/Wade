@@ -105,12 +105,12 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 }
                 else
                 {
-                    dragbody.forceAmount = 100;
+                    dragbody.forceAmount = 300;
                 }
             }
             else if (itemHeight == ItemHeight.OutWater)
             {
-                dragbody.forceAmount = 100;
+                dragbody.forceAmount = 300;
                 
             }
             else if(itemHeight == ItemHeight.Damped)
@@ -122,7 +122,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 }
                 else
                 {
-                    dragbody.forceAmount = 100;
+                    dragbody.forceAmount = 300;
                 }
             }
 
