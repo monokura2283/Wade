@@ -15,7 +15,6 @@ namespace WADE.Codes.Triggers
             // if the character enter the trigger
             if (other.transform.GetComponent<CharacterMove>() != null)
             {
-                Debug.Log($"pass trigger :{transform.name}");
                 // close the trigger
                 transform.gameObject.SetActive(false);
                 var action = GetComponent<WadeTriggerEvent>();

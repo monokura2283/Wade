@@ -240,7 +240,6 @@ namespace WADE.Codes_wade.SoundSystem_wade
                 // Remove it if it is no longer active (playing)
                 if (soundSource.NeedRemove  || ( !soundSource.IsPlaying && !soundSource.Paused))
                 {
-                    Debug.Log($"current assets :{soundSource.belongAsset.currentCount}");
                     soundSource.RemoveInstanceFromAsset();
                     Destroy(soundSource.AudioSource);
                     soundSource.NeedRemove = false;
