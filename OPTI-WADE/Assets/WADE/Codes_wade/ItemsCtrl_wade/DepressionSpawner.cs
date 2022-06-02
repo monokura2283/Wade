@@ -11,7 +11,6 @@ namespace WADE.Codes.ItemsCtrl
 {
     public class DepressionSpawner:MonoBehaviourSingleton<DepressionSpawner>
     {
-        [SerializeField] private bool drawGizmos = false;
         [SerializeField]private GameObject lineRenderer;
         [Header("包围线 - 连接点生成小球")] [SerializeField] private List<Transform> _boundList = new List<Transform>();
 

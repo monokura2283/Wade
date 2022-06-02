@@ -171,7 +171,6 @@ namespace WADE.Codes.ItemsCtrl
 
         bool IsHeadingForCollision()
         {
-            RaycastHit hit;
             var colliders =
                 Physics.OverlapSphere(_collider.bounds.center, _collider.bounds.size.x / 2f, _bubbleSetting.obstacleMask);
             for (int i = 0; i < colliders.Length; i++)
@@ -213,34 +212,34 @@ namespace WADE.Codes.ItemsCtrl
         private void OnDrawGizmos()
         {
             return;
-            Gizmos.color = IsHeadingForCollision() ? Color.grey : Color.blue;
-            Gizmos.DrawWireSphere(_collider.bounds.center, _collider.bounds.size.x / 2f);
-            Vector3[] rayDirections = BoidHelper.directions;
-            for (int i = 0; i < rayDirections.Length; i++)
-            {
-                Vector3 dir = cachedTransform.TransformDirection(rayDirections[i]);
-                Gizmos.color = Color.yellow;
-                RaycastHit hit;
-                Gizmos.DrawLine(position, position +dir.normalized * (_collider.bounds.size.x / 2) );
-                // if (!Physics.SphereCast(position,0.1f,dir, out hit, (_collider.bounds.size.x / 2),obstacleMask))
-                int maxColliders = 10;
-                var collider = Physics.OverlapSphere(position + dir.normalized * (_collider.bounds.size.x / 2), 0.2f,
-                    _bubbleSetting.obstacleMask);
-                if ( collider.Length > 1)
-                {
-                    Gizmos.color = Color.red;
-                }
-                else
-                {
-                    Gizmos.color = Color.green;
-                }
-                
-                
-                Gizmos.DrawWireSphere(position + dir.normalized * (_collider.bounds.size.x / 2) , 0.1f);
-            }
-            
-            Gizmos.color = Color.black;
-            Gizmos.DrawLine(position, position + avoidDir.normalized);
+            // Gizmos.color = IsHeadingForCollision() ? Color.grey : Color.blue;
+            // Gizmos.DrawWireSphere(_collider.bounds.center, _collider.bounds.size.x / 2f);
+            // Vector3[] rayDirections = BoidHelper.directions;
+            // for (int i = 0; i < rayDirections.Length; i++)
+            // {
+            //     Vector3 dir = cachedTransform.TransformDirection(rayDirections[i]);
+            //     Gizmos.color = Color.yellow;
+            //     RaycastHit hit;
+            //     Gizmos.DrawLine(position, position +dir.normalized * (_collider.bounds.size.x / 2) );
+            //     // if (!Physics.SphereCast(position,0.1f,dir, out hit, (_collider.bounds.size.x / 2),obstacleMask))
+            //     int maxColliders = 10;
+            //     var collider = Physics.OverlapSphere(position + dir.normalized * (_collider.bounds.size.x / 2), 0.2f,
+            //         _bubbleSetting.obstacleMask);
+            //     if ( collider.Length > 1)
+            //     {
+            //         Gizmos.color = Color.red;
+            //     }
+            //     else
+            //     {
+            //         Gizmos.color = Color.green;
+            //     }
+            //     
+            //     
+            //     Gizmos.DrawWireSphere(position + dir.normalized * (_collider.bounds.size.x / 2) , 0.1f);
+            // }
+            //
+            // Gizmos.color = Color.black;
+            // Gizmos.DrawLine(position, position + avoidDir.normalized);
         }
 
         public float GetColliderArea()

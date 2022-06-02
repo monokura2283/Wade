@@ -118,7 +118,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
             if (transform.position.y > clearY)
             {
                 itemGameState = ItemGameState.Normal;
-                GetComponent<Floater>().enabled = true;
+               _floater.enabled = true;
                 deadCounter = 0;
             }
         }
