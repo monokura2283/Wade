@@ -481,7 +481,6 @@ namespace WADE.Codes.SoundSystem
           {
               if (belongAsset != null)
               {
-                  Debug.Log( belongAsset._soundSources.Count);
                   belongAsset._soundSources.Remove(AudioID);
               }
           }

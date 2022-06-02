@@ -15,11 +15,44 @@ namespace WADE.Codes_wade.InputMrg_wade
         
         private Vector2 delta = Vector2.zero;
         public TextMeshProUGUI text;
+        private bool canInvoke = true;
+        public  void OnEnable()
+        {
+            // Hook into the events we need
+            LeanTouch.OnFingerDown  += OnFingerDown;
+            LeanTouch.OnFingerUpdate += OnFingerUpdate;
+            LeanTouch.OnFingerUp  += OnFingerUp;
+        }
 
+        
+
+        public  void OnDisable()
+        {
+            // Unhook the events
+            LeanTouch.OnFingerDown  -= OnFingerDown;
+            LeanTouch.OnFingerUpdate += OnFingerUpdate;
+            LeanTouch.OnFingerUp  -= OnFingerUp;
+        }
+
+        private void OnFingerDown(LeanFinger obj)
+        {
+            canInvoke = true;
+        }
+        private void OnFingerUpdate(LeanFinger obj)
+        {
+            HandleSwipe(obj.SwipeScaledDelta);
+        }
+
+        private void OnFingerUp(LeanFinger obj)
+        {
+            canInvoke = false;
+        }
 
 
         public void HandleSwipe( Vector2 finalDelta)
         {
+            if (!canInvoke) return;
+            canInvoke = false;
             // text.text = finalDelta.ToString();
             {
                 float x = finalDelta.x;
