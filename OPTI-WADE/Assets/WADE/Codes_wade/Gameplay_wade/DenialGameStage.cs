@@ -7,6 +7,7 @@ using WADE.Codes.CameraMrg;
 using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.ItemsCtrl;
+using WADE.Codes_wade.Core_wade;
 using WADE.Codes_wade.Gameplay_wade;
 using WADE.Codes_wade.Helpers_wade;
 using WADE.Codes_wade.ItemsCtrl_wade;
@@ -107,7 +108,11 @@ namespace WADE.Codes.Gameplay
             if (selectedRigidbody)
             {
                 var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
-                denialCtrl?.LoseDragging();
+                if (denialCtrl != null)
+                {
+                    denialCtrl.GetComponent<InteractableItem>().enabled = true;
+                    denialCtrl?.LoseDragging();
+                }
                 RemoveSelectBody();
                 selectedRigidbody = null;
                 _player.CanManualMove = true;
@@ -127,6 +132,7 @@ namespace WADE.Codes.Gameplay
                 var denialCtrl = selectedRigidbody.GetComponent<DenialItemCtrl>();
                 if (denialCtrl != null && !denialCtrl.waitToClean)
                 {
+                    denialCtrl.GetComponent<InteractableItem>().enabled = false;
                     StartDrag(denialCtrl.dragbody);
                     denialCtrl.SetDragging();
                     _player.CanManualMove = false;

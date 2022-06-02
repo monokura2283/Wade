@@ -3,6 +3,7 @@ using UnityEngine;
 using WADE.Codes.Character;
 using WADE.Codes.GameMrgs;
 using WADE.Codes.ItemsCtrl;
+using WADE.Codes_wade.Core_wade;
 using WADE.Codes_wade.Gameplay_wade;
 using WADE.Codes_wade.Helpers_wade;
 using WADE.Codes_wade.ItemsCtrl_wade;
@@ -87,6 +88,7 @@ namespace WADE.Codes.Gameplay
                 var angerItem = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
                 if (angerItem != null && !angerItem.IsDead())
                 {
+                    angerItem.GetComponent<InteractableItem>().enabled = false;
                     StartDrag(angerItem.dragbody);
                     angerItem.SetDragging();
                     _player.CanManualMove = false;
@@ -103,7 +105,13 @@ namespace WADE.Codes.Gameplay
             if (selectedRigidbody)
             {
                 var angerItemBase = selectedRigidbody.GetComponent<AngerItemBaseCtrl>();
-                angerItemBase?.LoseDragging();
+                if (angerItemBase != null)
+                {
+                    var windEffect = angerItemBase.GetComponent<InteractableItem>();
+                    windEffect.enabled = true;
+                    angerItemBase?.LoseDragging();
+                }
+             
                 RemoveSelectBody();
                 _player.CanManualMove = true;
                 selectedRigidbody = null;

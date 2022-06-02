@@ -237,7 +237,7 @@ namespace WADE.Codes_wade.Character_wade
         void OnMoveRight()
         {
             // text.text = $"left: valid : {validSwipe} manual : {CanManualMove}  _ {walkingAnimationStatus.ToString()}";
-            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
+            if(!CanManualMove || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)
             {
@@ -261,7 +261,7 @@ namespace WADE.Codes_wade.Character_wade
         
         void OnMoveLeft()
         {
-            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
+            if(!CanManualMove  || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)
             {
@@ -336,22 +336,22 @@ namespace WADE.Codes_wade.Character_wade
 
         #region Tween Animation
         public void MoveForwardFailed(){
-            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
+            if(!CanManualMove  || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             attachedJointGroup.DoJointPinAnimationMoveForwardFailed();
         }
         
         public void MoveBackwardFailed(){
-            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
+            if(!CanManualMove  || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             attachedJointGroup.DoJointPinAnimationMoveBackwardFailed();
         }
         
         public void MoveForwardTrapped(){
-            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
+            if(!CanManualMove  || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             attachedJointGroup.DoJointPinAnimationMoveForwardTrapped();
         }
         
         public void MoveBackwardTrapped(){
-            if(!CanManualMove || !validSwipe || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
+            if(!CanManualMove  || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             attachedJointGroup.DoJointPinAnimationMoveBackwardTrapped();
         }
         
