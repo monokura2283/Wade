@@ -236,6 +236,7 @@ namespace WADE.Codes_wade.Character_wade
         /// </summary>
         void OnMoveRight()
         {
+            Debug.Log(" On Move R");
             // text.text = $"left: valid : {validSwipe} manual : {CanManualMove}  _ {walkingAnimationStatus.ToString()}";
             if(!CanManualMove || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
@@ -261,6 +262,7 @@ namespace WADE.Codes_wade.Character_wade
         
         void OnMoveLeft()
         {
+            Debug.Log(" On Move L");
             if(!CanManualMove  || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right)

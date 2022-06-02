@@ -42,6 +42,7 @@ namespace WADE.Codes_wade.InputMrg_wade
         }
         private void OnFingerUpdate(LeanFinger obj)
         {
+            if(!canInvoke) return;
             var delta =  obj.ScreenPosition - beginPosition;
             var distance = Vector2.Distance(obj.ScreenPosition,  beginPosition);
             if (distance > 3)
