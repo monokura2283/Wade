@@ -226,6 +226,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         void CleanSelf()
         {
+            if (movementControl == MovementControl.SWIPE)
+            {
+                WADEGameMain.Instance._wadeCharacterController.CanManualMove = true;
+            }
             itemRunningState = ItemGameState.B_Dead;
             Destroy(gameObject);
         }

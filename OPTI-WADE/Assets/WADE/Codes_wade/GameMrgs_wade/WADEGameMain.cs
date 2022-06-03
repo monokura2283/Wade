@@ -90,6 +90,12 @@ namespace WADE.Codes
         {          
             if(isTest) return;
             SwitchStage(new DenialGameStage());
+            Invoke(nameof(UpdateGravityChange), 1);
+        }
+
+        private void UpdateGravityChange()
+        {
+            Physics.gravity = new Vector3(0, 9.81f, 0);
         }
 
         public void SwitchStage(BaseGameStage gameStage)

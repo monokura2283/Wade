@@ -70,7 +70,7 @@ namespace WADE.Codes.GameMrgs
         }
         private void BuildPhysicsSetting()
         {
-            Physics.gravity = new Vector3(0, 9.81f, 0);
+            Physics.gravity = new Vector3(0, 0, 0);
            
             //bubble layer
             for (int i = 0; i < 32; i++)

@@ -248383,7 +248383,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1563838427}
   m_LocalRotation: {x: -0.2164396, y: -0, z: 0.97629607, w: 0}
-  m_LocalPosition: {x: 2.1999996, y: 0.25999975, z: -2.0000005}
+  m_LocalPosition: {x: 2.1999996, y: 0.28999972, z: -2.0000005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -319743,7 +319743,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2142010992}
   m_LocalRotation: {x: -0.2164396, y: -0, z: 0.97629607, w: 0}
-  m_LocalPosition: {x: 2.1999996, y: 0.25999975, z: -2.0000005}
+  m_LocalPosition: {x: 2.1999996, y: 0.28999972, z: -2.0000005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -321506,7 +321506,7 @@ MonoBehaviour:
   characterWave: {fileID: 4520746190710350955}
   walkingSoundAudioSource: {fileID: 3656597261017325704}
   attachedJointGroup: {fileID: 0}
-  text: {fileID: 0}
+  CanManualMove: 0
   validSwipe: 0
   RoatationCallBack:
     m_PersistentCalls:
@@ -390231,7 +390231,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7575701003758411148}
   m_LocalRotation: {x: 0.000000021855694, y: 0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.004692936, y: 0.7257968, z: 0.00097056024}
+  m_LocalPosition: {x: -0.004692936, y: 0.726, z: 0.00097056024}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -390551,7 +390551,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3514923854334449806}
   m_LocalRotation: {x: 0.7071068, y: 0, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: 0.3, y: 1.26, z: 3}
+  m_LocalPosition: {x: 0.3, y: 1.29, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -391017,7 +391017,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: testSpawnPosition.Array.data[0]

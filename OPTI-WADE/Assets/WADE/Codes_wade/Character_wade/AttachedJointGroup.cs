@@ -19,26 +19,7 @@ namespace WADE.Codes.Character
         }
 
         // Update is called once per frame
-        void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.M))
-            {
-                DoJointPinAnimationMoveForwardFailed();
-            }
-            if (Input.GetKeyDown(KeyCode.N))
-            {
-                DoJointPinAnimationMoveBackwardFailed();
-            }
-            if (Input.GetKeyDown(KeyCode.L))
-            {
-                DoJointPinAnimationMoveForwardTrapped();
-            }
-            if (Input.GetKeyDown(KeyCode.K))
-            {
-                DoJointPinAnimationMoveBackwardTrapped();
-            }
-        }
-
+        
         public void DoJointPinAnimationMoveForwardFailed()
         {
          DOTween.Sequence().Append(DOTween.

@@ -31,17 +31,12 @@ namespace WADE.Codes_wade.Character_wade
 
         private float outWaterHeight = 1.8f;
 
-        public TextMeshProUGUI text;
-        
+
         /// <summary>
         ///  whether can move
         /// </summary>
+        public bool CanManualMove;
         
-        public bool CanManualMove
-        {
-            get;
-            set;
-        }
         
         public bool CanManualTurn
         {
