@@ -96,6 +96,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
 
         private void FixedUpdate()
         {
+            /*
             if (itemHeight == ItemHeight.InWater)
             {
                 if (dragbody.velocity.y < 0)
@@ -105,12 +106,12 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 }
                 else
                 {
-                    dragbody.forceAmount = 300;
+                    dragbody.forceAmount = 500;
                 }
             }
             else if (itemHeight == ItemHeight.OutWater)
             {
-                dragbody.forceAmount = 300;
+                dragbody.forceAmount = 500;
                 
             }
             else if(itemHeight == ItemHeight.Damped)
@@ -122,10 +123,10 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
                 }
                 else
                 {
-                    dragbody.forceAmount = 300;
+                    dragbody.forceAmount = 500;
                 }
             }
-
+            */
             
             if (movementControl == MovementControl.SWIPE)
             {

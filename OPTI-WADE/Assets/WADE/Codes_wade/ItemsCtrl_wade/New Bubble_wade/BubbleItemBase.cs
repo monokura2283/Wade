@@ -76,7 +76,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
         {
             if (other.gameObject.name == "LeftSoftWall")
             {
-                _rigidbody.AddForce(new Vector3(-1,0,0));
+                _rigidbody.AddForce(new Vector3(-2,0,0));
             }
             else if (other.gameObject.name == "RightSoftWall")
             {

@@ -7,7 +7,7 @@ namespace WADE.Codes_wade.Helpers_wade
 {
     public class DragRigidbodyHelper : MonoBehaviourSingleton<DragRigidbodyHelper>
     {
-        public float forceAmount = 500;
+        public float forceAmount = 100;
         public Camera targetCamera;
         Vector3 originalScreenTargetPosition;
         Vector3 originalRigidbodyPos;
@@ -108,7 +108,7 @@ namespace WADE.Codes_wade.Helpers_wade
         public Rigidbody rigidbody;
         public bool moveable;
         public bool needRemove = false;
-        public float forceAmount = 300;
+        public float forceAmount = 500;
         public Vector3 velocity;
 
         public Dragbody(Rigidbody rigidbody, bool isMove = true)

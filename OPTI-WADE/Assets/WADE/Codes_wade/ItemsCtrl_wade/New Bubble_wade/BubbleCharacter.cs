@@ -39,7 +39,15 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
                     pos.y = maxHeight;
                     transform.position = pos;
                 }
-                v.x *= 0.6f;//x damp
+                if (v.x<0)
+                {
+                    v.x *= 0.9f;//x damp
+                }
+                else
+                {
+                    v.x *= 0.3f;//x damp
+                }
+                
                 rb.velocity = v;  
             }
         }

@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using WADE.Codes.CameraMrg;
 using WADE.Codes_wade.ItemsCtrl_wade;
 
 namespace WADE.Codes.Character
@@ -40,6 +41,7 @@ namespace WADE.Codes.Character
             sequence_jointPinNeck.OnComplete(() => { jointPinNeck.targetPos = jointPinNeck.oriPos; });
             sequence_jointPinNeck.Play();
 
+            VirtualCamCtrl.Instance.ShakeCamera();
         }
 
         public void DoJointPinAnimationMoveBackwardFailed()
