@@ -391424,7 +391424,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: testSpawnPosition.Array.data[0]
