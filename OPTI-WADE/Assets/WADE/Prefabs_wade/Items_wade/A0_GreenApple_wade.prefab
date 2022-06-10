@@ -34,6 +34,7 @@ Transform:
   m_LocalRotation: {x: -0.258819, y: 0, z: 0, w: 0.9659259}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 20, y: 20, z: 20}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -57,6 +58,7 @@ MeshRenderer:
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -131,6 +133,7 @@ MonoBehaviour:
   clearY: -0.4
   maxAngularVelocity: 2
   itemGameState: 0
+  movementControl: 2
 --- !u!114 &-5438892782963917824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,4 +178,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e8fcfbc791215c4a9d3993bda6b3a65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  soundPriority: 0
   onCollisionSound: {fileID: 11400000, guid: 42b00665d38a617428cd1d58e11711ea, type: 2}
+  speedLimit: 1

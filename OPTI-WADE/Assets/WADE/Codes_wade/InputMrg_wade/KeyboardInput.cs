@@ -21,6 +21,7 @@ namespace WADE.Codes.InputMrg
         public int index = 0;
         private void Update()
         {
+            if (!Application.isEditor) return;
             if (Input.GetKeyDown(KeyCode.Q))
             {
                 WADECharacterController.Instance.transform.position = testSpawnPosition[index++].position;

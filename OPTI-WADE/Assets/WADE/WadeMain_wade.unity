@@ -57312,8 +57312,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 321244992}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -23.47, y: 6.4, z: 3.1}
-  m_LocalScale: {x: 1.8287895, y: 16.067692, z: 0.14963757}
+  m_LocalPosition: {x: -24.998, y: 6.4, z: 3.1}
+  m_LocalScale: {x: 4.884596, y: 16.067692, z: 0.14963757}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 58793603}
@@ -79544,6 +79544,7 @@ MonoBehaviour:
   depressionGroup: {fileID: 58793602}
   topSoftWall: {fileID: 1275976499}
   topHardWall: {fileID: 490647997}
+  leftSoftWallForCharacter: {fileID: 321244992}
   fishingNet: {fileID: 1814902182}
   backFog: {fileID: 1736539822}
   trapStopTrigger: {fileID: 393741958}
@@ -248546,7 +248547,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 0.46205357, y: 1}
+    m_SensorSize: {x: 1.7777778, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0
@@ -391424,7 +391425,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 527296722173571735, guid: d6d06c2751e0d5041b3b7e9eb8bf815c, type: 3}
       propertyPath: testSpawnPosition.Array.data[0]

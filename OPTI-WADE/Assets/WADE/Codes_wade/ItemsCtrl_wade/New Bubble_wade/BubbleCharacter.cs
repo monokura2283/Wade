@@ -12,6 +12,8 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
         private float minHeight = 0f;
 
         private Rigidbody rb;
+        
+
         // Start is called before the first frame update
         void Start()
         {
@@ -41,7 +43,7 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
                 }
                 if (v.x<0)
                 {
-                    v.x *= 0.9f;//x damp
+                    v.x = 0; //x damp
                 }
                 else
                 {
@@ -50,13 +52,18 @@ namespace WADE.Codes_wade.ItemsCtrl_wade.New_Bubble_wade
                 
                 rb.velocity = v;  
             }
+
+ 
         }
 
-        private void OnTriggerEnter(Collider other)
+
+
+
+        private void OnTriggerStay(Collider other)
         {
             if (other.name == "LeftSoftWallForCharacter")
             {
-                rb.AddForce(new Vector3(-30f,0,0));
+                rb.AddForce(new Vector3(-3f,0,0));
             }
         }
 

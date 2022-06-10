@@ -108,7 +108,7 @@ namespace WADE.Codes_wade.Helpers_wade
         public Rigidbody rigidbody;
         public bool moveable;
         public bool needRemove = false;
-        public float forceAmount = 500;
+        public float forceAmount = 600;
         public Vector3 velocity;
 
         public Dragbody(Rigidbody rigidbody, bool isMove = true)

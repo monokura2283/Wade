@@ -19,6 +19,7 @@ namespace WADE.Codes.Triggers
         public GameObject depressionGroup;
         public GameObject topSoftWall;
         public GameObject topHardWall;
+        public GameObject leftSoftWallForCharacter;
         public GameObject fishingNet;
         public GameObject backFog;
         public TrapStopTrigger trapStopTrigger;
@@ -38,6 +39,7 @@ namespace WADE.Codes.Triggers
                 //bubble disappear
                 topSoftWall.SetActive(false);
                 topHardWall.SetActive(false);
+                leftSoftWallForCharacter.SetActive(false);
                 //resume player
                 trapStopTrigger.ResumePlayer();
                 WADECharacterController.Instance.GetComponent<Collider>().isTrigger = true;
