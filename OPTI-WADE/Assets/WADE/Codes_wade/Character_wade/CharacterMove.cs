@@ -233,7 +233,7 @@ namespace WADE.Codes_wade.Character_wade
             if(!CanManualMove || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
             if (movementToward == MovementToward.Right && !isTurning)
-            {
+            { attachedJointGroup.DoBackToOriginal();
                transform.localEulerAngles = new Vector3(0, 270, -180);
                UpdateWalingStatus(true, 0f);
             }
@@ -273,6 +273,7 @@ namespace WADE.Codes_wade.Character_wade
             }
             else if(movementToward == MovementToward.Left && !isTurning)
             {
+                attachedJointGroup.DoBackToOriginal();
                 transform.localEulerAngles = new Vector3(0, 90, -180);
                 UpdateWalingStatus(true, 0f);
             }
