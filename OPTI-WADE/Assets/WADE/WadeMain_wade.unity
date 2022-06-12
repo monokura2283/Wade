@@ -321908,7 +321908,7 @@ MonoBehaviour:
   _animator: {fileID: 8766370622755966192}
   _isWalking: 0
   _timeCounter: 0
-  movePeriod: 1.2
+  movePeriod: 0.1
   movementToward: 1
   characterWave: {fileID: 4520746190710350955}
   walkingSoundAudioSource: {fileID: 3656597261017325704}
