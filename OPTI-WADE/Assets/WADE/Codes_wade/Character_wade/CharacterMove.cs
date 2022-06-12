@@ -148,7 +148,7 @@ namespace WADE.Codes_wade.Character_wade
 
         private void OnFingerUp(LeanFinger obj)
         {
-            
+            attachedJointGroup.DoBackToOriginal();
         }
 
         protected virtual void OnDisable()
@@ -221,7 +221,9 @@ namespace WADE.Codes_wade.Character_wade
             _swipeMoveInput.SwipeLeftEvent.AddListener(OnMoveLeft);
         }
        
-            
+        
+        
+        private bool isTurning = false;
         /// <summary>
         ///  move right event
         /// </summary>
@@ -230,7 +232,7 @@ namespace WADE.Codes_wade.Character_wade
             // text.text = $"left: valid : {validSwipe} manual : {CanManualMove}  _ {walkingAnimationStatus.ToString()}";
             if(!CanManualMove || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
             
-            if (movementToward == MovementToward.Right)
+            if (movementToward == MovementToward.Right && !isTurning)
             {
                transform.localEulerAngles = new Vector3(0, 270, -180);
                UpdateWalingStatus(true, 0f);
@@ -239,6 +241,7 @@ namespace WADE.Codes_wade.Character_wade
             {
                 if (CanManualTurn)
                 {
+                    isTurning = true;
                     ChangeMoveDirection(MovementToward.Right);
                     VirtualCamCtrl.Instance.ChangeToRightOffsetCamera();
                 }
@@ -258,6 +261,7 @@ namespace WADE.Codes_wade.Character_wade
             {
                 if (CanManualTurn)
                 {
+                    isTurning = true;
                     ChangeMoveDirection(MovementToward.Left);
                     VirtualCamCtrl.Instance.ChangeToLeftOffsetCamera();
                 }
@@ -267,7 +271,7 @@ namespace WADE.Codes_wade.Character_wade
                     UpdateWalingStatus(false, 0);
                 }
             }
-            else if(movementToward == MovementToward.Left)
+            else if(movementToward == MovementToward.Left && !isTurning)
             {
                 transform.localEulerAngles = new Vector3(0, 90, -180);
                 UpdateWalingStatus(true, 0f);
@@ -286,20 +290,25 @@ namespace WADE.Codes_wade.Character_wade
         }
 
 
+        
         public void ChangeMoveDirection(MovementToward type)
         {
             movementToward = type;
             if (movementToward == MovementToward.Left)
             {
-                transform.DOLocalRotate(new Vector3(0, 90f, -180f), 0.6f).SetEase(Ease.Linear)
+                
+                
+                transform.DOLocalRotate(new Vector3(0, 90f, -180f), 0.5f).SetEase(Ease.OutQuad)
                     .OnComplete(() => 
                     {
+                        isTurning = false;
                         _wadeCharacterController.CanManualMove = true;
                         walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                         UpdateWalingStatus(false, 0);
                         RoatationCallBack?.Invoke(_wadeCharacterController);
                     }).OnStart(() =>
                     {
+                        isTurning = true;
                         _wadeCharacterController.CanManualMove = false;
                         UpdateWalingStatus(true, 0);
                         walkingAnimationStatus = WalkingAnimationStatus.FIXED_WALKING;
@@ -307,15 +316,17 @@ namespace WADE.Codes_wade.Character_wade
             }
             else
             {
-                transform.DOLocalRotate(new Vector3(0, -90f, -180f), 0.6f).SetEase(Ease.Linear)
+                transform.DOLocalRotate(new Vector3(0, -90f, -180f), 0.5f).SetEase(Ease.OutQuad)
                     .OnComplete(() => 
                     {
+                        isTurning = false;
                         _wadeCharacterController.CanManualMove = true;
                         walkingAnimationStatus = WalkingAnimationStatus.SWIPE_CONTROL;
                         UpdateWalingStatus(false, 0);
                         RoatationCallBack?.Invoke(_wadeCharacterController);
                     }).OnStart(() =>
                     {
+                        isTurning = true;
                         _wadeCharacterController.CanManualMove = false;
                         UpdateWalingStatus(true, 0);
                         walkingAnimationStatus = WalkingAnimationStatus.FIXED_WALKING;
