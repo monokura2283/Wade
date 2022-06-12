@@ -143,16 +143,12 @@ namespace WADE.Codes_wade.Character_wade
 
         private void OnFingerDown(LeanFinger obj)
         {
-            var selected =  DragRigidbodyHelper.Instance.GetObjectFromMouseClick(obj);
-            if (selected != null)
-            {
-                validSwipe = true;
-            }
+            
         }
 
         private void OnFingerUp(LeanFinger obj)
         {
-            validSwipe = false;
+            
         }
 
         protected virtual void OnDisable()
