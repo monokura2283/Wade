@@ -44,33 +44,33 @@ namespace WADE.Codes.Gameplay
         public override void OnEnable()
         {
             // Hook into the events we need
-            LeanTouch.OnFingerDown  += OnFingerDown;
-            LeanTouch.OnFingerUp  += OnFingerUp;
+            // LeanTouch.OnFingerDown  += OnFingerDown;
+            // LeanTouch.OnFingerUp  += OnFingerUp;
         }
 
         private void OnFingerUp(LeanFinger obj)
         {
-            if (selectedRigidbody)                 
-            {                                      
-                selectedRigidbody = null;          
-            }                                      
-            _player.CanManualMove = true;          
+            // if (selectedRigidbody)                 
+            // {                                      
+            //     selectedRigidbody = null;          
+            // }                                      
+            // _player.CanManualMove = true;          
         }
 
         private void OnFingerDown(LeanFinger obj)
         {
             //Check if we are hovering over Rigidbody, if so, select it
-            var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick(obj);
-            selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
-            if (selectedRigidbody)
-            {
-                var depressionItem = selectedRigidbody.GetComponent<DepressionItemBaseCtrl>();
-                if (depressionItem != null ) 
-                {
-                    depressionItem.ToucheBubble();
-                    _player.CanManualMove = false;
-                }
-            }
+            // var selectObject =   DragRigidbodyHelper.Instance.GetObjectFromMouseClick(obj);
+            // selectedRigidbody = selectObject?.GetComponent<Rigidbody>();
+            // if (selectedRigidbody)
+            // {
+            //     var depressionItem = selectedRigidbody.GetComponent<DepressionItemBaseCtrl>();
+            //     if (depressionItem != null ) 
+            //     {
+            //         depressionItem.ToucheBubble();
+            //         _player.CanManualMove = false;
+            //     }
+            // }
         }
 
 
