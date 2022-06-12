@@ -123,13 +123,13 @@ namespace WADE.Codes.Triggers
       
       #region Events
 
-      private void OnSwipeREvent()
+      private void OnSwipeREvent(Vector2 deltaScreen)
       {
           _player.Mover.MoveForwardFailed();
           print(1000);
       } 
         
-      private void OnSwipeLEvent()
+      private void OnSwipeLEvent(Vector2 deltaScreen)
       {
           _player.Mover.MoveBackwardFailed();
       }

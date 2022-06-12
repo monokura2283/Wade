@@ -79,7 +79,7 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
 
         #region Events
 
-        private void OnSwipeREvent()
+        private void OnSwipeREvent(Vector2 screenDelta)
         {
             if (IsStageClear(_gameMain.currentStage))
             {
@@ -89,10 +89,9 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
             {
                 _player.Mover.MoveForwardFailed();
             }
-            //print(111);
         } 
         
-        private void OnSwipeLEvent()
+        private void OnSwipeLEvent(Vector2 screenDelta)
         {
             _player.Mover.MoveBackwardFailed();
         }

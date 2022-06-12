@@ -61,12 +61,12 @@ namespace WADE.Codes_wade.Triggers_wade.WallTriggers_wade
 
         #region Events
 
-        private void OnSwipeREvent()
+        private void OnSwipeREvent(Vector2 screenDelta)
         {
             _player.Mover.MoveForwardTrapped();
         } 
         
-        private void OnSwipeLEvent()
+        private void OnSwipeLEvent(Vector2 screenDelta)
         {
             _player.Mover.MoveBackwardTrapped();
         }

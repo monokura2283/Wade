@@ -10,8 +10,8 @@ namespace WADE.Codes_wade.InputMrg_wade
     public class SwipeMoveInput : MonoBehaviour {
 
      
-        public UnityEvent SwipeLeftEvent = new UnityEvent();
-        public UnityEvent SwipeRightEvent = new UnityEvent();
+        public UnityEvent<Vector2> SwipeLeftEvent = new UnityEvent<Vector2>();
+        public UnityEvent<Vector2> SwipeRightEvent = new UnityEvent<Vector2>();
         
         private Vector2 delta = Vector2.zero;
         public TextMeshProUGUI text;
@@ -37,12 +37,12 @@ namespace WADE.Codes_wade.InputMrg_wade
 
         private void OnFingerDown(LeanFinger obj)
         {
+           
             beginPosition = obj.ScreenPosition;
             canInvoke = true;
         }
         private void OnFingerUpdate(LeanFinger obj)
         {
-            if(!canInvoke) return;
             var delta =  obj.ScreenPosition - beginPosition;
             var distance = Vector2.Distance(obj.ScreenPosition,  beginPosition);
             if (distance > 3)
@@ -56,7 +56,10 @@ namespace WADE.Codes_wade.InputMrg_wade
             canInvoke = false;
         }
 
-
+        /// <summary>
+        ///  delta based on screen position 
+        /// </summary>
+        /// <param name="finalDelta"></param>
         public void HandleSwipe( Vector2 finalDelta)
         {
             if (!canInvoke) return;
@@ -67,11 +70,11 @@ namespace WADE.Codes_wade.InputMrg_wade
                 {
                     if (x < 0)
                     {
-                        SwipeLeftEvent.Invoke();
+                        SwipeLeftEvent.Invoke(finalDelta);
                     }
                     else
                     {
-                        SwipeRightEvent.Invoke();
+                        SwipeRightEvent.Invoke(finalDelta);
                     }
                 }
             }

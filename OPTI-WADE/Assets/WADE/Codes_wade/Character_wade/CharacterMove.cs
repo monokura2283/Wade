@@ -229,7 +229,7 @@ namespace WADE.Codes_wade.Character_wade
         /// <summary>
         ///  move right event
         /// </summary>
-        void OnMoveRight()
+        void OnMoveRight(Vector2 deltaScreenPosition)
         {
             Debug.Log(" On Move R");
             // text.text = $"left: valid : {validSwipe} manual : {CanManualMove}  _ {walkingAnimationStatus.ToString()}";
@@ -255,7 +255,7 @@ namespace WADE.Codes_wade.Character_wade
             }
         }
         
-        void OnMoveLeft()
+        void OnMoveLeft(Vector2 deltaScreenPosition)
         {
             Debug.Log(" On Move L");
             if(!CanManualMove  || walkingAnimationStatus == WalkingAnimationStatus.FIXED_WALKING) return;
