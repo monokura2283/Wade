@@ -535,7 +535,10 @@ namespace FIMSpace.FProceduralAnimation
 
             if (FreeFallRagdoll) // Fall on floor
             {
-                posingPelvis.rigidbody.isKinematic = false;
+                if (posingPelvis != null && posingPelvis.rigidbody != null)
+                {
+                    posingPelvis.rigidbody.isKinematic = false;
+                }
             }
             else // Nonfreefall - connected with animator
             {

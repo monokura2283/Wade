@@ -151,11 +151,12 @@ namespace WADE.Codes_wade.ItemsCtrl_wade
         private void OnDestroy()
         {
             var spawn = DenialSpawn.Instance;
-            spawn.RemoveItem(this);
-            dragbody.needRemove = true;
+            if (spawn != null)
+            {
+                spawn.RemoveItem(this);
+                dragbody.needRemove = true;
+            }
         }
-        
-       
     }
     
   

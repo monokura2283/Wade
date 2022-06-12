@@ -63,7 +63,6 @@ namespace WADE.Codes_wade.InputMrg_wade
         public void HandleSwipe( Vector2 finalDelta)
         {
             if (!canInvoke) return;
-            canInvoke = false;
             // text.text = finalDelta.ToString();
             {
                 float x = finalDelta.x;
