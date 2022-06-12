@@ -12,6 +12,8 @@ namespace WADE.Codes_wade.InputMrg_wade
      
         public UnityEvent<Vector2> SwipeLeftEvent = new UnityEvent<Vector2>();
         public UnityEvent<Vector2> SwipeRightEvent = new UnityEvent<Vector2>();
+        public UnityEvent<LeanFinger> FingerUpEvent = new UnityEvent<LeanFinger>();
+        
         
         private Vector2 delta = Vector2.zero;
         public TextMeshProUGUI text;

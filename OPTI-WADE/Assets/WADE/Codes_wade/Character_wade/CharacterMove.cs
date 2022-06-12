@@ -159,7 +159,7 @@ namespace WADE.Codes_wade.Character_wade
         {
             // Unhook the events
             LeanTouch.OnFingerDown  -= OnFingerDown;
-            LeanTouch.OnFingerUp  += OnFingerUp;
+            LeanTouch.OnFingerUp  -= OnFingerUp;
         }
 
         
